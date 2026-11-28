@@ -2,6 +2,7 @@
   "schemaVersion": 2,
   "purpose": "Prevent an older or concurrent publisher from silently removing an existing workbench result.",
   "protectedReportIds": [
+    "qieman-2027-executive-product-map-2026-11-29",
     "yingmi-qieman-2027-ai-plan",
     "qieman-customer-360-service-plan",
     "qieman-lodestar-service-story",
@@ -556,6 +557,13 @@
       "updatedAt": "2026-11-29",
       "revision": "trading-lab-oap-20261128-close-v4",
       "url": "https://clairku.github.io/clair-ai-studio/reports/yingmi-qieman-2027-ai-plan/",
+      "access": "production",
+      "preservesReportId": true
+    },
+    "qieman-2027-executive-product-map-2026-11-29": {
+      "updatedAt": "2026-11-29",
+      "revision": "executive-product-map-20261129",
+      "url": "https://clairku.github.io/clair-ai-studio/reports/qieman-2027-executive-product-map-2026-11-29/",
       "access": "production",
       "preservesReportId": true
     }
