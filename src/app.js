@@ -228,23 +228,23 @@ const initialState = {
     {
       "id": "yingmi-qieman-2027-ai-plan",
       "groupId": "ai-platform",
-      "title": "盈米 AI 生态战略｜2027 年度规划",
+      "title": "2027 盈米 AI 规划｜交易、实验室与开放平台",
       "url": "https://clairku.github.io/clair-ai-studio/reports/yingmi-qieman-2027-ai-plan/",
       "preview": "yingmi-qieman-2027-ai-plan.svg",
       "pinned": false,
       "position": -13,
       "createdAt": "2026-11-28T14:12:02.145Z",
-      "modifiedAt": "2026-11-28T15:14:54.000Z",
-      "source": "三项年度 OKR 与实验室最新进展，以及共用 OAP、实验室、外部伙伴的分工和 2027 年计划。",
+      "modifiedAt": "2026-11-28T16:06:36.375Z",
+      "source": "年度经营答卷与产品路线图，覆盖 AI 交易、实验室内容、开放平台经营能力与合作入口。",
       "access": "production",
       "workType": "product-planning",
       "tags": [
         "AI 规划",
         "年度 OKR",
-        "OAP",
+        "AI 交易",
         "AI 实验室",
+        "OAP",
         "超级入口",
-        "开放生态",
         "经营复盘"
       ]
     },
