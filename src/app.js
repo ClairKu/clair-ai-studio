@@ -234,8 +234,8 @@ const initialState = {
       "pinned": false,
       "position": -13,
       "createdAt": "2026-11-28T14:12:02.145Z",
-      "modifiedAt": "2026-11-28T14:43:46.000Z",
-      "source": "基于 2026 年 AI 目标、实践成果和市场格局，明确 OAP、实验室、超级入口合作与开放生态的年度经营取舍。",
+      "modifiedAt": "2026-11-28T15:14:54.000Z",
+      "source": "三项年度 OKR 与实验室最新进展，以及共用 OAP、实验室、外部伙伴的分工和 2027 年计划。",
       "access": "production",
       "workType": "product-planning",
       "tags": [
