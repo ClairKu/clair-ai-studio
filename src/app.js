@@ -235,7 +235,7 @@ const initialState = {
       "position": -12,
       "createdAt": "2026-11-28T08:52:23Z",
       "modifiedAt": "2026-11-28T08:52:23Z",
-      "source": "七域五层客户数据全景图，连接客户 360、财富档案、跨团队服务包与服务记录。含双场景交互、共享边界和 12 周试点决策。",
+      "source": "动态同心圆呈现七类客户数据、五个使用层级。沿客户 360、财富档案、服务包与服务记录，查看连续服务的价值、产品设计和建设范围。",
       "access": "production",
       "workType": "product-planning",
       "tags": [
