@@ -226,6 +226,29 @@ const initialState = {
   ],
   reports: [
     {
+      "id": "yingmi-qieman-2027-ai-plan",
+      "groupId": "ai-platform",
+      "title": "2027 年 AI 规划｜盈米 × 且慢",
+      "url": "https://clairku.github.io/clair-ai-studio/reports/yingmi-qieman-2027-ai-plan/",
+      "preview": "yingmi-qieman-2027-ai-plan.svg",
+      "pinned": false,
+      "position": -13,
+      "createdAt": "2026-11-28T14:12:02.145Z",
+      "modifiedAt": "2026-11-28T14:12:02.145Z",
+      "source": "从 2026 年规划、OKR 和阶段实绩出发，确定客户服务、顾问产能、生态经营及服务生产的年度目标和季度取舍。",
+      "access": "production",
+      "workType": "product-planning",
+      "tags": [
+        "AI 规划",
+        "年度 OKR",
+        "小顾",
+        "顾问工作台",
+        "OAP",
+        "AI 实验室",
+        "经营复盘"
+      ]
+    },
+    {
       "id": "qieman-customer-360-service-plan",
       "groupId": "product-planning",
       "title": "客户 360 与连续服务｜且慢产品规划",
@@ -5852,6 +5875,7 @@ const initialState = {
 };
 
 const WORK_TYPE_BY_REPORT = {
+  "yingmi-qieman-2027-ai-plan": "product-planning",
   "qieman-customer-360-service-plan": "product-planning",
   "qieman-lodestar-service-story": "reporting",
   "qieman-lodestar-advisor-workbench": "reporting",
@@ -6054,6 +6078,7 @@ const WORK_TYPE_BY_REPORT = {
 };
 
 const TOPIC_BY_REPORT = {
+  "yingmi-qieman-2027-ai-plan": "ai-platform",
   "qieman-customer-360-service-plan": "product-planning",
   "qieman-lodestar-service-story": "advisor-workbench",
   "qieman-lodestar-advisor-workbench": "advisor-workbench",

@@ -2,6 +2,7 @@
   "schemaVersion": 2,
   "purpose": "Prevent an older or concurrent publisher from silently removing an existing workbench result.",
   "protectedReportIds": [
+    "yingmi-qieman-2027-ai-plan",
     "qieman-customer-360-service-plan",
     "qieman-lodestar-service-story",
     "qieman-lodestar-advisor-workbench",
@@ -549,6 +550,13 @@
       "revision": "2027-management-planning",
       "url": "https://clairku.github.io/clair-ai-studio/reports/qieman-2027-product-plan-2026-11-26/",
       "access": "owner-encrypted",
+      "preservesReportId": true
+    },
+    "yingmi-qieman-2027-ai-plan": {
+      "updatedAt": "2026-11-28",
+      "revision": "annual-ai-plan-20261128-v1",
+      "url": "https://clairku.github.io/clair-ai-studio/reports/yingmi-qieman-2027-ai-plan/",
+      "access": "production",
       "preservesReportId": true
     }
   },

@@ -2,10 +2,11 @@
   "entries": [
     "reports/qieman-2027-product-plan-2026-11-26/index.html",
     "reports/qieman-2027-product-briefing-2026-11-27/index.html",
-    "reports/vip-2027-product-plan/plan.html"
+    "reports/vip-2027-product-plan/plan.html",
+    "reports/yingmi-qieman-2027-ai-plan/index.html"
   ],
   "source": "Clair Studio standalone encrypted reports",
-  "reports": 3,
+  "reports": 4,
   "attachments": 0,
   "updated": "2026-11-28",
   "access": "owner-encrypted"
