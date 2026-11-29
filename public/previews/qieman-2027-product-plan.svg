@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="t d">
+  <title id="t">2027 且慢产品规划 · 把专业服务做成客户关系</title>
+  <desc id="d">三个服务前台共用一套客户与服务内核：战略主张、总体架构、共用底座、七条产品线、顾问工作台与北极星度量的完整年度规划。</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#17103A"/><stop offset="1" stop-color="#2A1D5E"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".82" cy="-.08" r=".72">
+      <stop stop-color="#7356D8" stop-opacity=".55"/><stop offset="1" stop-color="#7356D8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx=".08" cy="1.05" r=".6">
+      <stop stop-color="#18A7A7" stop-opacity=".32"/><stop offset="1" stop-color="#18A7A7" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="s" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="12" stdDeviation="20" flood-color="#0B0720" flood-opacity=".45"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <rect width="1200" height="675" fill="url(#glow)"/>
+  <rect width="1200" height="675" fill="url(#glow2)"/>
+  <circle cx="1080" cy="120" r="150" fill="none" stroke="#8F76E8" stroke-opacity=".28" stroke-width="1.5"/>
+  <circle cx="1080" cy="120" r="104" fill="none" stroke="#8F76E8" stroke-opacity=".22" stroke-width="1.5"/>
+  <circle cx="1080" cy="120" r="58" fill="none" stroke="#8F76E8" stroke-opacity=".18" stroke-width="1.5"/>
+  <circle cx="96" cy="600" r="96" fill="#7356D8" fill-opacity=".16"/>
+
+  <text x="72" y="84" fill="#B7A5F2" font-family="Arial,'PingFang SC',sans-serif" font-size="19" font-weight="800" letter-spacing="5">QIEMAN PRODUCT STRATEGY · 2027</text>
+  <text x="70" y="158" fill="#FFFFFF" font-family="Arial,'PingFang SC',sans-serif" font-size="58" font-weight="900">2027 且慢产品规划</text>
+  <text x="72" y="210" fill="#E3DAFB" font-family="Arial,'PingFang SC',sans-serif" font-size="28" font-weight="700">把专业服务做成客户关系</text>
+  <text x="72" y="244" fill="#B7A5F2" font-family="Arial,'PingFang SC',sans-serif" font-size="21" font-weight="600">三个前台 · 一套内核 · 一份档案接续所有服务</text>
+
+  <g font-family="Arial,'PingFang SC',sans-serif" filter="url(#s)" transform="translate(0,12)">
+    <rect x="72" y="258" width="252" height="178" rx="20" fill="#FFFFFF"/>
+    <rect x="72" y="258" width="252" height="8" rx="4" fill="#7356D8"/>
+    <text x="96" y="332" fill="#5B3FC0" font-size="46" font-weight="900">3+1</text>
+    <text x="96" y="372" fill="#17103A" font-size="20" font-weight="800">服务条线</text>
+    <text x="96" y="402" fill="#6E6884" font-size="15">对客 · 对顾问 · 对 AI ＋ 共用</text>
+
+    <rect x="348" y="258" width="252" height="178" rx="20" fill="#FFFFFF"/>
+    <rect x="348" y="258" width="252" height="8" rx="4" fill="#18A7A7"/>
+    <text x="372" y="332" fill="#128C8C" font-size="46" font-weight="900">4 大</text>
+    <text x="372" y="372" fill="#17103A" font-size="20" font-weight="800">服务前台</text>
+    <text x="372" y="402" fill="#6E6884" font-size="15">App · 小顾 · 工作台 · 开放平台</text>
+
+    <rect x="624" y="258" width="252" height="178" rx="20" fill="#FFFFFF"/>
+    <rect x="624" y="258" width="252" height="8" rx="4" fill="#D6A03E"/>
+    <text x="648" y="332" fill="#B07F26" font-size="46" font-weight="900">7 条</text>
+    <text x="648" y="372" fill="#17103A" font-size="20" font-weight="800">产品线季度路线</text>
+    <text x="648" y="402" fill="#6E6884" font-size="15">Q1–Q4 逐级验收、可复盘</text>
+
+    <rect x="900" y="258" width="228" height="178" rx="20" fill="#FFFFFF"/>
+    <rect x="900" y="258" width="228" height="8" rx="4" fill="#DF6457"/>
+    <text x="924" y="332" fill="#C24F43" font-size="46" font-weight="900">7 章</text>
+    <text x="924" y="372" fill="#17103A" font-size="20" font-weight="800">统一规划框架</text>
+    <text x="924" y="402" fill="#6E6884" font-size="15">从整体战略到各项落地</text>
+  </g>
+
+  <g font-family="Arial,'PingFang SC',sans-serif">
+    <rect x="72" y="486" width="1056" height="1.5" fill="#FFFFFF" fill-opacity=".18"/>
+    <text x="72" y="530" fill="#B7A5F2" font-size="17" font-weight="800" letter-spacing="2">全年四件事</text>
+    <text x="72" y="566" fill="#FFFFFF" font-size="18" font-weight="700">共建客户档案与服务包</text>
+    <text x="312" y="566" fill="#FFFFFF" font-size="18" font-weight="700">升级 App、小顾与智能运营</text>
+    <text x="600" y="566" fill="#FFFFFF" font-size="18" font-weight="700">建成高客顾问工作台</text>
+    <text x="842" y="566" fill="#FFFFFF" font-size="18" font-weight="700">实验室生产，开放平台分发</text>
+    <text x="72" y="612" fill="#9C93BD" font-size="15">客户 360 · 财富档案 · 统一优先建议 · 客户服务包 · 执行与记录回流 ｜ 北极星：可信赖的财富服务价值</text>
+    <text x="72" y="640" fill="#7E769C" font-size="13">内部规划稿 · 页面结构、范围、资源、指标与排期均为规划建议，不代表已上线能力 · 2026-11 整理</text>
+  </g>
+</svg>

@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2027 且慢产品规划｜把专业服务做成客户关系</title>
+<meta name="description" content="2027 年且慢产品规划：三个服务前台共用一套客户与服务内核，从战略主张、总体架构、共用底座、四条产品线全年路线、顾问工作台到北极星度量与产品组织升级。">
+<style>
+:root{
+  --violet:#7356D8; --violet-deep:#5B3FC0; --violet-soft:#9B86E8;
+  --night:#17103A; --night2:#221A4E; --night3:#2E2560;
+  --lav:#F5F2FE; --lav2:#EAE4FB; --lav3:#DDD3F7;
+  --paper:#FCFBFF; --line:#E4DFF5; --line2:#D4CCEE;
+  --ink:#26223A; --ink2:#5B5773; --ink3:#8A85A0;
+  --gold:#D6A03E; --gold-soft:#F4E6C8;
+  --teal:#18A798; --teal-soft:#D6F1EC;
+  --coral:#DF6457; --coral-soft:#FBE3DF;
+  --blue:#4C7FE0; --blue-soft:#E1EAFC;
+  --shadow:0 18px 46px rgba(36,28,82,.10); --shadow-sm:0 6px 20px rgba(36,28,82,.07);
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
+  --serif:"Noto Serif SC","Songti SC",STSong,"SimSun",serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.72;font-size:15px;-webkit-font-smoothing:antialiased}
+::selection{background:var(--lav3)}
+.wrap{width:min(1200px,calc(100% - 48px));margin:0 auto}
+h1,h2,h3,h4{font-weight:700;letter-spacing:-.01em}
+.serif{font-family:var(--serif)}
+
+/* progress */
+#progress{position:fixed;left:0;top:0;height:3px;width:0;background:linear-gradient(90deg,var(--violet),var(--gold));z-index:100;transition:width .15s}
+
+/* hero */
+.hero{position:relative;background:radial-gradient(1100px 480px at 82% -10%,rgba(155,134,232,.35),transparent 60%),radial-gradient(700px 420px at 8% 108%,rgba(214,160,62,.18),transparent 55%),linear-gradient(160deg,var(--night) 0%,var(--night2) 58%,var(--night3) 100%);color:#fff;padding:84px 0 76px;overflow:hidden}
+.hero:after{content:"2027";position:absolute;right:-26px;bottom:-46px;font:800 clamp(120px,22vw,260px)/1 var(--sans);color:rgba(255,255,255,.045);letter-spacing:-.06em;pointer-events:none}
+.hero .wrap{position:relative;z-index:2}
+.hero-badge{display:inline-flex;align-items:center;gap:9px;font-size:12px;font-weight:700;letter-spacing:.16em;color:var(--violet-soft);border:1px solid rgba(155,134,232,.4);border-radius:999px;padding:7px 16px}
+.hero-badge i{width:7px;height:7px;border-radius:50%;background:var(--gold)}
+.hero h1{font-family:var(--serif);font-size:clamp(38px,5.6vw,66px);line-height:1.12;margin:26px 0 8px;letter-spacing:-.02em}
+.hero h1 em{font-style:normal;background:linear-gradient(92deg,#C9BBF8,#EBD49A);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .sub{font-size:clamp(17px,2vw,21px);color:#D9D2F7;margin:14px 0 0;font-weight:500}
+.hero .lead{max-width:880px;color:#A99FD4;font-size:14.5px;margin-top:18px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.hero-meta span{font-size:12px;color:#CFC8F2;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);padding:6px 13px;border-radius:8px}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.13);border-radius:14px;overflow:hidden;margin-top:42px}
+.hero-stat{background:rgba(255,255,255,.045);padding:22px 24px}
+.hero-stat b{display:block;font-family:var(--serif);font-size:30px;color:#fff}
+.hero-stat small{display:block;color:#A398D6;font-size:12px;margin-top:5px;line-height:1.5}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:60;background:rgba(252,251,255,.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:none}
+.nav-in::-webkit-scrollbar{display:none}
+.nav-brand{font-weight:800;font-size:13px;color:var(--violet-deep);white-space:nowrap;padding:13px 16px 13px 0;display:flex;align-items:center;gap:8px}
+.nav-brand i{width:22px;height:22px;border-radius:7px;background:linear-gradient(135deg,var(--violet),var(--violet-soft));display:grid;place-items:center;color:#fff;font-size:12px;font-style:normal;font-family:var(--serif)}
+.nav-in a{white-space:nowrap;text-decoration:none;color:var(--ink2);font-size:13px;font-weight:600;padding:13px 11px;border-bottom:2px solid transparent}
+.nav-in a:hover{color:var(--violet-deep);border-bottom-color:var(--violet)}
+.nav-print{margin-left:auto;white-space:nowrap;border:1px solid var(--line2);background:#fff;color:var(--violet-deep);font:600 12px var(--sans);padding:7px 14px;border-radius:8px;cursor:pointer}
+.nav-print:hover{background:var(--lav)}
+
+/* sections */
+section{padding:78px 0}
+.sec.alt{background:var(--lav)}
+.sec.dark{background:linear-gradient(165deg,var(--night),var(--night2));color:#fff}
+.sec-head{display:grid;grid-template-columns:74px 1fr;gap:22px;margin-bottom:40px}
+.sec-no{font-family:var(--serif);font-size:42px;color:var(--violet);line-height:1;opacity:.85}
+.dark .sec-no{color:var(--gold)}
+.kicker{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.18em;color:var(--violet-deep);background:var(--lav2);padding:5px 12px;border-radius:999px;margin-bottom:12px}
+.dark .kicker{color:var(--gold);background:rgba(214,160,62,.14)}
+.sec-head h2{font-family:var(--serif);font-size:clamp(27px,3.4vw,40px);line-height:1.2}
+.sec-head p{color:var(--ink2);font-size:14px;margin-top:10px;max-width:920px}
+.dark .sec-head p{color:#B6ADDC}
+h3.block-title{font-family:var(--serif);font-size:23px;margin:46px 0 18px;display:flex;align-items:center;gap:11px}
+h3.block-title:before{content:"";width:5px;height:22px;border-radius:3px;background:linear-gradient(var(--violet),var(--violet-soft))}
+.dark h3.block-title:before{background:linear-gradient(var(--gold),#E8CB8E)}
+h4{font-size:16px;margin-bottom:7px}
+
+/* generic cards */
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:var(--shadow-sm)}
+.dark .card{background:rgba(255,255,255,.055);border-color:rgba(255,255,255,.12)}
+.card h4{font-size:16.5px}
+.card p{color:var(--ink2);font-size:13.5px;margin-top:7px}
+.dark .card p{color:#B6ADDC}
+.tag{display:inline-block;font-size:11px;font-weight:700;padding:3px 10px;border-radius:999px;margin-bottom:11px}
+.tag.v{background:var(--lav2);color:var(--violet-deep)}
+.tag.g{background:var(--gold-soft);color:#9A701F}
+.tag.t{background:var(--teal-soft);color:#0C7A6F}
+.tag.c{background:var(--coral-soft);color:#B9483D}
+.tag.b{background:var(--blue-soft);color:#345FB8}
+.dark .tag.v{background:rgba(155,134,232,.2);color:#C9BBF8}
+.muted{color:var(--ink3);font-size:12.5px}
+.dark .muted{color:#9C93C6}
+ul.tight{list-style:none;margin-top:8px}
+ul.tight li{position:relative;padding-left:16px;font-size:13.5px;color:var(--ink2);margin:7px 0}
+.dark ul.tight li{color:#B6ADDC}
+ul.tight li:before{content:"";position:absolute;left:0;top:9px;width:6px;height:6px;border-radius:2px;background:var(--violet-soft)}
+.dark ul.tight li:before{background:var(--violet-soft)}
+.pill{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.05em;padding:3px 9px;border-radius:7px}
+.callout{border-radius:14px;padding:22px 26px;background:linear-gradient(120deg,var(--lav),#fff);border:1px solid var(--line2);font-size:15px}
+.callout.dark-bg{background:linear-gradient(120deg,var(--night3),var(--night2));border-color:rgba(255,255,255,.14);color:#E8E3FB}
+.callout b{color:var(--violet-deep)}
+.callout.dark-bg b{color:var(--gold)}
+
+/* four things */
+.four{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;counter-reset:ft}
+.ft{position:relative;background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px 22px;box-shadow:var(--shadow-sm);overflow:hidden}
+.ft:before{counter-increment:ft;content:"0" counter(ft);position:absolute;right:16px;top:10px;font-family:var(--serif);font-size:44px;font-weight:700;color:var(--lav2);line-height:1}
+.ft .ico{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:20px;margin-bottom:14px;background:var(--lav);color:var(--violet-deep)}
+.ft h4{font-size:17px;font-family:var(--serif)}
+.ft p{font-size:13px;color:var(--ink2);margin-top:9px;position:relative;z-index:2}
+.ft .line{position:absolute;left:0;top:0;height:4px;width:100%;background:linear-gradient(90deg,var(--violet),var(--violet-soft))}
+.ft:nth-child(2) .line{background:linear-gradient(90deg,var(--blue),#8FB0F2)}
+.ft:nth-child(3) .line{background:linear-gradient(90deg,var(--teal),#5ECBBC)}
+.ft:nth-child(4) .line{background:linear-gradient(90deg,var(--gold),#E8CB8E)}
+
+/* value trio */
+.value-card{border-top:4px solid var(--violet)}
+.value-card:nth-child(2){border-top-color:var(--gold)}
+.value-card:nth-child(3){border-top-color:var(--teal)}
+.value-card .big{font-family:var(--serif);font-size:20px;margin-bottom:8px}
+
+/* choice table */
+.tbl-wrap{overflow-x:auto;border-radius:14px;border:1px solid var(--line);box-shadow:var(--shadow-sm);background:#fff}
+table.tbl{width:100%;border-collapse:collapse;font-size:13.5px;min-width:760px}
+table.tbl th{background:var(--night2);color:#fff;text-align:left;padding:14px 16px;font-weight:700;font-size:13px}
+table.tbl td{padding:14px 16px;border-top:1px solid var(--line);vertical-align:top;color:var(--ink2)}
+table.tbl td:first-child{font-weight:700;color:var(--ink);white-space:nowrap}
+table.tbl tr:nth-child(even) td{background:#FBFAFF}
+table.tbl .res{color:var(--violet-deep);font-weight:600}
+
+/* architecture stack */
+.stack{display:grid;gap:10px}
+.layer{position:relative;border-radius:14px;padding:16px 20px;display:grid;grid-template-columns:132px 1fr;gap:16px;align-items:center}
+.layer .lname{font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--ink3)}
+.layer .lbody{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.node{background:#fff;border:1px solid var(--line2);border-radius:11px;padding:10px 15px;font-size:13px;font-weight:700;text-align:center;box-shadow:var(--shadow-sm)}
+.node small{display:block;font-weight:500;color:var(--ink3);font-size:11.5px;margin-top:3px}
+.node.primary{background:linear-gradient(150deg,#fff,var(--lav));border-color:var(--violet-soft)}
+.layer.flow{background:var(--lav);border:1px solid var(--line2)}
+.layer.prod{background:linear-gradient(120deg,var(--lav2),var(--lav));border:1px solid var(--violet-soft)}
+.layer.core{background:#fff;border:1px solid var(--line2)}
+.layer.base{background:var(--night2);border:1px solid var(--night3)}
+.layer.base .lname{color:var(--gold)}
+.layer.base .node{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);color:#fff}
+.layer.base .node small{color:#B6ADDC}
+.arrow-down{text-align:center;color:var(--violet-soft);font-size:15px;line-height:1;margin:-3px 0}
+.flow-banner{margin-top:10px;border-radius:12px;background:var(--teal-soft);border:1px solid #B4E4DC;padding:13px 18px;font-size:13px;color:#0C6B62;font-weight:600}
+
+/* closed loop */
+.loop{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative}
+.loop-step{position:relative;padding:24px 22px;background:#fff;border:1px solid var(--line);margin-right:-1px}
+.loop-step .n{font-family:var(--serif);font-size:26px;color:var(--violet);font-weight:700}
+.loop-step h4{margin:6px 0 6px;font-size:16px}
+.loop-step p{font-size:12.8px;color:var(--ink2)}
+.loop-step:not(:last-child):after{content:"→";position:absolute;right:-9px;top:50%;transform:translateY(-50%);z-index:3;background:var(--violet);color:#fff;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:11px}
+.rail{display:flex;margin-top:14px;border-radius:14px;overflow:hidden;border:1px solid var(--violet-soft);background:linear-gradient(120deg,var(--lav2),var(--lav))}
+.rail-item{flex:1;padding:18px 16px;position:relative}
+.rail-item:not(:last-child){border-right:1px dashed var(--line2)}
+.rail-item:before{content:"";display:block;width:11px;height:11px;border-radius:50%;background:var(--violet);margin-bottom:10px}
+.rail-item b{font-size:13.5px;display:block}
+.rail-item small{font-size:12px;color:var(--ink2);display:block;margin-top:4px;line-height:1.55}
+
+/* strip line for 3+1 */
+.lanes3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.lane{border-radius:16px;padding:24px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow-sm)}
+.lane .head{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.lane .dot{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-weight:800;color:#fff;font-size:14px}
+.lane:nth-child(1) .dot{background:var(--violet)} .lane:nth-child(2) .dot{background:var(--teal)} .lane:nth-child(3) .dot{background:var(--gold)}
+.lane h4{font-size:16.5px}
+.lane .motto{font-size:12.5px;font-weight:700;padding:6px 11px;border-radius:8px;margin-bottom:12px;display:inline-block}
+.lane:nth-child(1) .motto{background:var(--lav2);color:var(--violet-deep)} .lane:nth-child(2) .motto{background:var(--teal-soft);color:#0C7A6F} .lane:nth-child(3) .motto{background:var(--gold-soft);color:#9A701F}
+
+/* quarter cards */
+.quarters{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
+.q{border:1px solid var(--line);border-radius:13px;padding:18px 16px;background:#fff;position:relative;overflow:hidden}
+.q .qhead{display:flex;align-items:baseline;gap:8px;margin-bottom:10px}
+.q .qhead b{font-family:var(--serif);font-size:19px;color:var(--violet-deep)}
+.q .qhead span{font-size:11px;font-weight:800;color:var(--gold);letter-spacing:.1em}
+.q h4{font-size:14.5px;margin-bottom:8px}
+.q ul{list-style:none}
+.q li{font-size:12.5px;color:var(--ink2);padding-left:13px;position:relative;margin:6px 0;line-height:1.6}
+.q li:before{content:"";position:absolute;left:0;top:8px;width:5px;height:5px;border-radius:50%;background:var(--violet-soft)}
+.q:nth-child(1){border-top:3px solid var(--violet)} .q:nth-child(2){border-top:3px solid var(--blue)}
+.q:nth-child(3){border-top:3px solid var(--teal)} .q:nth-child(4){border-top:3px solid var(--gold)}
+
+/* metric chips */
+.metrics{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
+.metric-chip{font-size:12.5px;background:var(--lav);border:1px solid var(--line2);color:var(--violet-deep);padding:7px 13px;border-radius:999px;font-weight:600}
+
+/* product hero panel */
+.prod{border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);background:#fff;margin-top:26px}
+.prod-top{display:grid;grid-template-columns:1.25fr .9fr;gap:0}
+.prod-intro{padding:30px 30px 26px}
+.prod-intro .pname{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.prod-intro .logo{width:52px;height:52px;border-radius:15px;display:grid;place-items:center;font-family:var(--serif);font-size:24px;color:#fff;font-weight:700}
+.prod-intro h3{font-family:var(--serif);font-size:26px}
+.prod-intro .slogan{color:var(--violet-deep);font-weight:700;font-size:15px;margin-bottom:12px}
+.prod-intro p{color:var(--ink2);font-size:13.5px}
+.prod-aside{padding:30px;background:linear-gradient(155deg,var(--night),var(--night3));color:#fff}
+.prod-aside .tag{background:rgba(214,160,62,.18);color:var(--gold)}
+.prod-aside h4{font-family:var(--serif);font-size:19px;margin-bottom:10px}
+.prod-aside p,.prod-aside li{color:#C3BBE8;font-size:13px}
+.prod-aside ul{list-style:none}
+.prod-aside li{padding-left:15px;position:relative;margin:7px 0}
+.prod-aside li:before{content:"→";position:absolute;left:0;color:var(--gold)}
+.prod-body{padding:6px 30px 30px}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* footer */
+footer{background:var(--night);color:#B6ADDC;padding:54px 0 40px;font-size:12.5px}
+footer .ft-grid{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+footer h4{color:#fff;font-family:var(--serif);font-size:20px;margin-bottom:10px}
+footer a{color:var(--violet-soft)}
+#toTop{position:fixed;right:26px;bottom:26px;width:44px;height:44px;border-radius:13px;border:1px solid var(--line2);background:#fff;color:var(--violet-deep);font-size:17px;cursor:pointer;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.3s;z-index:70}
+#toTop.show{opacity:1;pointer-events:auto}
+
+@media(max-width:980px){
+  .g4,.four,.hero-stats,.quarters{grid-template-columns:1fr 1fr}
+  .g3,.lanes3,.loop,.prod-top{grid-template-columns:1fr}
+  .g2{grid-template-columns:1fr}
+  .loop-step{margin-right:0;margin-bottom:-1px}
+  .loop-step:not(:last-child):after{display:none}
+  .rail{flex-direction:column}
+  .rail-item:not(:last-child){border-right:0;border-bottom:1px dashed var(--line2)}
+  .layer{grid-template-columns:1fr;gap:9px}
+  .sec-head{grid-template-columns:1fr;gap:6px}
+}
+@media(max-width:620px){
+  .wrap{width:calc(100% - 30px)}
+  section{padding:56px 0}
+  .g4,.four,.hero-stats,.quarters{grid-template-columns:1fr}
+  .hero{padding:60px 0}
+}
+@media print{
+  .nav,#toTop,#progress{display:none}
+  body{font-size:12px}
+  .reveal{opacity:1;transform:none}
+  section{padding:34px 0;break-inside:avoid-page}
+  .card,.prod,.q{box-shadow:none}
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="hero-badge"><i></i>QIEMAN PRODUCT STRATEGY · 2027</span>
+    <h1>2027 且慢产品规划<br><em>把专业服务做成客户关系</em></h1>
+    <p class="sub">三个服务前台，共用一套客户与服务内核</p>
+    <p class="lead">让更多客户获得一位长期理解自己、能把事情推进下去的财富管理伙伴：标准需求由机器服务，复杂判断由真人顾问负责，两种方式共用且慢的专业方法、客户档案与服务记录。</p>
+    <div class="hero-meta">
+      <span>内部规划稿</span><span>规划周期 2027 全年（Q1–Q4）</span><span>整理时间 2026-11</span><span>范围：App · AI 小顾 · 顾问工作台 · AI 实验室 · OAP · 共用底座</span>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><b>3+1</b><small>服务条线：对客 · 对顾问 · 对 AI ＋共用服务</small></div>
+      <div class="hero-stat"><b>4 大前台</b><small>且慢 App / AI 小顾 4.0 / 顾问工作台 / AI 开放平台</small></div>
+      <div class="hero-stat"><b>7 条产品线</b><small>统一季度路线图，Q1–Q4 逐级验收</small></div>
+      <div class="hero-stat"><b>2–3 种</b><small>全年走通可对账的商业化模式</small></div>
+    </div>
+  </div>
+</header>
+
+<nav class="nav"><div class="wrap nav-in">
+  <span class="nav-brand"><i>且</i>2027 产品规划</span>
+  <a href="#four">全年四件事</a>
+  <a href="#s1">01 战略主张</a>
+  <a href="#s2">02 总体架构</a>
+  <a href="#s3">03 共用底座</a>
+  <a href="#s4">04 产品路线</a>
+  <a href="#s5">05 顾问工作台</a>
+  <a href="#s6">06 北极星</a>
+  <a href="#s7">07 组织升级</a>
+  <button class="nav-print" onclick="window.print()">打印 / PDF</button>
+</div></nav>
+
+<main>
+<!-- ===== 导览：全年四件事 ===== -->
+<section id="four" style="padding-top:64px">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-no serif">00</div>
+      <div>
+        <span class="kicker">ANNUAL PRIORITIES</span>
+        <h2>全年要做好的四件事</h2>
+        <p>四件事一条主线：先建共用的客户事实与服务资产，再升级对客与对顾问的作业入口，最后用实验室生产、经开放平台放大分发。</p>
+      </div>
+    </div>
+    <div class="four">
+      <div class="ft reveal"><div class="line"></div><div class="ico">🗂</div><h4>共建客户档案与服务包</h4><p>客户 360 汇集事实，财富档案记住目标。哪个团队接手，都知道上次做到哪一步。</p></div>
+      <div class="ft reveal"><div class="line"></div><div class="ico">📱</div><h4>升级 App、小顾与智能运营</h4><p>App 承接办理，小顾解释和续办，运营按事件触发，把一次咨询接到首次投资与后续服务。</p></div>
+      <div class="ft reveal"><div class="line"></div><div class="ico">🧭</div><h4>建成高客顾问工作台</h4><p>从接商机、看档案到讲方案、跟投后一处完成；主管按可用工时派单，扩大有效管户。</p></div>
+      <div class="ft reveal"><div class="line"></div><div class="ico">🚀</div><h4>实验室生产，开放平台分发</h4><p>产品、业务、大 V、顾问把方法做成服务，先给自己客户用，再经千问获客，让专业用户认得盈米 AI。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 01 战略主张 ===== -->
+<section id="s1" class="alt">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-no serif">01</div>
+      <div>
+        <span class="kicker">STRATEGIC THESIS</span>
+        <h2>主战场：把专业服务做成客户关系</h2>
+        <p>从客户的真实问题进入，用持续服务建立信任，再承接适合的资金与业务。产品规划围绕这条关系组织，而不是围绕页面与功能列表组织。</p>
+      </div>
+    </div>
+
+    <div class="callout reveal" style="margin-bottom:26px">
+      2027 年，且慢要让更多客户获得一位<b>长期理解自己、能把事情推进下去</b>的财富管理伙伴——标准需求由机器服务，复杂判断由真人顾问负责，两种方式<b>共用且慢的专业方法、客户档案和服务记录</b>。
+    </div>
+
+    <h3 class="block-title reveal">三重价值</h3>
+    <div class="grid g3">
+      <div class="card value-card reveal"><span class="tag v">客户价值</span><div class="big">知道钱和生活的关系</div><p>让客户看懂资产变化、资金用途、风险与期限；得到一项可修改、可继续的安排，遇到问题知道谁在处理。</p></div>
+      <div class="card value-card reveal"><span class="tag g">经营价值</span><div class="big">扩大有效服务关系</div><p>提高合适客户的首次服务、持续服务和资金承接；以净入金、合理留存、服务收入和单位成本检验经营结果。</p></div>
+      <div class="card value-card reveal"><span class="tag t">竞争价值</span><div class="big">把专业方法变成服务系统</div><p>积累目标、方案、执行回执与服务反馈，让同一套专业能力在客户端、顾问端和伙伴入口复用。</p></div>
+    </div>
+
+    <h3 class="block-title reveal">六项战略选择与 2027 可检查结果</h3>
+    <div class="tbl-wrap reveal">
+      <table class="tbl">
+        <thead><tr><th style="width:21%">战略选择</th><th style="width:40%">产品含义</th><th>2027 年可检查的结果</th></tr></thead>
+        <tbody>
+          <tr><td>以账户和目标组织服务</td><td>保留基金与策略能力，把它们放进客户资金用途、目标计划和账户服务中。</td><td class="res">客户能围绕一笔钱完成诊断、计划、办理和后续复核。</td></tr>
+          <tr><td>机器版与真人版共用内核</td><td>按任务复杂度、客户意愿和服务权益路由；同一客户可随任务切换。</td><td class="res">从小顾转顾问后，已确认事实、方案与问题能够接续。</td></tr>
+          <tr><td>App 承担长期关系</td><td>成为客户账户、目标、任务与服务结果的可靠入口。</td><td class="res">每次返回可找到上次计划、当前进度与下一步。</td></tr>
+          <tr><td>小顾承担理解与推进</td><td>对话、报告、工具和任务协作，交付可保存的服务结果。</td><td class="res">任务完成、后续接续、失败补救与成本都有真实记录。</td></tr>
+          <tr><td>用 L3 改造完整标准作业</td><td>按既有评级校准，验证自主交付、验真和异常接管。</td><td class="res">出现稳定可用的自主作业，并核算净人工时与质量。</td></tr>
+          <tr><td>外部入口连接自营服务</td><td>伙伴负责触达，且慢承接适用的专业服务与业务办理。</td><td class="res">原任务可恢复，渠道带来的新客、回流和经营增量可核算。</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="muted reveal" style="margin-top:14px">口径说明：页面结构、范围、资源、指标与排期均为规划建议；已有材料中的方案不视为已上线能力，全年经营基线以经营口径另行核定。</p>
+  </div>
+</section>
+
+<!-- ===== 02 总体架构 ===== -->
+<section id="s2">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-no serif">02</div>
+      <div>
+        <span class="kicker">PRODUCT ARCHITECTURE</span>
+        <h2>三个服务前台，共用一套客户与服务内核</h2>
+        <p>机器版、真人版是服务交付方式；App、顾问工作台、外部入口是使用界面。入口可以有很多个，客户事实、优先建议与服务记录只有一套。</p>
+      </div>
+    </div>
+
+    <h3 class="block-title reveal">2.1 产品关系分层图：从流量到 AI 底座</h3>
+    <div class="stack reveal">
+      <div class="layer flow">
+        <div class="lname">流量与用户</div>
+        <div class="lbody">
+          <div class="node primary" style="flex:1">千问等 AI 平台<small>外部流量进入，客户按意愿回且慢续办</small></div>
+          <div class="node" style="flex:0 0 240px">高客团队<small>线上商机与在管家庭</small></div>
+        </div>
+      </div>
+      <div class="arrow-down">↓</div>
+      <div class="layer core">
+        <div class="lname">四个服务前台</div>
+        <div class="lbody">
+          <div class="node primary" style="flex:1">且慢 App<span class="tag v" style="margin:7px 0 0">对客 · 自营入口</span><small>内嵌小顾与工具市场，极致体验＋DIY 自订</small></div>
+          <div class="node primary" style="flex:1">AI 小顾 4.0<span class="tag g" style="margin:7px 0 0">对客 · AI 助手</span><small>对话调用工具与服务，Personal Agent</small></div>
+          <div class="node primary" style="flex:1">盈米 AI 开放平台<span class="tag b" style="margin:7px 0 0">对 AI · 能力开放</span><small>OAP 授权合作入口调用，分类分级可复用</small></div>
+          <div class="node primary" style="flex:1">且慢顾问工作台<span class="tag t" style="margin:7px 0 0">对顾问 · 专业服务</span><small>顾问 Copilot 与作业工具，标准流程＋个性空间</small></div>
+        </div>
+      </div>
+      <div class="arrow-down">↓</div>
+      <div class="layer prod">
+        <div class="lname">生产与上架</div>
+        <div class="lbody"><div class="node" style="flex:1;background:#fff">盈米 AI 实验室<small>业务作者组装工具、服务与应用，经验证后上架各入口</small></div></div>
+      </div>
+      <div class="arrow-down">↓</div>
+      <div class="layer core">
+        <div class="lname">共用能力</div>
+        <div class="lbody">
+          <div class="node" style="flex:1">专业能力服务包<small>投研内容、分析工具、规划方法与模板（提供工具/服务 · AI 专用）</small></div>
+          <div class="node" style="flex:1">客户服务包 × ONE Customer<small>用财富档案与当下情境配出本次服务（提供信息 · AI 专用）</small></div>
+        </div>
+      </div>
+      <div class="layer base">
+        <div class="lname">统一 AI 底座</div>
+        <div class="lbody"><div class="node" style="flex:1">YingWork ⇄ 盈米 AI Market<small>模型网关 · 知识与数据 · MCP/Skills · Agent 调度 · 权限审计与评测</small></div></div>
+      </div>
+    </div>
+    <div class="flow-banner reveal">⚡ 智能运营转化 L3 贯穿全层：读取档案与事件，选择 App 提醒、小顾续办或原顾问跟进；办理结果写回同一事项，后续触达随之调整。</div>
+
+    <h3 class="block-title reveal">2.2 服务操作系统：读懂 → 判断 → 交付 → 进化</h3>
+    <div class="loop reveal">
+      <div class="loop-step"><div class="n serif">01</div><h4>读懂</h4><p><b>持续知道客户处在哪个阶段。</b>财富状况、目标、问题缺口、待确认事项与服务记忆，形成持续更新的财富档案。</p></div>
+      <div class="loop-step"><div class="n serif">02</div><h4>判断</h4><p><b>所有触点使用同一组优先建议。</b>引导方向、方案、适配产品与具体行动统一排序，每个建议都有理由、条件与责任人。</p></div>
+      <div class="loop-step"><div class="n serif">03</div><h4>交付</h4><p><b>按需组装内容、工具、话术与方案。</b>App、小顾、顾问、客服、运营和外部 AI 按场景调用同一套服务组件。</p></div>
+      <div class="loop-step"><div class="n serif">04</div><h4>进化</h4><p><b>服务结果更新档案与下一次任务。</b>客户确认、办理进度、承诺、回执与满意度统一回流，服务包按效果持续优化。</p></div>
+    </div>
+    <div class="rail reveal">
+      <div class="rail-item"><b>客户 360</b><small>业务、交易、行为、对话、文档与服务记录</small></div>
+      <div class="rail-item"><b>客户财富档案</b><small>阶段目标、财富全景、问题缺口、待确认</small></div>
+      <div class="rail-item"><b>统一优先建议</b><small>方向、方案、产品、行动共用同一排序</small></div>
+      <div class="rail-item"><b>客户服务包</b><small>内容、工具、方法、方案按场景组合交付</small></div>
+      <div class="rail-item"><b>执行与记录回流</b><small>确认、办理、回执和结果更新档案</small></div>
+    </div>
+    <p class="muted reveal" style="margin-top:10px">共享原则：事实一致 · 建议一致 · 能力复用 · 记录回流——四个产品共同建设、共同使用。</p>
+
+    <h3 class="block-title reveal">2.3 “3+1”服务条线</h3>
+    <div class="lanes3 reveal">
+      <div class="lane">
+        <div class="head"><div class="dot">客</div><h4>对客 · 机器版</h4></div>
+        <span class="motto">极致用户体验 ＋ DIY 自定义服务</span>
+        <ul class="tight">
+          <li>且慢 App（App）</li><li>且慢 AI 小顾（Agent / H5 / App / 小程序）</li>
+          <li>盈米 AI 开放平台（Web）</li><li>盈米 AI 实验室（Studio / Web）</li>
+        </ul>
+      </div>
+      <div class="lane">
+        <div class="head"><div class="dot">顾</div><h4>对顾问 · 真人版</h4></div>
+        <span class="motto">标准化流程 ＋ 个性化空间</span>
+        <ul class="tight"><li>且慢顾问工作台（Studio / 桌面应用 / Web）</li><li>承接复杂判断与高客服务，与机器版随时路由切换</li></ul>
+      </div>
+      <div class="lane">
+        <div class="head"><div class="dot">AI</div><h4>对 AI · 能力体系</h4></div>
+        <span class="motto">分类分级，可组装可复用</span>
+        <ul class="tight"><li>能力体系（MCP / Skills / Agent）</li><li>面向 AI 的可复用能力资产，按权限分级调用</li></ul>
+      </div>
+    </div>
+    <div class="grid g2" style="margin-top:14px">
+      <div class="card reveal"><span class="tag v">＋1 共用服务体系</span><p style="margin-top:4px">统一业务逻辑、服务体系、客户数据与客户服务包：建设一系列共享统一的能力体系，跨产品平台、跨 AI、跨各业务团队可用。</p></div>
+      <div class="card reveal"><span class="tag g">生产途径</span><p style="margin-top:4px">盈米 AI 实验室、各 AI 平台、传统开发三条路径并存；业务作者可在实验室自行组装，专业能力集中共建。</p></div>
+    </div>
+
+    <h3 class="block-title reveal">2.4 六层业务架构与现有产品落位</h3>
+    <div class="tbl-wrap reveal">
+      <table class="tbl">
+        <thead><tr><th style="width:16%">架构层</th><th>构成</th></tr></thead>
+        <tbody>
+          <tr><td>客户价值</td><td class="res">看清现在 · 安排资金 · 可靠办理 · 持续复核</td></tr>
+          <tr><td>业务任务</td><td>了解情况 → 明确目标 → 诊断现状 → 形成方案 → 落实办理 → 持续跟踪</td></tr>
+          <tr><td>交付方式</td><td><b>机器版：</b>AI 主导标准服务　|　<b>真人版：</b>顾问主导复杂服务；客户意愿、任务复杂度、信息完整度、可用授权与权益共同决定路由</td></tr>
+          <tr><td>服务前台</td><td>且慢 App / 自营页面 · AI 顾问工作台 · 千问等伙伴入口（小顾进入客户服务各环节；外部入口服务范围按合作核定）</td></tr>
+          <tr><td>共用业务内核</td><td>财富档案 · 目标与计划 · 服务任务与回执 · 专业规则与计算 · 身份授权 · 结果与成本评价</td></tr>
+          <tr><td>企业 AI 底座</td><td>模型网关 · 知识与数据 · MCP/Skills · Agent 运行与调度 · 权限审计与评测（复用盈米企业平台；产品团队负责业务契约、专业范例、服务体验与结果）</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="grid g3" style="margin-top:16px">
+      <div class="card reveal"><h4>且慢 App</h4><p>客户账户、目标、服务成果与正式业务的长期入口。<br><span class="res" style="color:var(--violet-deep);font-weight:700">2027 重点：</span>让客户看清现状、继续原任务、找到服务和管理关系。</p></div>
+      <div class="card reveal"><h4>小顾 4.0 升级方向</h4><p>面向客户理解需求、解释方案、推进任务与呈现结果。<br><span style="color:var(--violet-deep);font-weight:700">2027 重点：</span>在 3.0 基础上打通档案、服务台账、计划、履约和反馈。</p></div>
+      <div class="card reveal"><h4>Lodestar 顾问工作台</h4><p>顾问的专业判断、沟通和交付环境。<br><span style="color:var(--violet-deep);font-weight:700">2027 重点：</span>围绕真实客户任务，复用标准服务包与事实计算，接续机器服务。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 03 共用底座 ===== -->
+<section id="s3" class="alt">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-no serif">03</div>
+      <div>
+        <span class="kicker">SHARED FOUNDATION</span>
+        <h2>共用底座：理解一次，组装千次服务</h2>
+        <p>所有团队都在解同一道题：怎么服务好客户。过去每个环节的服务互不相通、共享信息不够全面；2027 年用统一的客户财富档案与客户服务包，由四条产品线共同交付、共同运营，先用真实服务链验证，再扩展数据、能力与场景。</p>
+      </div>
+    </div>
+
+    <h3 class="block-title reveal">3.1 两大核心件：共同事实 ＋ 共同服务</h3>
+    <div class="grid g2">
+      <div class="card reveal">
+        <span class="tag v">共同事实</span>
+        <h4 style="font-family:var(--serif);font-size:19px">客户财富档案：持续维护客户主线</h4>
+        <p style="margin-bottom:10px">面向行动、持续更新，为客户、AI 与各业务团队提供一致的服务材料。</p>
+        <ul class="tight">
+          <li><b>阶段与目标：</b>人生、财务规划和服务关系阶段，以及客户想实现什么</li>
+          <li><b>财富全景：</b>资产、负债、持仓、现金流、保障、风险约束与信息完整度</li>
+          <li><b>问题与缺口：</b>重要问题、与原计划的偏离和尚未解决的困难</li>
+          <li><b>待服务与待确认：</b>团队要跟进的事，以及需要客户确认的事实或选择</li>
+          <li><b>下一步优先建议：</b>方向、方案、适配产品与行动统一排序，说明理由和条件</li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <span class="tag g">共同服务</span>
+        <h4 style="font-family:var(--serif);font-size:19px">客户服务包：按任务组合交付能力</h4>
+        <p style="margin-bottom:10px">管理适用场景、优先级、渠道、执行步骤和合规要求，内部由四类组件组成。</p>
+        <div class="grid g2" style="gap:10px;margin:12px 0">
+          <div style="background:var(--lav);border-radius:11px;padding:13px"><b style="font-size:13.5px">内容资产</b><p style="font-size:12.5px;margin:3px 0 0">解读、投研观点、说明与教育内容</p></div>
+          <div style="background:var(--lav);border-radius:11px;padding:13px"><b style="font-size:13.5px">工具能力</b><p style="font-size:12.5px;margin:3px 0 0">诊断、分析、规划、交易与查询工具</p></div>
+          <div style="background:var(--lav);border-radius:11px;padding:13px"><b style="font-size:13.5px">方法脚本</b><p style="font-size:12.5px;margin:3px 0 0">SOP、服务理念、沟通方法与流程</p></div>
+          <div style="background:var(--lav);border-radius:11px;padding:13px"><b style="font-size:13.5px">方案模板</b><p style="font-size:12.5px;margin:3px 0 0">可因人调整的规划与服务方案</p></div>
+        </div>
+        <div class="callout dark-bg" style="padding:16px 18px;font-size:13px"><b>AI 的工作：</b>读取授权范围内的客户主线 → 选择并拼装服务组件 → 生成本次表达与操作 → 把确认、执行和结果写回；统一事实与优先建议在全流程保持一致。</div>
+      </div>
+    </div>
+
+    <h3 class="block-title reveal">3.2 客户数据全景：七个业务域 × 五个加工层</h3>
+    <p class="muted reveal" style="margin:-6px 0 14px">横读七个业务域，纵读一条信息从采集到交付的五个层次；客户明确的用钱计划与模型推测分别记录，冲突、过期或仅模型推断时保留待核状态及责任人。</p>
+    <div class="tbl-wrap reveal">
+      <table class="tbl" style="min-width:980px;font-size:12.8px">
+        <thead>
+          <tr>
+            <th style="width:130px">加工层 ＼ 数据域</th>
+            <th>身份与关系<br><span style="font-weight:500;opacity:.75">人·家庭·代理·授权</span></th>
+            <th>人生与目标<br><span style="font-weight:500;opacity:.75">什么事·何时·多少钱</span></th>
+            <th>家庭财务<br><span style="font-weight:500;opacity:.75">资产·负债·收支·保障</span></th>
+            <th>投资与交易<br><span style="font-weight:500;opacity:.75">持仓·申赎·损益·费用</span></th>
+            <th>风险与约束<br><span style="font-weight:500;opacity:.75">适当性·承受度·限制</span></th>
+            <th>行为与偏好<br><span style="font-weight:500;opacity:.75">触点·意愿·渠道·频率</span></th>
+            <th>服务与承诺<br><span style="font-weight:500;opacity:.75">交付·反馈·未尽事项</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><b>L0 原始资料</b><br><span class="muted">保留原貌与出处</span></td><td>实名主档、授权单</td><td>会谈录音、目标卡</td><td>授权账单、保单摘要</td><td>持仓快照、订单流水</td><td>风险测评表、本人陈述</td><td>渠道互动事件</td><td>工单、纪要、回执</td></tr>
+          <tr><td><b>L1 证据与事件</b><br><span class="muted">定位原文或流水</span></td><td>谁以何身份授权</td><td>说话人、原句、音轨</td><td>站内站外金额与日期</td><td>同一笔取用的受理与到账时点</td><td>测评有效期、损失原话</td><td>何时咨询、是否送达</td><td>谁答应何时回复</td></tr>
+          <tr><td><b>L2 档案事实</b><br><span class="muted">来源确认·版本化</span></td><td>账户归属与可见范围</td><td>本人确认的目标安排</td><td>为目标安排的资金</td><td>账务确认份额与状态</td><td>有效风险等级与限制</td><td>已选渠道与免扰时段</td><td>在办事项、承诺时限</td></tr>
+          <tr><td><b>L3 计算与判断</b><br><span class="muted">区分计算与待核推断</span></td><td>授权剩余天数待核</td><td>距用款日天数、优先级</td><td>目标缺口、另笔可用性</td><td>净投入损益、款项用途</td><td>风测到期、风险感受变化</td><td>开启次数、是否需解释</td><td>承诺超期、重复工单</td></tr>
+          <tr><td><b>L4 交付与结果</b><br><span class="muted">看得见的动作与回执</span></td><td>关系变更/撤回回执</td><td>档案目标页、确认日期</td><td>规划摘要、复核时间</td><td>到账查询并告知客户</td><td>复评发起、结果回流</td><td>提醒合并、免扰回执</td><td>接手交付、验收留痕</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout reveal" style="margin-top:14px;font-size:13.5px"><b>结果回流闭环：</b>L4 服务回执 → L1 新证据 → L2 核实后更新 → L3 重新计算 → L4 刷新档案与服务包。客户确认目标，账务确认交易；服务回执带着依据回到客户档案，已核事实更新下一次服务，待核判断继续保留出处。</div>
+
+    <h3 class="block-title reveal">3.3 一份资料如何变成一次服务：五层同心圆</h3>
+    <div class="grid" style="grid-template-columns:1.05fr .95fr;gap:20px;align-items:center">
+      <div class="card reveal" style="padding:26px;text-align:center">
+        <svg viewBox="0 0 520 420" width="100%" role="img" aria-label="客户数据五层同心圆">
+          <defs>
+            <radialGradient id="g1" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#7356D8"/><stop offset="100%" stop-color="#5B3FC0"/>
+            </radialGradient>
+          </defs>
+          <g transform="translate(260,210)">
+            <circle r="190" fill="#EAE4FB"/>
+            <circle r="150" fill="#DDD3F7"/>
+            <circle r="112" fill="#C9BBF8"/>
+            <circle r="76" fill="#9B86E8"/>
+            <circle r="42" fill="url(#g1)"/>
+            <text x="0" y="6" text-anchor="middle" fill="#fff" font-size="20" font-weight="700">身份</text>
+            <text x="0" y="-58" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">证据</text>
+            <text x="0" y="-94" text-anchor="middle" fill="#332670" font-size="14" font-weight="700">客户档案</text>
+            <text x="0" y="-132" text-anchor="middle" fill="#332670" font-size="14" font-weight="700">实时情境</text>
+            <text x="0" y="-170" text-anchor="middle" fill="#4A3DA0" font-size="14" font-weight="700">服务行动</text>
+            <text x="0" y="78" text-anchor="middle" fill="#fff" font-size:11">可回查的来源</text>
+            <text x="0" y="116" text-anchor="middle" fill="#332670" font-size:11">已确认的客户事实</text>
+            <text x="0" y="154" text-anchor="middle" fill="#332670" font-size:11">当下的问题与服务时机</text>
+            <text x="0" y="205" text-anchor="middle" fill="#4A3DA0" font-size:11">调用服务包，执行后回写</text>
+          </g>
+        </svg>
+      </div>
+      <div class="reveal">
+        <ul class="tight" style="font-size:13.5px">
+          <li><b>证据：</b>业务与账户、交易持仓、数字行为、文档资料、对话纪要、服务承诺关联到人；语音可回原句，订单可回源系统与时点。</li>
+          <li><b>客户档案：</b>按身份关系、财富目标、偏好约束、服务记忆组织；明确计划与模型推测分别记录，家庭成员各自授权。</li>
+          <li><b>实时情境：</b>合并当下提问、账户事件、未履约承诺和当前负责人，核对是否过期、是否已有团队处理、客户是否希望被联系。</li>
+          <li><b>服务行动：</b>给出触发理由、可执行动作、材料与时限；小顾处理标准事项，复杂判断派顾问或专家，接手、转派、完成都有回执。</li>
+        </ul>
+        <p class="muted" style="margin-top:10px">客户身份贯穿全程，每一层都保留资料来源与可见范围。</p>
+      </div>
+    </div>
+
+    <h3 class="block-title reveal">3.4 客户服务的对象与流向</h3>
+    <div class="card reveal" style="overflow-x:auto">
+      <div style="display:flex;align-items:stretch;gap:0;min-width:860px">
+        <div class="node" style="flex:1;background:var(--lav)">多源证据<small>账户 · 交易 · 企微<br>语音 · 报告 · 工单</small></div>
+        <div style="display:grid;place-items:center;color:var(--violet);font-weight:800;padding:0 8px">→</div>
+        <div class="node" style="flex:1.1">客户 360 档案<small>客户、目标与限制<br>当前状态与历史版本</small></div>
+        <div style="display:grid;place-items:center;color:var(--violet);font-weight:800;padding:0 8px">⇉</div>
+        <div style="flex:2.4;display:grid;grid-template-rows:1fr 1fr;gap:8px">
+          <div class="node" style="background:var(--teal-soft);border-color:#9EDBD2;color:#0C6B62"><b>面向客户</b>｜客户财富档案（看得懂、可以更正）</div>
+          <div class="node" style="background:var(--night2);color:#fff;border-color:var(--night3)"><b style="color:var(--gold)">面向交付</b>｜服务事项（目标 · 责任人 · 期限）→ 客户服务包（按任务与权限组装）→ 客户服务记录（动作 · 反馈 · 回执）</div>
+        </div>
+      </div>
+      <p class="muted" style="margin-top:14px">↩ 回流：按证据复核，更新事实、承诺或规则，再生成新版本，写回客户 360 档案；客户的确认、补充或纠错同步进入财富档案。</p>
+    </div>
+
+    <h3 class="block-title reveal">3.5 哪些能力全公司共用，哪些产品直接交给客户</h3>
+    <div class="tbl-wrap reveal">
+      <table class="tbl">
+        <thead><tr><th style="width:20%">层次</th><th style="width:26%">对象</th><th>建设内容</th></tr></thead>
+        <tbody>
+          <tr><td>数据底座</td><td><b>客户身份、授权与事实</b></td><td><b>接入：</b>账户、交易、测评、企微、录音、附件；<b>新建：</b>本人和家人的账户关系、资料原始出处、变更时间，以及有分歧时向谁核对。账户、交易和测评继续维护各自业务事实，共用能力负责归到正确的人和目标。</td></tr>
+          <tr><td>服务能力</td><td><b>目标、事项与服务包</b></td><td><b>新建：</b>按问题分给合适团队，明确谁跟进、哪天回复，用同一份服务包交接并留下答复；<b>共用：</b>同一版本可由人阅读，也可由系统和 AI 按权限调用。</td></tr>
+          <tr><td>产品入口</td><td><b>财富档案与一线工作区</b></td><td><b>客户：</b>在且慢 App、小顾看档案、补充目标、追问进度；<b>团队：</b>在顾问工作台、客服与运营系统领取事项、协作和反馈。财富档案把客户能看懂、能更正的结果交给本人。</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="block-title reveal">3.6 Q1 三条端到端服务链：以业务结果验证底座</h3>
+    <div class="grid g3">
+      <div class="card reveal"><span class="tag v">PILOT 01</span><h4>新客财务规划</h4><p style="margin-bottom:10px">外部 AI / 小顾 → 用途与目标 → 统一方案 → 注册与办理 → 持续跟进</p><p class="muted">验证外部获客、Personal Agent、App 规划工具、统一推荐与入金转化。</p></div>
+      <div class="card reveal"><span class="tag b">PILOT 02</span><h4>存量客户账户服务</h4><p style="margin-bottom:10px">异常 / 波动 / 月报 → 账户解读 → 诊断工具 → 客户行动 → 结果回流</p><p class="muted">验证主动服务、动态 UI、跨端待办接续与需求解决率。</p></div>
+      <div class="card reveal"><span class="tag t">PILOT 03</span><h4>高客检视与协同</h4><p style="margin-bottom:10px">每日任务 → 会前准备 → 服务包与专家 → 客户回执 → 承诺与回访</p><p class="muted">验证 AI 顾问工作台、高客服务目录、专业交付和记录闭环。</p></div>
+    </div>
+
+    <h3 class="block-title reveal">3.7 共用能力建设季度节奏</h3>
+    <div class="quarters reveal">
+      <div class="q"><div class="qhead"><b>Q1</b><span>接通首批事实</span></div><h4>首版 360、档案与服务包目录</h4><ul><li>以月报、会谈和顾问跟进为样板</li><li>关联身份、授权、账户、目标与会谈证据</li><li>建服务包目录与回执规范</li></ul></div>
+      <div class="q"><div class="qhead"><b>Q2</b><span>三端接续</span></div><h4>三端接续同一事项</h4><ul><li>App、小顾、工作台用相同档案与服务包版本</li><li>跑通纠错、移交、暂停、冲突和恢复</li><li>会谈/月报生成自动派任务</li></ul></div>
+      <div class="q"><div class="qhead"><b>Q3</b><span>团队可配置</span></div><h4>业务团队能配置服务</h4><ul><li>客服、运营、投顾与交易运营接入</li><li>可配置适用条件、维护人、触发事件与交付标准</li><li>各端启用同一版本</li></ul></div>
+      <div class="q"><div class="qhead"><b>Q4</b><span>按效果维护</span></div><h4>按效果维护服务包</h4><ul><li>复核覆盖、质量、投诉、成本与使用团队</li><li>发布新版本，保留在办事项的历史版本</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 04 产品线规划 ===== -->
+<section id="s4">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-no serif">04</div>
+      <div>
+        <span class="kicker">PRODUCT ROADMAP</span>
+        <h2>四条产品线与全年季度路线</h2>
+        <p>七条产品线共用同一客户主线，按季度递进交付：Q1 接通事实与首批能力，Q2 三端接续与首笔业务，Q3 放大试点与正式版，Q4 升级形态、复制入口并沉淀可组装能力。</p>
+      </div>
+    </div>
+
+    <h3 class="block-title reveal">4.0 全线季度路线总表</h3>
+    <div class="tbl-wrap reveal">
+      <table class="tbl" style="min-width:1080px;font-size:12.5px">
+        <thead><tr><th style="width:120px">产品线 ｜ 全年目标</th><th>Q1 · 1–3 月</th><th>Q2 · 4–6 月</th><th>Q3 · 7–9 月</th><th>Q4 · 10–12 月</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><b>共用服务</b><br><span class="muted">ONE Customer<br>同一件事跨入口接续</span></td>
+            <td>接通首批事实：月报/会谈/顾问跟进样板，关联身份授权账户目标，建目录与回执规范</td>
+            <td>三端接续同一事项：相同档案与服务包版本，跑通纠错、移交、暂停、冲突、恢复</td>
+            <td>业务团队能配置：客服/运营/投顾/交易运营接入，配置条件、维护人、事件与交付标准</td>
+            <td>按效果维护服务包：复核覆盖、质量、投诉、成本，版本化管理在办事项</td>
+          </tr>
+          <tr>
+            <td><b>且慢 App</b><br><span class="muted">提升重点旅程<br>需求解决率</span></td>
+            <td>在账户页找到下一步：档案/月报/持仓解读/求助首批组件，摸清开户授权与到账中断点</td>
+            <td>业务工具快速发布：体检、目标规划、交易进度卡可嵌入页面和小顾，方案可继续修订预约</td>
+            <td>客户自订服务：选择关注目标、服务卡与提醒频率，首页优先显示已订阅与在办事项</td>
+            <td>一级页面升级：首页/资产页上线“智能＋自订服务”，复测任务完成、重复求助与满意度</td>
+          </tr>
+          <tr>
+            <td><b>AI 小顾 4.0</b><br><span class="muted">Personal Agent<br>服务完成与转化</span></td>
+            <td>记住人也记住事：按目标恢复进度，接入共享档案与首批服务包，教育金/月报离线评测、定投模拟单</td>
+            <td>对话里办成首笔业务：定投灰度创建查询暂停，小顾预填、客户确认、状态回写，首扣另核</td>
+            <td>语音和持续跟进：同一笔目标语音复核，PA 按本人选择跟进，复杂事项交原顾问</td>
+            <td>动态界面与服务扩展：按进度呈现解读/比较/确认/回执组件，扩展申购赎回等已验证场景</td>
+          </tr>
+          <tr>
+            <td><b>智能运营 L3</b><br><span class="muted">跨端经营<br>增量解决与首投</span></td>
+            <td>运营规则离线回放：新客/存量两组旅程，定义事件、许可、频控、退出、对照组与正式回执</td>
+            <td>两个场景小流量试点：千问新客教育金、App 老客月报解读，只选已验收触点，记录中断抑制</td>
+            <td>按增量放大：同来源同期合格客户对照，规则扩到目标到期、计划异常，小顾或原顾问承接</td>
+            <td>常态化运营：按客群/事件/服务包复盘有效服务、净流入、退订客诉，撤回负效规则</td>
+          </tr>
+          <tr>
+            <td><b>高客服务与工作台</b><br><span class="muted">新客展业、存量管户<br>顾问独立展业</span></td>
+            <td>服务全景和任务首版：嵌 SCRM 归属、360、档案与服务包，试会后规划/赎回跟进，模拟派单培训</td>
+            <td>核心功能与培训落地：接单、待审报告、交付回写，主管负荷视图、成长训练、双轨派单</td>
+            <td>部分作业 L2→L3：系统监控、准备材料、派给责任人，扩大管户与专家协作，按质量负荷扩容</td>
+            <td>标准作业能组装输出：九项作业、分层服务包、年度复盘与能力带教，复盘保有净流入贡献</td>
+          </tr>
+          <tr>
+            <td><b>盈米 AI 实验室</b><br><span class="muted">生产与试用<br>应用·模板·案例</span></td>
+            <td>启动 1,000 名种子内测：分计邀约/首成/四周复用，首批四笔钱、基金比较、持仓体检、定投陪伴</td>
+            <td>发布客户和顾问案例集：专题设专业维护人，第二团队用模板完成任务，更新能力目录</td>
+            <td>实验室正式版：精选作品、作者任务与版本管理，按运行与复用调整分发激励</td>
+            <td>成熟作品机构交付：有维护、可评测、已复用内容交 OAP 分发，评估作者留存与交付成本</td>
+          </tr>
+          <tr>
+            <td><b>AI 开放平台 OAP</b><br><span class="muted">对 AI 与机构<br>2–3 种商业模式</span></td>
+            <td>统一账户权限权益：Key/OAuth 归属，按用户机构应用渠道授权，积分账本、支付订单与权益到账</td>
+            <td>可接入可收款：沙箱样例、验收用例、生产权限用量，试付资源包/机构年包，验证退款对账奖励</td>
+            <td>重点合作与任务体系：千问授权至且慢承接，任务中心、机构权限用量结算，同口径跟踪新客存量</td>
+            <td>复制入口输出 Agent：第二入口/机构按 MCP、Skill、Agent/A2A 接入，按实收续用毛益定投入</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 4.1 且慢 App -->
+    <div class="prod reveal">
+      <div class="prod-top">
+        <div class="prod-intro">
+          <div class="pname"><div class="logo" style="background:linear-gradient(140deg,#7356D8,#9B86E8)">A</div><h3>且慢 App</h3></div>
+          <div class="slogan">每笔钱都有安排，每个页面都有下一步</div>
+          <p>成为客户自己的智能财富管理桌面，帮助客户做好财务规划、管好每笔钱，并自由组织常用服务。功能模块化、卡片组件化、AI 可复用，动态 AI 顾问助手与静态页面深度整合，逐步升级为“智能＋自订服务”。</p>
+          <div class="grid g2" style="gap:10px;margin-top:16px">
+            <div style="border:1px solid var(--line);border-radius:11px;padding:13px"><b style="font-size:13.5px">① 围绕客户当下组织页面</b><p style="font-size:12.5px;margin:4px 0 0">统一引导规则 · 优先建议卡片 · 跨页待办接续</p></div>
+            <div style="border:1px solid var(--line);border-radius:11px;padding:13px"><b style="font-size:13.5px">② 业务工具组件化生产</b><p style="font-size:12.5px;margin:4px 0 0">组件目录 · 发布规范 · 权限与合规配置，多端复用</p></div>
+            <div style="border:1px solid var(--line);border-radius:11px;padding:13px"><b style="font-size:13.5px">③ 动态 AI 融入主场景</b><p style="font-size:12.5px;margin:4px 0 0">动态服务卡 · 场景化工具 · 可解释建议</p></div>
+            <div style="border:1px solid var(--line);border-radius:11px;padding:13px"><b style="font-size:13.5px">④ 客户掌握服务自订权</b><p style="font-size:12.5px;margin:4px 0 0">服务订阅 · 组件组合 · 一级页面自订</p></div>
+          </div>
+        </div>
+        <div class="prod-aside">
+          <span class="tag">2027 新形态</span>
+          <h4>打开之后，先看到此刻最值得处理的一件事</h4>
+          <p style="margin-bottom:14px">结构保持熟悉，内容、工具和下一步随真实需求变化；复杂能力收进可组合服务，客户始终掌握节奏。</p>
+          <ul>
+            <li><b style="color:#fff">新客：</b>从这笔钱的用途开始</li>
+            <li><b style="color:#fff">规划客户：</b>接着上次未完成的目标继续</li>
+            <li><b style="color:#fff">持仓客户：</b>优先处理异常与重要变化</li>
+            <li><b style="color:#fff">自订客户：</b>自己管理常用服务与主题</li>
+          </ul>
+        </div>
+      </div>
+      <div class="prod-body">
+        <div class="quarters">
+          <div class="q"><div class="qhead"><b>Q1</b><span>统一</span></div><h4>档案与首批页面</h4><ul><li>客户全面数据与财富档案共用</li><li>首页、持仓、规划接入下一步</li><li>统一建议与排除规则上线</li></ul></div>
+          <div class="q"><div class="qhead"><b>Q2</b><span>提效</span></div><h4>组件化快速发布</h4><ul><li>业务工具标准组件发布</li><li>动态服务卡进入主场景</li><li>与小顾同步任务和结果</li></ul></div>
+          <div class="q"><div class="qhead"><b>Q3</b><span>自订</span></div><h4>客户创建个性化服务</h4><ul><li>服务订阅与自由组合</li><li>关注主题与常用工具管理</li><li>授权、频控和偏好完善</li></ul></div>
+          <div class="q"><div class="qhead"><b>Q4</b><span>升级</span></div><h4>一级页面智能＋自订</h4><ul><li>完成一级页面新形态升级</li><li>静态与动态服务统一编排</li><li>形成组件运营机制</li></ul></div>
+        </div>
+        <div class="metrics"><span class="metric-chip">需求解决率</span><span class="metric-chip">下一步建议完成率</span><span class="metric-chip">服务持续使用率</span><span class="metric-chip">工具发布周期</span><span class="metric-chip">组件跨端复用率</span><span class="metric-chip">客户满意度</span></div>
+      </div>
+    </div>
+
+    <!-- 4.2 AI 小顾 -->
+    <div class="prod reveal">
+      <div class="prod-top">
+        <div class="prod-intro">
+          <div class="pname"><div class="logo" style="background:linear-gradient(140deg,#D6A03E,#E8CB8E);color:#3a2c08">G</div><h3>AI 小顾 4.0</h3></div>
+          <div class="slogan">随时可问，主动相伴，事情接着办</div>
+          <p>成为且慢服务主入口与个人财富管理 Personal Agent，以对话、语音、动态 UI 和真人协同承载全部且慢服务。用户可在小顾完成所有且慢服务，提升复用率、持续使用率、转化率与入金规模。</p>
+          <div class="grid g2" style="gap:10px;margin-top:16px">
+            <div style="border:1px solid var(--line);border-radius:11px;padding:13px"><b style="font-size:13.5px">① 从提问直接进入办理</b><p style="font-size:12.5px;margin:4px 0 0">解读、规划、诊断、交易、售后连续衔接，无需重复描述背景（Q1 交易 AI 化 · Q3 全覆盖）</p></div>
+            <div style="border:1px solid var(--line);border-radius:11px;padding:13px"><b style="font-size:13.5px">② 持续跟进重要变化</b><p style="font-size:12.5px;margin:4px 0 0">中断、扣款异常、波动、订单进度、顾问回复主动跟进</p></div>
+            <div style="border:1px solid var(--line);border-radius:11px;padding:13px"><b style="font-size:13.5px">③ 形成客户自己的 Agent</b><p style="font-size:12.5px;margin:4px 0 0">个人上下文 · 长期任务 · 可纠正的服务记忆</p></div>
+            <div style="border:1px solid var(--line);border-radius:11px;padding:13px"><b style="font-size:13.5px">④ 选择最合适的交互形式</b><p style="font-size:12.5px;margin:4px 0 0">语音模式 · 动态 UI · 真人无缝接力</p></div>
+          </div>
+        </div>
+        <div class="prod-aside">
+          <span class="tag">核心能力</span>
+          <h4>记得、判断、接着办</h4>
+          <p style="margin-bottom:12px">每次生成与推荐读取同一份客户主线，按需调用服务包，遵循统一优先建议。</p>
+          <ul>
+            <li><b style="color:#fff">客户确认：</b>信息是否正确、是否需要修改</li>
+            <li><b style="color:#fff">小顾判断：</b>此刻最该解决什么</li>
+            <li><b style="color:#fff">小顾调用：</b>最合适的内容、工具与方案</li>
+            <li><b style="color:#fff">真人接力：</b>携带完整背景继续服务</li>
+          </ul>
+        </div>
+      </div>
+      <div class="prod-body">
+        <div class="quarters">
+          <div class="q"><div class="qhead"><b>Q1</b><span>能办</span></div><h4>交易能力 AI 化</h4><ul><li>核心交易查询与办理接入</li><li>交易前后读取并更新档案</li><li>风险确认、权限与人工兜底</li></ul></div>
+          <div class="q"><div class="qhead"><b>Q2</b><span>持续</span></div><h4>语音＋Agent＋动态 UI</h4><ul><li>语音交互与动态服务界面</li><li>持续任务与主动跟进</li><li>可查看修正的个人记忆</li></ul></div>
+          <div class="q"><div class="qhead"><b>Q3</b><span>全覆盖</span></div><h4>覆盖全部且慢服务</h4><ul><li>补齐服务目录与办理链路</li><li>多任务统一优先级呈现</li><li>客服、顾问接续同一上下文</li></ul></div>
+          <div class="q"><div class="qhead"><b>Q4</b><span>优化</span></div><h4>体验与增长收口</h4><ul><li>主动服务与交互稳定化</li><li>提升复用与需求解决</li><li>优化转化和入金服务链</li></ul></div>
+        </div>
+        <div class="metrics"><span class="metric-chip">服务覆盖率</span><span class="metric-chip">持续使用率</span><span class="metric-chip">需求解决率</span><span class="metric-chip">任务完成率</span><span class="metric-chip">主动服务响应率</span><span class="metric-chip">真人转接完成率</span><span class="metric-chip">转化率与入金规模</span></div>
+      </div>
+    </div>
+
+    <!-- 4.3 智能运营 L3 -->
+    <h3 class="block-title reveal">4.3 智能运营转化 L3：让主动服务可被增量验证</h3>
+    <div class="grid g4 reveal">
+      <div class="card"><span class="tag v">Q1 回放</span><h4>运营规则离线回放</h4><p>划分新客与存量两组旅程，定义事件、触达许可、频控、退出、对照组及每个阶段的正式回执。</p></div>
+      <div class="card"><span class="tag b">Q2 试点</span><h4>两个场景小流量试点</h4><p>千问新客续办教育金、App 老客主动解读月报；每轮只选一个已验收触点，记录中断与抑制原因。</p></div>
+      <div class="card"><span class="tag t">Q3 放大</span><h4>按增量放大</h4><p>对照同来源、同期合资格客户，把已验证规则扩到目标到期、计划异常等事项，由小顾或原顾问承接。</p></div>
+      <div class="card"><span class="tag g">Q4 常态</span><h4>形成常态化运营</h4><p>按客群、事件和服务包复盘有效服务、净流入、退订与客诉；撤回负效规则，保留高质量触达。</p></div>
+    </div>
+    <p class="muted reveal" style="margin-top:10px">核心命题：验证主动服务带来的增量解决、新客首投与留存，并明确什么情况下等待、停止或转人。</p>
+
+    <!-- 4.4 AI 实验室 -->
+    <h3 class="block-title reveal">4.4 盈米 AI 实验室：让业务作者可持续生产服务</h3>
+    <div class="grid g4 reveal">
+      <div class="card"><span class="tag v">Q1 内测</span><h4>1,000 名种子用户内测</h4><p>原稿招募目标，分开统计邀约、首次成功与四周复用；首批做四笔钱、基金比较与持仓体检、定投陪伴。</p></div>
+      <div class="card"><span class="tag b">Q2 示范</span><h4>发布客户和顾问案例集</h4><p>每个专题指定专业维护人，第二团队用模板完成任务，记录修订与专业评测，更新能力目录。</p></div>
+      <div class="card"><span class="tag t">Q3 正式版</span><h4>实验室正式版</h4><p>上线精选作品、作者任务与版本管理，按他人成功运行与复用调整分发和激励。</p></div>
+      <div class="card"><span class="tag g">Q4 交付</span><h4>成熟作品用于机构交付</h4><p>有维护人、可评测、已获复用的内容交给 OAP 分发，评估作者留存与交付成本。</p></div>
+    </div>
+
+    <!-- 4.5 OAP -->
+    <div class="prod reveal">
+      <div class="prod-top">
+        <div class="prod-intro">
+          <div class="pname"><div class="logo" style="background:linear-gradient(140deg,#4C7FE0,#8FB0F2)">O</div><h3>盈米 AI 开放平台 OAP</h3></div>
+          <div class="slogan">能力走出去，新客与价值走回来</div>
+          <p>统一封装且慢的内容、工具、服务与 Agent，连接外部 AI、超级流量平台、手机与设备、机构合作和自营生态；持续从 AI 流量入口获取且慢新客，建设盈米 AI 品牌力，走通 2–3 种可对账的商业模式。</p>
+          <ul class="tight" style="margin-top:14px">
+            <li><b>能力分类分级与标准输出：</b>明确用途、权限、组合方式、版本与效果，能力目录 · 接入规范 · 分级授权 · 调用与效果管理</li>
+            <li><b>合作入口接回完整服务：</b>外部意图连接注册、规划、办理和持续服务，形成分渠道经营闭环</li>
+            <li><b>AI 实验室持续共创：</b>聚集种子用户与案例，验证新能力并回流各产品</li>
+            <li><b>自营生态与商业闭环：</b>账户、积分、支付和运营，验证可持续模式并复制有效路径</li>
+          </ul>
+        </div>
+        <div class="prod-aside">
+          <span class="tag">开放能力四个层级</span>
+          <h4>边界清晰，组合灵活，效果可衡量</h4>
+          <p style="margin-bottom:12px">客户身份、授权、适当性和统一建议由且慢持续管理。</p>
+          <ul>
+            <li><b style="color:#fff">能力层：</b>内容、工具、方法与方案组件</li>
+            <li><b style="color:#fff">服务层：</b>可直接完成一类任务的服务包</li>
+            <li><b style="color:#fff">Agent 层：</b>接续客户主线的服务协同</li>
+            <li><b style="color:#fff">经营层：</b>账户、激励、支付、转化与结算</li>
+          </ul>
+        </div>
+      </div>
+      <div class="prod-body">
+        <div class="quarters">
+          <div class="q"><div class="qhead"><b>Q1</b><span>开市</span></div><h4>基础体系＋内测</h4><ul><li>账户、积分与支付体系</li><li>Key/OAuth 归属与分级授权</li><li>1,000 名种子内测、能力目录</li></ul></div>
+          <div class="q"><div class="qhead"><b>Q2</b><span>示范</span></div><h4>案例集＋能力升级</h4><ul><li>沙箱样例与验收用例</li><li>试付资源包/机构年包</li><li>验证退款、对账与任务奖励</li></ul></div>
+          <div class="q"><div class="qhead"><b>Q3</b><span>合作</span></div><h4>重点合作＋正式版</h4><ul><li>深做千问授权至且慢承接</li><li>任务中心、权限与用量结算</li><li>用户激励与任务体系</li></ul></div>
+          <div class="q"><div class="qhead"><b>Q4</b><span>复制</span></div><h4>Agent 输出＋商业验证</h4><ul><li>向第二入口和机构复制</li><li>MCP / Skill / Agent / A2A 接入</li><li>走通 2–3 种商业化模式</li></ul></div>
+        </div>
+        <div class="metrics"><span class="metric-chip">外部 AI 新客数与转化率</span><span class="metric-chip">能力调用与复用</span><span class="metric-chip">合作平台活跃</span><span class="metric-chip">实验室 1,000 名种子用户</span><span class="metric-chip">自营日活</span><span class="metric-chip">2–3 种商业化模式</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 05 顾问工作台 ===== -->
+<section id="s5" class="alt">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-no serif">05</div>
+      <div>
+        <span class="kicker">ADVISOR WORKSPACE</span>
+        <h2>AI 顾问工作台与高客服务专项</h2>
+        <p>让顾问打开工作台，就知道今天该服务谁。以每日任务为统一入口，连接客户理解、跟进指引、沟通话术、服务包、协同与记录；以高客服务为首批深度场景，逐步支持顾问、客服、运营、投研专家、产品合规与团队管理者。</p>
+      </div>
+    </div>
+
+    <h3 class="block-title reveal">5.1 三大业务目标</h3>
+    <div class="grid g3">
+      <div class="card reveal"><span class="tag v">线上展业</span><h4>接住商机，跟到实际入金</h4><p>推动首谈、一讲、二讲，落地到实际入金；关注首谈及时率、一讲到二讲转化、成熟批次首笔入金转化。</p></div>
+      <div class="card reveal"><span class="tag t">存量管户</span><h4>人均 500+ 户的承载建设</h4><p>逐批验证服务覆盖、满意度与净流入，守住超额、争取绝对净流入改善。</p></div>
+      <div class="card reveal"><span class="tag g">产能与成长</span><h4>每 40 工时有效服务户数翻倍</h4><p>挑战达到试点基线的 2 倍，同时抽检专业质量；让更多顾问独立完成标准服务。</p></div>
+    </div>
+
+    <h3 class="block-title reveal">5.2 AI 在工作台的三个参与层级</h3>
+    <div class="grid g3">
+      <div class="card reveal" style="border-top:3px solid var(--teal)">
+        <span class="tag t">AI 驱动 · 找到该做的事</span>
+        <h4>主动发现、判断优先级、发起任务</h4>
+        <p>持续读取客户变化、计划进度、承诺与服务信号，将需要处理的事送入团队任务队列。</p>
+        <ul class="tight"><li>发现异常、到期承诺与服务机会</li><li>生成服务原因与建议完成时间</li><li>匹配责任团队与候选服务包</li></ul>
+      </div>
+      <div class="card reveal" style="border-top:3px solid var(--blue)">
+        <span class="tag b">AI 辅助 · 帮人做好专业判断</span>
+        <h4>备材料、生成指引、提供话术工具</h4>
+        <p>把分散信息整理成可执行建议，由顾问、客服或专家确认后交付。</p>
+        <ul class="tight"><li>单客摘要与会前准备</li><li>沟通提纲、解释口径与方案草稿</li><li>工具推荐、专家协同与质量检查</li></ul>
+      </div>
+      <div class="card reveal" style="border-top:3px solid var(--gold)">
+        <span class="tag g">AI 完成 · 自动做完授权工作</span>
+        <h4>执行低风险、规则明确的多步任务</h4>
+        <p>在权限与审批边界内完成执行，保留记录并支持人工抽查、撤销和接管。</p>
+        <ul class="tight"><li>纪要整理、记录填写与任务分派</li><li>获批内容发送、提醒与常规回访</li><li>状态同步、资料催收与档案更新</li></ul>
+      </div>
+    </div>
+
+    <h3 class="block-title reveal">5.3 共用能力如何变成工作台输出</h3>
+    <div class="tbl-wrap reveal">
+      <table class="tbl">
+        <thead><tr><th style="width:22%">共用能力</th><th style="width:38%">工作台输出</th><th>AI 如何参与</th></tr></thead>
+        <tbody>
+          <tr><td>客户 360 ＋ 财富档案</td><td>客户阶段、目标、问题、待确认与服务记忆</td><td>自动汇总、识别变化、标明信息来源与缺口</td></tr>
+          <tr><td>统一优先建议</td><td>今日任务排序、单客下一步、推荐理由与责任角色</td><td>发现任务、解释优先级、匹配 AI 参与层级</td></tr>
+          <tr><td>服务包 ＋ 四类组件</td><td>服务步骤、沟通提纲、内容、工具与方案模板</td><td>按任务检索、组合、生成草稿并完成合规检查</td></tr>
+          <tr><td>服务记录 ＋ 客户回执</td><td>已做事项、客户反馈、承诺、未结问题与下次跟进</td><td>自动纪要、提取待办、更新档案、触发后续任务</td></tr>
+          <tr><td>权限、适当性与审批</td><td>可见信息、可调用工具、可发送内容与人工确认节点</td><td>执行前检查、敏感节点拦截、全程留痕</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="block-title reveal">5.4 工作台六个关键模块</h3>
+    <div class="tbl-wrap reveal">
+      <table class="tbl">
+        <thead><tr><th style="width:20%">模块</th><th style="width:44%">顾问或主管能做什么</th><th>对应业务目标与指标</th></tr></thead>
+        <tbody>
+          <tr><td>客户 360 与财富档案</td><td>一屏查看家庭关系、资金用途、资产负债、持仓、风险约束、沟通原文、服务历史及在用服务包；待核事实交客户或顾问确认。</td><td class="res">缩短建档和备访时间：首谈准备工时、资料补问次数</td></tr>
+          <tr><td>商机派单与客户归属</td><td>新客按需求、顾问专长和剩余工时派单，保留原顾问服务关系；记录接单、首谈、一讲二讲和实际入金。</td><td class="res">承接更多线上新客：首谈及时率、转化、首笔入金转化</td></tr>
+          <tr><td>事件监控与任务中心</td><td>监控会谈结束、赎回意向、用款日及承诺到期；合并同一事项，按轻重缓急派到人，随单给触发依据、服务包与截止时间。</td><td class="res">扩大管户仍能按时履约：覆盖率、逾期未跟进数</td></tr>
+          <tr><td>顾问助手与规划报告</td><td>Copilot 从获授权的会议语音、企微和持仓提取家庭目标、生成规划草稿；顾问核实数据、讲解方案，必要时邀专家会诊。</td><td class="res">加快一讲到二讲：每案总工时、报告一次质检通过率</td></tr>
+          <tr><td>投后陪伴与年度复盘</td><td>按约定生成月度检视、波动解读或用款跟进包；年度报告呈现目标进度、资金进出和收益来源，客户决定写回档案。</td><td class="res">提高存量覆盖和留存：完成率、满意度、净流入与保有</td></tr>
+          <tr><td>主管看板与顾问训练</td><td>按团队查看未服务家庭、负荷、积压和报告质检；把返工案例转成练习，主管按真实交付安排带教和下一批派单。</td><td class="res">独立合格交付周期、每 40 工时有效服务户数</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="block-title reveal">5.5 让顾问围绕客户完成整次服务：六环节责任链</h3>
+    <div class="tbl-wrap reveal">
+      <table class="tbl" style="min-width:960px;font-size:12.8px">
+        <thead><tr><th style="width:13%">作业环节</th><th style="width:31%">工作台应提供</th><th style="width:28%">顾问保留的责任</th><th>应留下的结果</th></tr></thead>
+        <tbody>
+          <tr><td><b>今天服务谁</b></td><td>客户主动需求、约定节点、账户事实变化、超时任务；显示优先级依据</td><td>判断服务时机、任务顺序与客户意愿</td><td>可接单、延期、转派或说明无须处理的队列</td></tr>
+          <tr><td><b>服务前准备</b></td><td>客户 360、事实核对、目标与历史方案、上次沟通与未结问题</td><td>核实关键缺项和矛盾；确定沟通目的</td><td>带来源、时点与待确认项的备访包</td></tr>
+          <tr><td><b>专业分析</b></td><td>账户检视、基金策略比较、资金安排、假设调整和新旧方案对照</td><td>专业判断、方案取舍与适用性确认</td><td>版本一致、可修改、可解释的专业草案</td></tr>
+          <tr><td><b>共同沟通</b></td><td>同屏报告、目标比较、问题清单、费用风险说明与客户确认</td><td>理解真实需要，解释差异，确认客户选择</td><td>经确认的需求、方案和下一步</td></tr>
+          <tr><td><b>服务后落实</b></td><td>授权下整理纪要、待办、预约、办理入口和状态</td><td>确认纪要与对外内容，处理需判断的后续事项</td><td>纪要写回、服务任务、责任人、约定时间</td></tr>
+          <tr><td><b>回访与经营</b></td><td>跟进超时、计划变化、客户异议、服务完成和结果</td><td>决定如何继续关系、何时重新规划</td><td>办结证据、下一服务周期与质量反馈</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="grid g3" style="margin-top:14px">
+      <div class="card reveal"><h4>客户 360</h4><p>优先展示与当前任务有关的信息；资金事实、本人确认、AI 分析和待核实内容可区分。</p></div>
+      <div class="card reveal"><h4>服务任务台</h4><p>准备、待联系、已沟通、待客户、待业务确认、异常和办结可筛选；顾问知道下一步做什么。</p></div>
+      <div class="card reveal"><h4>主管视图</h4><p>看服务积压、履约、质量、客户反馈和人均产能；不能只按外呼或消息数评价。</p></div>
+    </div>
+
+    <h3 class="block-title reveal">5.6 高客服务：从标准动作走向目标导向的长期陪伴</h3>
+    <div class="callout reveal" style="margin-bottom:16px">以客户目标和约束组织服务，不把服务等同于推介产品。新客与管户共用标准、不同阶段分别触发，已有顾问关系保持连续。五阶段细化为<b>九项标准作业</b>，并沉淀分层服务与双轨陪伴机制。</div>
+    <div class="grid g3 reveal" style="gap:10px">
+      <div class="card" style="padding:16px"><span class="pill" style="background:var(--lav2);color:var(--violet-deep)">01</span><b style="margin-left:7px">准入与 KYC</b><p class="muted" style="margin-top:6px">客户目标和风险档案</p></div>
+      <div class="card" style="padding:16px"><span class="pill" style="background:var(--lav2);color:var(--violet-deep)">02</span><b style="margin-left:7px">家庭财务诊断</b><p class="muted" style="margin-top:6px">资金缺口与约束</p></div>
+      <div class="card" style="padding:16px"><span class="pill" style="background:var(--lav2);color:var(--violet-deep)">03</span><b style="margin-left:7px">投资建议书</b><p class="muted" style="margin-top:6px">配置依据与调整条件</p></div>
+      <div class="card" style="padding:16px"><span class="pill" style="background:var(--lav2);color:var(--violet-deep)">04</span><b style="margin-left:7px">沟通实施</b><p class="muted" style="margin-top:6px">决策及授权留痕</p></div>
+      <div class="card" style="padding:16px"><span class="pill" style="background:var(--lav2);color:var(--violet-deep)">05</span><b style="margin-left:7px">持仓监控</b><p class="muted" style="margin-top:6px">组合偏离与风险提醒</p></div>
+      <div class="card" style="padding:16px"><span class="pill" style="background:var(--lav2);color:var(--violet-deep)">06</span><b style="margin-left:7px">持续陪伴</b><p class="muted" style="margin-top:6px">情景化触达和行动</p></div>
+      <div class="card" style="padding:16px"><span class="pill" style="background:var(--lav2);color:var(--violet-deep)">07</span><b style="margin-left:7px">客户复盘</b><p class="muted" style="margin-top:6px">目标更新及收益归因</p></div>
+      <div class="card" style="padding:16px"><span class="pill" style="background:var(--lav2);color:var(--violet-deep)">08</span><b style="margin-left:7px">异议与风险</b><p class="muted" style="margin-top:6px">升级处理与补救</p></div>
+      <div class="card" style="padding:16px"><span class="pill" style="background:var(--lav2);color:var(--violet-deep)">09</span><b style="margin-left:7px">案例归档</b><p class="muted" style="margin-top:6px">脱敏案例和 SOP 迭代</p></div>
+    </div>
+    <div class="grid g2" style="margin-top:14px">
+      <div class="card reveal"><h4>管户分层与双轨陪伴</h4>
+        <ul class="tight"><li><b>深度/重点服务：</b>月度检视或主动沟通＋季度回顾＋年度复盘，复杂事项优先人工</li><li><b>常规服务：</b>定期简报、账户检视、需求变化与市场情景提醒</li><li><b>观察池/被动服务：</b>系统或 AI 辅助标准服务，保留人工接入，已有关系保持连续、不机械降级</li><li><b>异常与满意度：</b>主动识别偏离长期计划的情景，负反馈有回访与补救</li></ul>
+      </div>
+      <div class="card reveal"><h4>先验证两条高价值作业（Q1）</h4>
+        <ul class="tight"><li><b>账户检视：</b>事实包与对账 → 顾问复核 → 客户沟通 → 后续安排 → 结果回收</li><li><b>明确用款：</b>需求整理 → 可用性核对 → 方案比较 → 正式办理 → 到账与异常跟进</li><li>选 3–5 名顾问、限定任务与客户范围试点，并覆盖失败和人工补救</li></ul>
+        <p class="muted" style="margin-top:8px">效率核算含准备、复核、沟通、记录、返工与跟进总工时；“覆盖翻倍”以质量、权益履约与真实使用为前提。</p>
+      </div>
+    </div>
+
+    <h3 class="block-title reveal">5.7 派单框架与顾问成长 AI</h3>
+    <div class="grid g2">
+      <div class="card reveal">
+        <span class="tag v">统一派单框架</span>
+        <h4>新客与管户分别设计，先模拟后上线</h4>
+        <ul class="tight">
+          <li><b>入池资格：</b>统一有效商机、去重、来源与意愿；管户以 V4 资格为基础，保持服务连续性</li>
+          <li><b>匹配排序：</b>展业资格、需求复杂度、训练层级、待服务量；同等条件轮转，避免频繁更换原顾问</li>
+          <li><b>时效回收：</b>接单、首联、确认、跟进留痕；未按约完成进人工复核，不以成交判定回收</li>
+          <li><b>监督迭代：</b>逐单留痕和调整原因，主管授权调整并保留变更记录</li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <span class="tag t">能力建设优先级</span>
+        <h4>P0 / P0 / P1 三类能力</h4>
+        <ul class="tight">
+          <li><b>P0 任务与派单：</b>客户归属、规则匹配、接单、异常复核</li>
+          <li><b>P0 顾问成长 AI：</b>录音/沟通诊断 → 识别短板 → 匹配案例 → 下发练习 → 复测 → 能力报告；AI 评分仅供培养诊断，不直接作为晋级考核结论</li>
+          <li><b>P1 高客服务交付：</b>投后检视、满意度、年度复盘</li>
+        </ul>
+        <p class="muted" style="margin-top:8px">共用底座：客户与任务 ID、规则和权限、数据接口、反馈及写回；对客个性化建议由顾问审核。</p>
+      </div>
+    </div>
+
+    <h3 class="block-title reveal">5.8 两条经营主线与落地节奏</h3>
+    <div class="grid g2">
+      <div class="card reveal" style="border-top:3px solid var(--violet)">
+        <span class="tag v">主线 01 · 线上业务</span>
+        <h4>提人效 · 提名单 · 双轨制 · 管户扩容 · 买方服务</h4>
+        <ul class="tight">
+          <li><b>团队培养：</b>新人培训→上岗陪练（30/60 天评估）→成长期→稳定/资深双通道；分层训战、AI 自主成长、能力追踪认证、专业配置训练、管理梯队</li>
+          <li><b>业务机制：</b>拓展名单→规则派单→提高转化→持续陪伴→经营结果，数据与反馈回流调整规则</li>
+          <li><b>客户可感知七项服务：</b>财富规划与投教、多元配置方案、定期检视与波动期主动触达、日常保障交付、高客活动、高客权益、用户声音闭环</li>
+        </ul>
+      </div>
+      <div class="card reveal" style="border-top:3px solid var(--gold)">
+        <span class="tag g">主线 02 · 带资入组</span>
+        <h4>成熟顾问引入 · 独立展业 · 持续保有 · 规模复制</h4>
+        <ul class="tight">
+          <li><b>四条工作线：</b>长期品牌（高客案例＋理财师人物内容）、联合拓展（BD 建联＋候选池经营）、机制吸引（买方定位＋基本法＋赋能）、业务落地（入职准备＋展业陪跑＋资源试配）</li>
+          <li><b>经营漏斗：</b>有效建联 → 深度沟通 → 签约到岗 → 独立展业 → 持续保有</li>
+          <li><b>节奏：</b>2026.12 立即启动 → 2027 Q1 滚动引入到岗即展业 → Q2 验证渠道与支持机制 → 下半年持续引入复制有效打法</li>
+        </ul>
+      </div>
+    </div>
+    <div class="quarters reveal" style="margin-top:16px">
+      <div class="q"><div class="qhead"><b>Q1</b><span>首版</span></div><h4>服务全景和任务首版</h4><ul><li>嵌入 SCRM、360、档案与服务包</li><li>试会后规划、赎回跟进</li><li>模拟派单并培训试点组</li></ul></div>
+      <div class="q"><div class="qhead"><b>Q2</b><span>落地</span></div><h4>核心功能与培训落地</h4><ul><li>接通接单、待审报告、交付回写</li><li>主管负荷视图、成长训练</li><li>第二组顾问独立使用、双轨派单</li></ul></div>
+      <div class="q"><div class="qhead"><b>Q3</b><span>升级</span></div><h4>部分作业 L2 到 L3</h4><ul><li>系统监控、备料、派给责任人</li><li>扩大管户与专家协作</li><li>按服务质量和负荷扩容</li></ul></div>
+      <div class="q"><div class="qhead"><b>Q4</b><span>输出</span></div><h4>标准作业能组装输出</h4><ul><li>沉淀九项作业与分层服务包</li><li>年度复盘与能力带教</li><li>复盘保有、净流入和贡献</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 06 北极星 ===== -->
+<section id="s6">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-no serif">06</div>
+      <div>
+        <span class="kicker">NORTH STAR METRICS</span>
+        <h2>北极星：可信赖的财富服务价值</h2>
+        <p>不把上线视为终点，用四个核心问题同时管理客户结果、业务增长、组织效率与风险护栏；量化逻辑为“且慢客户、规模、满意度 × 盈米 AI 用户、商业价值”。</p>
+      </div>
+    </div>
+
+    <div class="callout dark-bg reveal" style="text-align:center;margin-bottom:24px;font-size:18px;font-family:var(--serif)">
+      可信赖的财富服务价值 ＝ <b>且慢客户 · 规模 · 满意度</b> × <b>盈米 AI 用户 · 商业价值</b>
+    </div>
+
+    <div class="grid g2">
+      <div class="card reveal" style="border-left:4px solid var(--violet)"><span class="tag v">用户价值</span><h4>服务是否真正完成？</h4><ul class="tight"><li>有效服务完成率</li><li>问题解决与满意度</li><li>留存与持续建档</li></ul><p class="muted" style="margin-top:8px">Q1 建口径，全年逐季提升</p></div>
+      <div class="card reveal" style="border-left:4px solid var(--gold)"><span class="tag g">业务增长</span><h4>服务是否带来增长？</h4><ul class="tight"><li>分渠道新客与转化</li><li>收费、续费与规模</li><li>推荐与自然增长</li></ul><p class="muted" style="margin-top:8px">按来源与服务链分别复盘</p></div>
+      <div class="card reveal" style="border-left:4px solid var(--teal)"><span class="tag t">组织效率</span><h4>能力是否持续复用？</h4><ul class="tight"><li>顾问人均服务量</li><li>能力复用与接入周期</li><li>单次成功服务成本</li></ul><p class="muted" style="margin-top:8px">周期缩短，复用与效率提升</p></div>
+      <div class="card reveal" style="border-left:4px solid var(--coral)"><span class="tag c">风险护栏</span><h4>结果是否可信可控？</h4><ul class="tight"><li>专业评测与合规通过</li><li>人工接管与风险事件</li><li>授权撤回与投诉</li></ul><p class="muted" style="margin-top:8px">执行前检查、敏感节点拦截、全程留痕</p></div>
+    </div>
+
+    <h3 class="block-title reveal">五层结果指标与 2027 目标方向</h3>
+    <div class="tbl-wrap reveal">
+      <table class="tbl">
+        <thead><tr><th style="width:22%">结果层面</th><th style="width:48%">核心指标</th><th>2027 目标方向</th></tr></thead>
+        <tbody>
+          <tr><td>客户问题被解决</td><td>需求解决率、下一步完成率、持续服务率、客户满意度</td><td class="res">Q1 建口径，全年逐季提升</td></tr>
+          <tr><td>服务带来业务增长</td><td>新客转化、规划完成、交易转化、入金规模</td><td class="res">按来源与服务链分别复盘</td></tr>
+          <tr><td>团队交付更高效</td><td>每日任务完成、跟进及时率、准备耗时、记录完整率、AI 完成质量</td><td class="res">周期缩短，复用与效率提升</td></tr>
+          <tr><td>开放生态形成规模</td><td>AI 新客、渠道转化、能力调用、合作活跃、实验室种子用户</td><td class="res">Q1 内测 1,000 名种子用户</td></tr>
+          <tr><td>商业模式得到验证</td><td>付费、机构合作或其他模式的有效收入与交付成本</td><td class="res">全年走通 2–3 种模式</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 07 组织与生态位 ===== -->
+<section id="s7" class="alt">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-no serif">07</div>
+      <div>
+        <span class="kicker">ORGANIZATION & PM NICHE</span>
+        <h2>产品组织与生态位升级</h2>
+        <p>当模型能力成为公共资源，产品团队的差异化来自问题质量、系统设计与结果责任：从人与系统的翻译官，转为业务与 AI 的架构师。</p>
+      </div>
+    </div>
+
+    <h3 class="block-title reveal">7.1 产品转型六个维度</h3>
+    <div class="tbl-wrap reveal">
+      <table class="tbl">
+        <thead><tr><th style="width:15%">维度</th><th style="width:40%">过去</th><th>现在 / 未来</th></tr></thead>
+        <tbody>
+          <tr><td>服务对象</td><td>用户、主理人、市场/运营/顾问/客服/内容/投研等业务方</td><td class="res"><b>AI</b> ＋ 用户、顾问 ＋ 各业务方</td></tr>
+          <tr><td>客群</td><td>且慢投资人</td><td class="res">且慢投资人、盈米 AI 用户（金融从业人员）</td></tr>
+          <tr><td>产品型态</td><td>产品功能</td><td class="res">AI 能力、能力资产包；基于 AI 能力构建的服务</td></tr>
+          <tr><td>目标</td><td>按场景逐一对接落地</td><td class="res">建设面向 AI、可复用的能力资产；直接带来新型态业务成效（客户、规模、满意度 ＋ AI 用户、商业化价值）</td></tr>
+          <tr><td>职能范畴</td><td>产品规划、方案、跟进落地并追踪成效</td><td class="res">在原有职责上，直接落地产品功能、直接解决客户/用户/需求方问题</td></tr>
+          <tr><td>协作关系</td><td>产品团队集中开发：业务提需求，产品汇总方案、研发集中实现、统一交付</td><td class="res">业务团队自主开发，产品提供能力与框架、维护统一体验（详见 7.2）</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="grid g4 reveal" style="margin-top:14px">
+      <div class="card" style="padding:18px"><span class="tag v">角色 ①</span><b style="font-size:14px">AI 能力建设 PM</b><p>建设面向 AI 的能力</p></div>
+      <div class="card" style="padding:18px"><span class="tag v">角色 ②</span><b style="font-size:14px">转 FDE 的 PM</b><p>协同业务直接落地产品功能</p></div>
+      <div class="card" style="padding:18px"><span class="tag v">角色 ③</span><b style="font-size:14px">全栈 PM</b><p>自行落地完整功能</p></div>
+      <div class="card" style="padding:18px"><span class="tag v">角色 ④</span><b style="font-size:14px">业务 PM</b><p>传统模式保障核心能力建设与对客体验统一性</p></div>
+    </div>
+
+    <h3 class="block-title reveal">7.2 新生产模式：业务团队做产品，PM 负责什么</h3>
+    <div class="grid" style="grid-template-columns:1fr 1.35fr;gap:16px">
+      <div class="card reveal" style="background:var(--night2);color:#fff;border-color:var(--night3)">
+        <span class="tag g">产品团队提供四类支持</span>
+        <ul class="tight" style="margin-top:8px">
+          <li style="color:#D9D2F7"><b style="color:#fff">关键能力：</b>持仓分析、消息触达、AI Agent 按授权取数、试算</li>
+          <li style="color:#D9D2F7"><b style="color:#fff">原材料：</b>持仓数据、投研内容、业务本体定义的目标与账户关系</li>
+          <li style="color:#D9D2F7"><b style="color:#fff">方法：</b>服务蓝图、验证用例、何时追问、何时转人工的约定</li>
+          <li style="color:#D9D2F7"><b style="color:#fff">搭建框架：</b>接口工具、权限监控、页面组件与工作流模板，在实验室组装测试发布</li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <span class="tag t">业务团队自主产出</span>
+        <p style="margin:6px 0 10px">内容/投研做<b>持仓解读</b>，平台与 VIP 顾问做<b>目标规划工具</b>，内容/市场/客服做<b>年度财富档案</b>；均运行在 PM 设计与维护的<b>统一对客体验框架</b>上。</p>
+        <div style="background:var(--lav);border-radius:11px;padding:14px;font-size:13px;margin-bottom:10px">入口怎么找 · 授权怎么问 · 下一步怎么接 · 反馈给谁；转人工后在顾问工作台复核、回访</div>
+        <p style="font-size:13px"><b style="color:var(--violet-deep)">谁对客户负责？</b>框架已覆盖场景由业务负责人发布服务并迭代；跨团队旅程或全新体验由 PM 牵头共创，验证后把做法补进框架。</p>
+      </div>
+    </div>
+
+    <h3 class="block-title reveal">7.3 岗位边界：从交付到整条价值链</h3>
+    <div class="card reveal" style="overflow-x:auto;padding:20px">
+      <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:8px;min-width:760px">
+        <div style="text-align:center"><b style="font-size:13px;display:block;margin-bottom:8px;color:var(--ink3)">商业问题</b><div style="background:var(--teal);color:#fff;border-radius:9px;padding:12px 8px;font-size:12.5px;font-weight:700">界定价值</div><div style="background:#d9dada;color:#555;border-radius:9px;padding:9px 8px;font-size:11.5px;margin-top:6px">理解需求</div></div>
+        <div style="text-align:center"><b style="font-size:13px;display:block;margin-bottom:8px;color:var(--ink3)">场景定义</b><div style="background:var(--teal);color:#fff;border-radius:9px;padding:12px 8px;font-size:12.5px;font-weight:700">设计人机场景</div><div style="background:#aab4b2;color:#fff;border-radius:9px;padding:9px 8px;font-size:11.5px;margin-top:6px">需求方案</div></div>
+        <div style="text-align:center"><b style="font-size:13px;display:block;margin-bottom:8px;color:var(--ink3)">数据与模型</b><div style="background:var(--coral);color:#fff;border-radius:9px;padding:12px 8px;font-size:12.5px;font-weight:700">上下文与评测<br><span style="font-weight:500;font-size:10.5px;opacity:.85">新增关键责任</span></div><div style="background:#eee;border-radius:9px;padding:9px 8px;font-size:11.5px;margin-top:6px;color:#888">技术黑盒（有限参与）</div></div>
+        <div style="text-align:center"><b style="font-size:13px;display:block;margin-bottom:8px;color:var(--ink3)">体验与流程</b><div style="background:var(--teal);color:#fff;border-radius:9px;padding:12px 8px;font-size:12.5px;font-weight:700">编排产品流程</div><div style="background:#aab4b2;color:#fff;border-radius:9px;padding:9px 8px;font-size:11.5px;margin-top:6px">功能交付</div></div>
+        <div style="text-align:center"><b style="font-size:13px;display:block;margin-bottom:8px;color:var(--ink3)">上线与治理</b><div style="background:var(--coral);color:#fff;border-radius:9px;padding:12px 8px;font-size:12.5px;font-weight:700">风险与治理<br><span style="font-weight:500;font-size:10.5px;opacity:.85">新增关键责任</span></div><div style="background:#d9dada;color:#555;border-radius:9px;padding:9px 8px;font-size:11.5px;margin-top:6px">验收上线</div></div>
+        <div style="text-align:center"><b style="font-size:13px;display:block;margin-bottom:8px;color:var(--ink3)">持续经营</b><div style="background:var(--teal);color:#fff;border-radius:9px;padding:12px 8px;font-size:12.5px;font-weight:700">对长期结果负责</div><div style="background:#eee;border-radius:9px;padding:9px 8px;font-size:11.5px;margin-top:6px;color:#888">转交运营</div></div>
+      </div>
+      <p style="text-align:center;margin-top:16px;font-family:var(--serif);font-size:17px;font-weight:700">岗位本质：对「功能交付」负责 → 对「智能系统是否持续创造可信结果」负责</p>
+    </div>
+
+    <h3 class="block-title reveal">7.4 定位坐标：到智能系统经营者</h3>
+    <div class="grid" style="grid-template-columns:1.25fr 1fr;gap:16px;align-items:stretch">
+      <div class="card reveal" style="padding:18px">
+        <svg viewBox="0 0 620 380" width="100%" role="img" aria-label="AI 产品经理定位坐标">
+          <line x1="70" y1="330" x2="590" y2="330" stroke="#8A85A0" stroke-width="1.5" marker-end="url(#ar)"/>
+          <line x1="70" y1="330" x2="70" y2="30" stroke="#8A85A0" stroke-width="1.5" marker-end="url(#ar)"/>
+          <defs><marker id="ar" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 Z" fill="#8A85A0"/></marker></defs>
+          <text x="330" y="362" text-anchor="middle" font-size="13" fill="#5B5773" font-weight="700">AI 系统理解与设计 →</text>
+          <text x="34" y="180" text-anchor="middle" font-size="13" fill="#5B5773" font-weight="700" transform="rotate(-90 34 180)">问题定义与结果责任 →</text>
+          <line x1="70" y1="180" x2="590" y2="180" stroke="#D4CCEE" stroke-dasharray="5 5"/>
+          <line x1="330" y1="30" x2="330" y2="330" stroke="#D4CCEE" stroke-dasharray="5 5"/>
+          <rect x="330" y="40" width="250" height="130" rx="12" fill="#EAE4FB" opacity=".75"/>
+          <circle cx="170" cy="268" r="17" fill="#9EA4A3"/><text x="196" y="262" font-size="13.5" font-weight="700" fill="#26223A">传统 PM</text><text x="196" y="280" font-size="11" fill="#8A85A0">PRD、排期、协调与准时交付</text>
+          <circle cx="185" cy="128" r="17" fill="none" stroke="#5B5773" stroke-width="2.5"/><text x="212" y="122" font-size="13.5" font-weight="700" fill="#26223A">业务 / 场域负责人</text><text x="212" y="140" font-size="11" fill="#8A85A0">熟悉场景与商业指标</text>
+          <circle cx="450" cy="262" r="17" fill="#DF6457"/><text x="478" y="256" font-size="13.5" font-weight="700" fill="#26223A">AI 技术 PM</text><text x="478" y="274" font-size="11" fill="#8A85A0">强在模型数据 Agent，需连回场景</text>
+          <circle cx="470" cy="105" r="26" fill="#7356D8"/><circle cx="470" cy="105" r="38" fill="none" stroke="#7356D8" opacity=".28" stroke-width="8"/>
+          <text x="512" y="98" font-size="15" font-weight="800" fill="#5B3FC0">AI 产品经理</text><text x="512" y="117" font-size="12" fill="#5B3FC0" font-weight="700">智能系统经营者</text>
+          <path d="M190,255 C 300,210 380,160 443,128" stroke="#7356D8" stroke-width="2" stroke-dasharray="6 5" fill="none" marker-end="url(#ar2)"/>
+          <defs><marker id="ar2" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 Z" fill="#7356D8"/></marker></defs>
+        </svg>
+      </div>
+      <div class="card reveal" style="display:flex;flex-direction:column;justify-content:center">
+        <span class="tag v">新定位的护城河</span>
+        <p style="font-size:13.5px;margin:10px 0">当模型能力成为公共资源，PM 的差异化来自问题质量、系统设计与结果责任——把场景、模型、体验与治理放进同一个结果责任。</p>
+        <div style="display:grid;gap:8px;margin-top:6px">
+          <div style="background:var(--lav);border-radius:9px;padding:10px 13px;font-weight:700;font-size:13.5px;color:var(--violet-deep)">场景判断 × AI 素养</div>
+          <div style="background:var(--lav);border-radius:9px;padding:10px 13px;font-weight:700;font-size:13.5px;color:var(--violet-deep)">评测治理 × 组织协作</div>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="block-title reveal">7.5 生态位：从线性中介到人脑网络的责任中枢</h3>
+    <div class="grid g2">
+      <div class="card reveal">
+        <span class="tag c">过去 · 线性接力</span>
+        <p style="margin:8px 0 0;font-size:13.5px">业务 → 产品经理 → 设计 → 工程 → 测试 → 用户；PM 投入大量信息转述、文件交接与进度协调，传递信息的中介价值下降。</p>
+      </div>
+      <div class="card reveal">
+        <span class="tag t">现在 · 人机协作网络</span>
+        <p style="margin:8px 0 0;font-size:13.5px">PM 以<b>“意图 · 评测 · 责任”</b>为枢纽，联动六类角色：用户/业务（问题与价值）、场域专家（场域知识）、治理/安全（边界标准）、运营/成长（信号反馈）、数据/模型（数据评测）、Agent/工程（工具编排）。</p>
+      </div>
+    </div>
+    <p class="reveal" style="text-align:center;font-family:var(--serif);font-weight:700;font-size:17px;margin:18px 0 0;color:var(--violet-deep)">定义意图、编排资源与承担信任的枢纽价值显著上升。</p>
+
+    <h3 class="block-title reveal">7.6 组织工作流：从部门接力到围绕结果的任务单元</h3>
+    <div class="grid g2">
+      <div class="card reveal">
+        <span class="tag c">部门制 · 交接与等待</span>
+        <ul class="tight"><li>业务提出需求 → 产品转译协调 → 设计交付方案 → 工程开发测试 → 运营回收反馈</li><li>每个接口都需要文档与等待，反馈跨部门回传，学习速度受限</li></ul>
+      </div>
+      <div class="card reveal">
+        <span class="tag t">任务制 · 小团队与 Agent 围绕结果协同</span>
+        <ul class="tight"><li>任务 A 提升新客激活 / B 降低客户流失 / C 验证新场景：PM → 多角色小团队 → Agent 群 → 业务结果</li><li>共享底座：数据 · 模型工具 · 评测体系 · 治理规则</li><li>任务跨职能流动越快，越需要 PM 维护共同目标、优先级、评价标准与责任接口</li></ul>
+      </div>
+    </div>
+
+    <h3 class="block-title reveal">7.7 不可替代性：AI 承接执行，PM 守住目标、判断与问责</h3>
+    <div class="card reveal" style="padding:26px">
+      <div style="display:grid;gap:7px;max-width:760px;margin:0 auto">
+        <div style="clip-path:polygon(36% 0,64% 0,70% 100%,30% 100%);background:var(--violet-deep);color:#fff;padding:16px 20px;text-align:center"><b>信任与问责<span style="font-weight:500;font-size:12px;opacity:.85">（PM 负责）</span></b><div style="font-size:11.5px;opacity:.85;font-weight:500">最终决策 · 伦理风险 · 组织责任</div></div>
+        <div style="clip-path:polygon(27% 0,73% 0,78% 100%,22% 100%);background:#7356D8;color:#fff;padding:16px 20px;text-align:center"><b>目标与评价<span style="font-weight:500;font-size:12px;opacity:.85">（PM 主导）</span></b><div style="font-size:11.5px;opacity:.85;font-weight:500">问题定义 · 成功标准 · 资源取舍</div></div>
+        <div style="clip-path:polygon(18% 0,82% 0,86% 100%,14% 100%);background:#9B86E8;color:#fff;padding:16px 20px;text-align:center"><b>跨域协同<span style="font-weight:500;font-size:12px;opacity:.9">（人机共作）</span></b><div style="font-size:11.5px;opacity:.9;font-weight:500">场景共识 · 人机分工 · 异常处理</div></div>
+        <div style="clip-path:polygon(9% 0,91% 0,95% 100%,5% 100%);background:#C9BBF8;color:#332670;padding:16px 20px;text-align:center"><b>标准化执行<span style="font-weight:500;font-size:12px;opacity:.85">（AI 主执行）</span></b><div style="font-size:11.5px;opacity:.85;font-weight:500">文档 · 原型 · 代码初稿 · 数据整理 · 监测</div></div>
+      </div>
+      <p style="text-align:center;margin-top:18px;font-family:var(--serif);font-weight:700;font-size:16.5px">越靠近标准化产出，自动化越充分；越靠近价值冲突与责任，人的作用越难被替代。<br>AI 越能生成答案，PM 越要决定什么问题值得回答、什么结果可以接受、什么责任必须承担。</p>
+    </div>
+
+    <h3 class="block-title reveal">7.8 AI 业务架构师：能力资产经理 × 服务经营者</h3>
+    <div class="grid g4" style="gap:10px;margin-bottom:16px">
+      <div class="card reveal" style="padding:16px;text-align:center"><span class="tag g">向上</span><b style="font-size:13.5px;display:block;margin-top:6px">业务战略与经营目标</b><p>取舍 · 投资 · 结果</p></div>
+      <div class="card reveal" style="padding:16px;text-align:center"><span class="tag v">向内</span><b style="font-size:13.5px;display:block;margin-top:6px">用户与顾问</b><p>需求 · 旅程 · 信任</p></div>
+      <div class="card reveal" style="padding:16px;text-align:center"><span class="tag b">横向</span><b style="font-size:13.5px;display:block;margin-top:6px">研发、算法、投研、合规</b><p>共创 · 评测 · 治理</p></div>
+      <div class="card reveal" style="padding:16px;text-align:center"><span class="tag t">向外</span><b style="font-size:13.5px;display:block;margin-top:6px">模型平台与生态客户</b><p>接入 · 商务 · 客户成功</p></div>
+    </div>
+    <div class="grid" style="grid-template-columns:repeat(5,1fr);gap:10px">
+      <div class="card reveal" style="padding:18px 14px"><b style="color:var(--violet-deep);font-family:var(--serif);font-size:18px">01 定方向</b><p style="font-size:12.5px">用 Needs→Wants→Wishes 管理组合，明确主线、优先级与不做清单</p><p class="muted" style="margin-top:8px">产物：产品蓝图 / 阶段门</p></div>
+      <div class="card reveal" style="padding:18px 14px"><b style="color:var(--violet-deep);font-family:var(--serif);font-size:18px">02 做资产</b><p style="font-size:12.5px">一次性方案沉淀为可扩展、可复用、可评测的 AI 能力资产</p><p class="muted" style="margin-top:8px">产物：能力卡 / 评测集 / 版本</p></div>
+      <div class="card reveal" style="padding:18px 14px"><b style="color:var(--violet-deep);font-family:var(--serif);font-size:18px">03 编服务</b><p style="font-size:12.5px">编排 AI、人工顾问、内容与运营，设计主动服务和人工接管</p><p class="muted" style="margin-top:8px">产物：服务蓝图 / 工作流</p></div>
+      <div class="card reveal" style="padding:18px 14px"><b style="color:var(--violet-deep);font-family:var(--serif);font-size:18px">04 管结果</b><p style="font-size:12.5px">同时管理增长、效率、质量、成本与商业化，不把上线当终点</p><p class="muted" style="margin-top:8px">产物：漏斗 / 单位经济</p></div>
+      <div class="card reveal" style="padding:18px 14px"><b style="color:var(--violet-deep);font-family:var(--serif);font-size:18px">05 守边界</b><p style="font-size:12.5px">对专业正确性、适当性、数据授权与 AI 使用质量承担产品责任</p><p class="muted" style="margin-top:8px">产物：红线 / 风险清单</p></div>
+    </div>
+
+    <h3 class="block-title reveal">7.9 四个转变收束</h3>
+    <div class="grid g4">
+      <div class="card reveal"><span class="tag v">定位</span><p style="margin-top:6px">从人与系统的<b>翻译官</b>，转为业务与 AI 的<b>架构师</b></p></div>
+      <div class="card reveal"><span class="tag v">使命</span><p style="margin-top:6px">从产品需求的<b>管理者</b>，转为智能系统/服务的<b>建设与经营者</b></p></div>
+      <div class="card reveal"><span class="tag v">任务</span><p style="margin-top:6px">从交付功能，到经营智能服务，建设 AI <b>可用、可持续、可增长、可复用、可信</b>的能力</p></div>
+      <div class="card reveal"><span class="tag v">协作</span><p style="margin-top:6px">从链条一环，到围绕目标与结果的<b>任务单元一体</b></p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap ft-grid">
+    <div>
+      <h4>2027 且慢产品规划 · 把专业服务做成客户关系</h4>
+      <p>本页依据飞书档案《2027 年且慢产品规划》（含产品规划、产品思考全部图文及画板）、财富档案提案、2026 年 10 月 L3 方案与 VIP 部门 2027 年工作规划整理重构。</p>
+      <p style="margin-top:8px">未重新审计 App 全量页面、内部接口、当前编制与全年经营基线；页面结构、范围、资源、指标与排期均为规划建议，已有材料中的方案不视为已上线能力。</p>
+    </div>
+    <div style="text-align:right">
+      <p><b style="color:#fff">内部规划稿 · 注意分发范围</b></p>
+      <p style="margin-top:6px">整理时间：2026-11</p>
+      <p>三个前台 · 一套内核 · 一份档案接续所有服务</p>
+    </div>
+  </div>
+</footer>
+
+<button id="toTop" aria-label="回到顶部">↑</button>
+
+<script>
+(function(){
+  var progress=document.getElementById('progress');
+  var toTop=document.getElementById('toTop');
+  function onScroll(){
+    var h=document.documentElement;
+    var max=h.scrollHeight-h.clientHeight;
+    progress.style.width=(max>0?(h.scrollTop/max*100):0)+'%';
+    if(h.scrollTop>500){toTop.classList.add('show')}else{toTop.classList.remove('show')}
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+  toTop.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}});
+  },{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+})();
+</script>
+</body>
+</html>

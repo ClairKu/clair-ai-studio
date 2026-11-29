@@ -226,6 +226,38 @@ const initialState = {
   ],
   reports: [
     {
+      "id": "qieman-2027-product-plan",
+      "groupId": "product-planning",
+      "title": "2027 且慢产品规划（七章整合版）｜把专业服务做成客户关系：三个前台·一套内核·全年四件事",
+      "url": "https://clairku.github.io/clair-ai-studio/reports/qieman-2027-product-plan/",
+      "preview": "qieman-2027-product-plan.svg",
+      "pinned": false,
+      "position": -14,
+      "createdAt": "2026-11-29T03:30:00.000Z",
+      "modifiedAt": "2026-11-29T03:30:00.000Z",
+      "source": "依据飞书档案《2027年且慢产品规划》全部图文、画板与附件（产品规划、产品思考、财富档案提案、L3方案与VIP部门2027规划）去重重组：将重复出现的架构图、客户360、路线图、工作台、指标与产品转型内容整合为单一叙事，共七章——01战略主张（三重价值与六项战略选择）、02总体架构（五层产品关系、读懂判断交付进化闭环、3+1服务条线、六层业务架构与产品落位）、03共用底座（客户财富档案与客户服务包两大件、七业务域×五加工层矩阵、五层同心圆、共用边界与三条PILOT、季度节奏）、04七条产品线全年Q1-Q4路线（且慢App、AI小顾4.0、智能运营L3、盈米AI实验室、AI开放平台OAP）、05 AI顾问工作台与高客服务专项（三大目标、AI驱动/辅助/完成三层级、六模块、六环节责任链、九项标准作业、管户分层双轨、派单与顾问成长AI、线上与带资入组两主线）、06北极星度量（四维问题与五层结果指标）、07产品组织与生态位（转型六维、新生产模式、价值链、智能系统经营者定位、任务单元、不可替代性金字塔、AI业务架构师五件事、四个转变）；所有图表以HTML/CSS/SVG重绘。页面结构、范围、资源、指标与排期均为规划建议，已有材料中的方案不视为已上线能力。",
+      "access": "production",
+      "workType": "product-planning",
+      "tags": [
+        "且慢",
+        "2027产品规划",
+        "年度规划",
+        "七章整合",
+        "产品架构",
+        "客户360",
+        "财富档案",
+        "客户服务包",
+        "AI小顾",
+        "顾问工作台",
+        "高客服务",
+        "AI开放平台",
+        "智能运营L3",
+        "北极星指标",
+        "AI业务架构师",
+        "HTML"
+      ]
+    },
+    {
       "id": "yingmi-qieman-2027-ai-plan",
       "groupId": "ai-platform",
       "title": "2027 盈米 AI 规划｜交易、实验室与开放平台",
@@ -6078,6 +6110,7 @@ const WORK_TYPE_BY_REPORT = {
 };
 
 const TOPIC_BY_REPORT = {
+  "qieman-2027-product-plan": "product-planning",
   "yingmi-qieman-2027-ai-plan": "ai-platform",
   "qieman-customer-360-service-plan": "product-planning",
   "qieman-lodestar-service-story": "advisor-workbench",
