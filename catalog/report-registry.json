@@ -2,6 +2,7 @@
   "schemaVersion": 2,
   "purpose": "Prevent an older or concurrent publisher from silently removing an existing workbench result.",
   "protectedReportIds": [
+    "yingmi-ai-product-evolution-2026-11-30",
     "qieman-2027-product-plan",
     "yingmi-qieman-2027-ai-plan",
     "qieman-customer-360-service-plan",

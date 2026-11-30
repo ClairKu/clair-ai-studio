@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta name="robots" content="noindex,nofollow,noarchive" data-clair-access-robots />
+    <script data-clair-access-gate data-clair-access-scope="report" data-clair-access-entry="apps/yingmi-ai-product-evolution-2026-11-30/" src="../../access-gate.js?rev=2026-11-12-fast-login-v11"></script>
+<meta charset="UTF-8">
+<title>盈米且慢 · AI 产品能力演进历程</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { width:1920px; height:1200px; overflow:hidden; }
+  body {
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
+    background:#F6F8FC;
+    color:#232A3D;
+    position:relative;
+    -webkit-font-smoothing:antialiased;
+  }
+  #stage { position:absolute; inset:0; width:1920px; height:1200px; }
+
+  /* ---------- 通用动画基态 ---------- */
+  .anim { opacity:0; will-change:opacity,transform; }
+  .node { position:absolute; border-radius:16px; }
+  .pill {
+    display:inline-flex; align-items:center; justify-content:center;
+    border-radius:999px; font-weight:600; white-space:nowrap;
+  }
+  .type-tag {
+    font-size:13px; font-weight:700; letter-spacing:.5px;
+    padding:4px 12px; border-radius:999px; display:inline-block;
+  }
+  .tag-app   { background:#EEF0F5; color:#6B7280; border:1px solid #D4D9E3; }
+  .tag-agent { background:#F7E9C4; color:#9A7B2E; border:1px solid #D9BC63; }
+  .tag-mcp   { background:#E3E9FF; color:#3B55D6; border:1px solid #9DB0F5; }
+  .tag-market{ background:#ECE8FC; color:#5B43B8; border:1px solid #CFC6F3; }
+  .tag-studio{ background:rgba(255,255,255,.18); color:#fff; border:1px solid rgba(255,255,255,.45); }
+
+  /* ---------- 顶部：第一行 标题+图例，第二行 阶段 ---------- */
+  #title-main {
+    position:absolute; left:40px; top:22px; z-index:10;
+    font-size:22px; font-weight:800; color:#1F2740; letter-spacing:1px;
+  }
+  #title-main .dot { display:inline-block; width:10px; height:10px; border-radius:3px;
+    background:linear-gradient(135deg,#5B7CFA,#3B55D6); margin-right:10px; vertical-align:1px; }
+  #legend { position:absolute; left:448px; top:15px; z-index:10; display:flex; gap:9px; align-items:center; }
+  .lg { display:flex; align-items:center; gap:6px; font-size:13px; color:#5A6276; font-weight:600;
+    background:rgba(255,255,255,.9); padding:6px 10px; border-radius:10px; box-shadow:0 2px 8px rgba(31,39,64,.06); }
+  .lg .sw { width:15px; height:15px; border-radius:5px; }
+  .sw-app{ background:#fff; border:1.5px solid #C9CFDB; }
+  .sw-agent{ background:#FBF2D6; border:1.5px solid #D9BC63; }
+  .sw-mcp{ background:linear-gradient(135deg,#5B7CFA,#3B55D6); }
+  .sw-market{ background:#ECE8FC; border:1.5px solid #CFC6F3; }
+  .sw-studio{ background:linear-gradient(135deg,#7C5CE0,#5B34C4); }
+  .lg-ext { background:#FFF3E3; color:#C2670A; border:1px solid #F2C188; }
+  .sw-ext{ background:linear-gradient(135deg,#F7B14A,#EA7E0B); }
+
+  #phase-wrap { position:absolute; top:52px; left:0; width:1920px; z-index:10; text-align:center; }
+  #phase-title {
+    display:inline-block; font-size:24px; font-weight:800; color:#2B3A67; letter-spacing:.5px;
+    text-shadow:0 2px 10px rgba(246,248,252,.95), 0 0 12px rgba(246,248,252,.9);
+  }
+  #phase-title .num {
+    display:inline-flex; align-items:center; justify-content:center;
+    width:31px; height:31px; border-radius:50%;
+    background:linear-gradient(135deg,#5B7CFA,#3B55D6); color:#fff;
+    font-size:17px; margin-right:10px; vertical-align:-5px;
+    box-shadow:0 4px 12px rgba(59,85,214,.35);
+  }
+  @keyframes phaseIn { from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:translateY(0);} }
+  .phase-in { animation:phaseIn .45s ease both; }
+
+  /* ---------- 分层容器 ---------- */
+  .layer {
+    position:absolute; left:30px; width:1860px; border-radius:18px;
+    border:2px dashed;
+  }
+  .layer .layer-label {
+    position:absolute; left:18px; top:-13px; font-size:14px; font-weight:800;
+    padding:3px 14px; border-radius:999px; letter-spacing:1px;
+  }
+  #layer-entry  { top:184px; height:392px; border-color:#DCC88F; background:rgba(253,250,239,.65); }
+  #layer-entry .layer-label { background:#F3E4BE; color:#8A6D28; border:1px solid #DCC88F; }
+  #layer-studio { top:594px; height:132px; border-color:#C3B4EE; background:rgba(247,245,255,.7); }
+  #layer-studio .layer-label { background:#E6DFFB; color:#5B43B8; border:1px solid #C3B4EE; }
+  #layer-cap    { top:744px; height:148px; border-color:#ADC0F4; background:rgba(244,247,255,.75); }
+  #layer-cap .layer-label { background:#E2E9FF; color:#3450C8; border:1px solid #ADC0F4; }
+  #layer-base   { top:910px; height:140px; border-color:#C7CCD8; background:rgba(243,244,247,.8); }
+  #layer-base .layer-label { background:#E7EAF0; color:#596174; border:1px solid #C7CCD8; }
+
+  /* ---------- SVG 连线 ---------- */
+  #links { position:absolute; inset:0; z-index:2; }
+  #links path { fill:none; stroke-linecap:round; stroke-linejoin:round; }
+  .ln-blue   { stroke:#4A6CF0; stroke-width:2.6; }
+  .ln-purple { stroke:#7C5CE0; stroke-width:2.6; }
+  .ln-gold   { stroke:#C6A24E; stroke-width:2.8; }
+  .ln-loop   { stroke:#93A6E0; stroke-width:2.2; stroke-dasharray:9 7; }
+  .ln-gray   { stroke:#9AA3B5; stroke-width:2.2; }
+  .ln-app    { stroke:#B9A368; stroke-width:2.4; }
+
+  /* ---------- 服务入口卡片 ---------- */
+  .svc-card {
+    top:216px; height:320px; width:380px; border-radius:18px;
+    display:flex; flex-direction:column; align-items:center;
+    padding:22px 26px 24px;
+  }
+  .card-white { background:#fff; border:1.5px solid #D9DEEA;
+    box-shadow:0 10px 30px rgba(31,39,64,.08); }
+  .card-agent {
+    background:linear-gradient(180deg,#FDF7E3,#FBF1D2);
+    border:2.5px solid #D9BC63;
+    box-shadow:0 12px 34px rgba(185,150,60,.22);
+  }
+  .card-studio {
+    background:linear-gradient(160deg,#7D5EE0,#5B34C4);
+    border:none; color:#fff;
+    box-shadow:0 14px 36px rgba(91,52,196,.30);
+  }
+  .svc-card .card-title { font-size:27px; font-weight:800; margin-top:14px; letter-spacing:.5px; }
+  .svc-card .card-sub  { font-size:14.5px; font-weight:600; margin-top:8px; line-height:1.55; text-align:center; }
+  .card-white .card-sub { color:#8A92A3; }
+  .card-agent .card-sub { color:#9A8240; }
+  .card-studio .card-sub { color:rgba(255,255,255,.78); }
+  .svc-pills { margin-top:auto; display:flex; flex-direction:column; gap:12px; width:100%; align-items:center; }
+  .svc-pill {
+    min-width:230px; padding:11px 18px; font-size:16.5px; font-weight:700; border-radius:12px;
+  }
+  .pill-agent  { background:#F8ECC8; color:#8A6D28; border:1.5px solid #E0C77F; }
+  .pill-market { background:#ECE8FC; color:#5B43B8; border:1.5px solid #CEC4F2; }
+  .pill-ext    { background:#FFF3E3; color:#C2670A; border:1.5px solid #F0B978; }
+  .pill-goldline { background:rgba(255,255,255,.10); color:#FFE6B3; border:1.5px solid #D9BC63; }
+
+  /* 对外角标 */
+  .ext-badge {
+    position:absolute; top:-13px; right:-10px; z-index:8;
+    background:linear-gradient(135deg,#F7B14A,#E8760B); color:#fff;
+    font-size:14px; font-weight:800; letter-spacing:1px;
+    padding:6px 15px; border-radius:999px;
+    box-shadow:0 6px 16px rgba(232,118,11,.4);
+  }
+  .ext-badge::before { content:""; display:inline-block; width:7px; height:7px; border-radius:50%;
+    background:#fff; margin-right:7px; vertical-align:1px; }
+
+  @keyframes breathe {
+    0%,100% { box-shadow:0 0 0 0 rgba(217,188,99,.55),0 6px 16px rgba(185,150,60,.18); }
+    50%     { box-shadow:0 0 0 13px rgba(217,188,99,0),0 6px 20px rgba(185,150,60,.3); }
+  }
+  .breathe { animation:breathe 1.5s ease-in-out 2; }
+  @keyframes extGlow {
+    0%,100% { box-shadow:0 10px 30px rgba(31,39,64,.08), 0 0 0 0 rgba(232,118,11,0); }
+    50%     { box-shadow:0 10px 30px rgba(31,39,64,.08), 0 0 0 10px rgba(232,118,11,.12); }
+  }
+  .ext-glow { animation:extGlow 1.6s ease-in-out 2; }
+  @keyframes badgePop { 0%{transform:scale(.6);} 60%{transform:scale(1.12);} 100%{transform:scale(1);} }
+
+  /* ---------- 流量入口金球 ---------- */
+  #gold-ball {
+    position:absolute; left:887px; top:88px; width:146px; height:92px; z-index:6;
+    border-radius:50%;
+    background:radial-gradient(circle at 38% 30%,#E0C478,#BE9640 72%,#A87F30);
+    box-shadow:0 14px 34px rgba(168,127,48,.4), inset 0 2px 10px rgba(255,255,255,.45);
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    color:#fff; text-align:center;
+  }
+  #gold-ball .b1 { font-size:19px; font-weight:800; letter-spacing:2px; text-shadow:0 1px 4px rgba(90,60,10,.35); }
+  #gold-ball .b2 { font-size:15px; font-weight:700; margin-top:2px; letter-spacing:1px; opacity:.95; }
+  #gold-ball .ext-badge { top:-10px; right:-20px; }
+
+  /* ---------- AI 实验室 ---------- */
+  #studio-card {
+    left:360px; top:616px; width:560px; height:100px; z-index:5;
+    background:linear-gradient(160deg,#7D5EE0,#5B34C4);
+    box-shadow:0 12px 32px rgba(91,52,196,.32);
+    display:flex; flex-direction:column; align-items:center; justify-content:center; color:#fff;
+    padding:0 24px;
+  }
+  #studio-card .s-title { font-size:25px; font-weight:800; letter-spacing:1px; }
+  #studio-card .s-sub { font-size:14px; font-weight:600; margin-top:7px; color:rgba(255,255,255,.85);
+    line-height:1.4; text-align:center; }
+  #studio-card .type-tag { position:absolute; left:20px; top:16px; }
+
+  /* ---------- 能力包 ---------- */
+  .cap-card {
+    top:768px; height:100px; border-radius:15px; z-index:5;
+    background:linear-gradient(135deg,#5B7CFA,#3650D8);
+    box-shadow:0 10px 26px rgba(54,80,216,.28);
+    color:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  }
+  .cap-card .c-title { font-size:23px; font-weight:800; letter-spacing:.5px; }
+  .cap-card .c-sub { font-size:13.5px; font-weight:600; margin-top:6px; color:rgba(255,255,255,.85); }
+  .cap-card .type-tag { position:absolute; left:16px; top:13px; }
+  #cap-pro { left:380px; width:480px; }
+  #cap-cust { left:900px; width:360px; }
+  #cap-adv { left:1300px; width:380px; }
+
+  /* ---------- 底座 ---------- */
+  .base-card { top:936px; height:94px; border-radius:15px; z-index:5;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; }
+  #yingwork { left:380px; width:520px; background:#161821; color:#fff;
+    box-shadow:0 10px 26px rgba(20,22,33,.3); }
+  #yingwork .b-title { font-size:26px; font-weight:800; letter-spacing:2px; }
+  #yingwork .b-sub { font-size:13px; color:rgba(255,255,255,.6); margin-top:5px; font-weight:600; }
+  #aimarket { left:940px; width:620px; background:#ECE8FC; color:#5038AE;
+    border:1.5px solid #C9BDF0; box-shadow:0 8px 22px rgba(91,67,184,.12); }
+  #aimarket .b-title { font-size:24px; font-weight:800; letter-spacing:.5px; }
+  #aimarket .b-sub { font-size:13px; color:#7A6BC4; margin-top:5px; font-weight:600; }
+
+  /* ---------- 底部说明 & 进度 ---------- */
+  #notes { position:absolute; left:40px; top:1072px; z-index:8; display:flex; gap:14px; opacity:0;
+    transition:opacity .6s ease; }
+  #notes.show { opacity:1; }
+  .note { font-size:15.5px; font-weight:700; padding:9px 18px; border-radius:11px; display:flex; align-items:center; gap:9px; }
+  .note .n-dot { width:9px; height:9px; border-radius:50%; }
+  .note-ext { background:#FFF3E3; color:#C2670A; border:1.5px solid #F0B978; }
+  .note-ext .n-dot { background:#EA7E0B; }
+  .note-in  { background:#EAF0FF; color:#3450C8; border:1.5px solid #A9BDF3; }
+  .note-in .n-dot { background:#3B55D6; }
+  .note-entry { background:#F3E4BE; color:#8A6D28; border:1.5px solid #DCC88F; }
+  .note-entry .n-dot { background:#BE9640; }
+
+  #progress { position:absolute; left:40px; top:1172px; width:1840px; height:6px; border-radius:999px;
+    background:#E2E6F0; z-index:9; overflow:hidden; }
+  #progress-bar { position:absolute; left:0; top:0; bottom:0; width:0%;
+    background:linear-gradient(90deg,#5B7CFA,#3B55D6); border-radius:999px; }
+  #ticks { position:absolute; left:40px; top:1165px; width:1840px; z-index:9; }
+  .tick { position:absolute; width:2px; height:20px; background:#C6CCDB; border-radius:2px; }
+
+  @keyframes finalPulse {
+    0%,100% { filter:drop-shadow(0 0 0 rgba(232,118,11,0)); }
+    50% { filter:drop-shadow(0 0 14px rgba(232,118,11,.45)); }
+  }
+  .final-pulse { animation:finalPulse 1.5s ease-in-out 2; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- ===== 顶部 ===== -->
+  <div id="title-main"><span class="dot"></span>盈米且慢 · AI 产品能力演进历程</div>
+  <div id="legend">
+    <div class="lg"><span class="sw sw-app"></span>App / Web</div>
+    <div class="lg"><span class="sw sw-agent"></span>Agent</div>
+    <div class="lg"><span class="sw sw-mcp"></span>MCP / Skills · Tool / Data</div>
+    <div class="lg"><span class="sw sw-market"></span>AI Market</div>
+    <div class="lg"><span class="sw sw-studio"></span>AI Studio</div>
+    <div class="lg lg-ext"><span class="sw sw-ext"></span>对外服务</div>
+  </div>
+  <div id="phase-wrap"><div id="phase-title"></div></div>
+
+  <!-- ===== 分层容器 ===== -->
+  <div class="layer anim" id="layer-entry"><span class="layer-label">服务入口</span></div>
+  <div class="layer anim" id="layer-studio"><span class="layer-label">服务 / 应用生产平台</span></div>
+  <div class="layer anim" id="layer-cap"><span class="layer-label">共用一套能力 / 服务</span></div>
+  <div class="layer anim" id="layer-base"><span class="layer-label">统一 AI 底座平台</span></div>
+
+  <!-- ===== SVG 连线层 ===== -->
+  <svg id="links" viewBox="0 0 1920 1200" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <marker id="ar-blue" markerWidth="9" markerHeight="9" refX="7.5" refY="4.5" orient="auto">
+        <path d="M0,0 L9,4.5 L0,9 Z" fill="#4A6CF0"/></marker>
+      <marker id="ar-purple" markerWidth="9" markerHeight="9" refX="7.5" refY="4.5" orient="auto">
+        <path d="M0,0 L9,4.5 L0,9 Z" fill="#7C5CE0"/></marker>
+      <marker id="ar-gold" markerWidth="9" markerHeight="9" refX="7.5" refY="4.5" orient="auto">
+        <path d="M0,0 L9,4.5 L0,9 Z" fill="#C6A24E"/></marker>
+      <marker id="ar-loop" markerWidth="9" markerHeight="9" refX="7.5" refY="4.5" orient="auto">
+        <path d="M0,0 L9,4.5 L0,9 Z" fill="#93A6E0"/></marker>
+      <marker id="ar-gray" markerWidth="9" markerHeight="9" refX="7.5" refY="4.5" orient="auto">
+        <path d="M0,0 L9,4.5 L0,9 Z" fill="#9AA3B5"/></marker>
+      <marker id="ar-app" markerWidth="9" markerHeight="9" refX="7.5" refY="4.5" orient="auto">
+        <path d="M0,0 L9,4.5 L0,9 Z" fill="#B9A368"/></marker>
+      <marker id="ar-app-s" markerWidth="9" markerHeight="9" refX="1.5" refY="4.5" orient="auto">
+        <path d="M9,0 L0,4.5 L9,9 Z" fill="#B9A368"/></marker>
+    </defs>
+
+    <!-- App ↔ AI小顾 双向 -->
+    <path id="ln-app-agent" class="ln-app" marker-start="url(#ar-app-s)" marker-end="url(#ar-app)"
+      d="M452,376 L534,376"/>
+
+    <!-- 蓝色：共用能力供给 -->
+    <path id="ln-bus" class="ln-blue" d="M260,728 H1658"/>
+    <path id="ln-b-pro" class="ln-blue" marker-end="url(#ar-blue)" d="M620,768 V728"/>
+    <path id="ln-b-cust" class="ln-blue" marker-end="url(#ar-blue)" d="M1080,768 V728"/>
+    <path id="ln-b-adv" class="ln-blue" marker-end="url(#ar-blue)" d="M1490,768 V728"/>
+    <path id="ln-b-app" class="ln-blue" marker-end="url(#ar-blue)" d="M222,728 V536"/>
+    <path id="ln-b-agent" class="ln-blue" marker-end="url(#ar-blue)" d="M688,728 V536"/>
+    <path id="ln-b-open" class="ln-blue" marker-end="url(#ar-blue)" d="M1154,728 V536"/>
+    <path id="ln-b-wb" class="ln-blue" marker-end="url(#ar-blue)" d="M1620,728 V536"/>
+    <!-- YingWork 支撑顾问线 -->
+    <path id="ln-b-yw" class="ln-blue" marker-end="url(#ar-blue)" d="M900,983 H1490 V728"/>
+
+    <!-- 紫色：实验室生产分发 -->
+    <path id="ln-p-main" class="ln-purple" d="M640,616 V584"/>
+    <path id="ln-p-bus" class="ln-purple" d="M300,584 H1232"/>
+    <path id="ln-p-app" class="ln-purple" marker-end="url(#ar-purple)" d="M300,584 V536"/>
+    <path id="ln-p-agent" class="ln-purple" marker-end="url(#ar-purple)" d="M766,584 V536"/>
+    <path id="ln-p-open" class="ln-purple" marker-end="url(#ar-purple)" d="M1232,584 V536"/>
+
+    <!-- 金色：流量入口 -->
+    <path id="ln-g-main" class="ln-gold" d="M960,180 V202"/>
+    <path id="ln-g-bus" class="ln-gold" d="M260,202 H1192"/>
+    <path id="ln-g-app" class="ln-gold" marker-end="url(#ar-gold)" d="M260,202 V216"/>
+    <path id="ln-g-agent" class="ln-gold" marker-end="url(#ar-gold)" d="M726,202 V216"/>
+    <path id="ln-g-open" class="ln-gold" marker-end="url(#ar-gold)" d="M1192,202 V216"/>
+    <!-- 服务反哺流量大回环（贴画布右缘，不压卡片） -->
+    <path id="ln-loop" class="ln-loop" marker-end="url(#ar-loop)"
+      d="M1862,366 C1918,366 1918,134 1033,134"/>
+
+    <!-- 能力包之间 -->
+    <path id="ln-c-l" class="ln-gray" marker-end="url(#ar-gray)" d="M898,818 H862"/>
+    <path id="ln-c-r" class="ln-gray" marker-end="url(#ar-gray)" d="M1262,818 H1298"/>
+    <!-- Market → YingWork -->
+    <path id="ln-m-yw" class="ln-gray" marker-end="url(#ar-gray)" d="M938,983 H904"/>
+  </svg>
+
+  <!-- ===== 流量入口金球 ===== -->
+  <div class="anim" id="gold-ball">
+    <span class="ext-badge anim" id="gold-badge">对外</span>
+    <span class="b1">流量入口</span>
+    <span class="b2">AI 平台</span>
+  </div>
+
+  <!-- ===== 服务入口四卡片 ===== -->
+  <div class="node svc-card card-white anim" id="card-app" style="left:70px;">
+    <span class="type-tag tag-app">App / Web</span>
+    <div class="card-title">且慢 App</div>
+    <div class="card-sub">财富管理服务阵地</div>
+    <div class="svc-pills">
+      <span class="svc-pill pill-agent anim" id="app-pill-xiaogu">AI 小顾</span>
+      <span class="svc-pill pill-market anim" id="app-pill-market">Service Market</span>
+    </div>
+  </div>
+
+  <div class="node svc-card card-agent anim" id="card-agent" style="left:536px;">
+    <span class="type-tag tag-agent">Agent</span>
+    <div class="card-title">且慢 AI 小顾</div>
+    <div class="card-sub">且慢 Agent · 逐步壮大为<br>可独立访问的智能体服务</div>
+    <div class="svc-pills">
+      <span class="svc-pill pill-market">Service Market</span>
+    </div>
+  </div>
+
+  <div class="node svc-card card-white anim" id="card-open" style="left:1002px;">
+    <span class="type-tag tag-app">App / Web</span>
+    <span class="ext-badge anim" id="open-badge">对外</span>
+    <div class="card-title">盈米 AI 开放平台</div>
+    <div class="card-sub">部分能力对外开放</div>
+    <div class="svc-pills">
+      <span class="svc-pill pill-market">Tool Market</span>
+      <span class="svc-pill pill-ext">AI 应用集市 · 对外</span>
+    </div>
+  </div>
+
+  <div class="node svc-card card-studio anim" id="card-wb" style="left:1468px;">
+    <span class="type-tag tag-studio">AI Studio</span>
+    <div class="card-title">且慢顾问工作台</div>
+    <div class="card-sub">顾问专属 AI 作业平台</div>
+    <div class="svc-pills">
+      <span class="svc-pill pill-goldline">顾问 Copilot</span>
+    </div>
+  </div>
+
+  <!-- ===== AI 实验室 ===== -->
+  <div class="node anim" id="studio-card">
+    <span class="type-tag tag-studio">AI Studio</span>
+    <div class="s-title">盈米 AI 实验室</div>
+    <div class="s-sub">工具 / 服务 / 应用生产平台 · 让更多人低成本造出更多 AI 服务</div>
+  </div>
+
+  <!-- ===== 能力包 ===== -->
+  <div class="node cap-card anim" id="cap-pro">
+    <span class="type-tag tag-mcp">MCP / Skills</span>
+    <div class="c-title">专业能力包</div>
+    <div class="c-sub">提供工具 / 服务 · AI 专用</div>
+  </div>
+  <div class="node cap-card anim" id="cap-cust">
+    <span class="type-tag tag-mcp">MCP / Skills</span>
+    <div class="c-title">客户服务包</div>
+    <div class="c-sub">提供客户信息 · AI 专用</div>
+  </div>
+  <div class="node cap-card anim" id="cap-adv">
+    <span class="type-tag tag-mcp">MCP / Skills</span>
+    <div class="c-title">顾问服务包</div>
+    <div class="c-sub">提供顾问工具 · AI 专用</div>
+  </div>
+
+  <!-- ===== 底座 ===== -->
+  <div class="node base-card anim" id="yingwork">
+    <div class="b-title">YingWork</div>
+    <div class="b-sub">统一 AI 基座</div>
+  </div>
+  <div class="node base-card anim" id="aimarket">
+    <div class="b-title">Yingmi AI Market</div>
+    <div class="b-sub">公司内部 AI 能力 Market · 工具与服务统一沉淀上架</div>
+  </div>
+
+  <!-- ===== 底部说明 ===== -->
+  <div id="notes">
+    <div class="note note-entry"><span class="n-dot"></span>服务入口：App / Agent / 开放平台 / 顾问工作台</div>
+    <div class="note note-ext"><span class="n-dot"></span>对外服务：流量入口 AI 平台 · 盈米 AI 开放平台 · AI 应用集市</div>
+    <div class="note note-in"><span class="n-dot"></span>内部沉淀：YingWork · Yingmi AI Market · 三大能力包 · 盈米 AI 实验室</div>
+  </div>
+
+  <!-- 进度 -->
+  <div id="ticks"></div>
+  <div id="progress"><div id="progress-bar"></div></div>
+</div>
+
+<script>
+(function(){
+  const DURATION = 40000;
+  const HOLD     = 2000;
+  const TOTAL    = DURATION + HOLD;
+  const $ = id => document.getElementById(id);
+
+  /* ---------- 阶段文案 ---------- */
+  const PHASES = [
+    [0,     '起点：且慢 App —— 财富管理服务阵地'],
+    [3500,  '在 App 内孵化 AI 小顾（且慢 Agent）'],
+    [7500,  '能力持续壮大，AI 小顾成为可独立访问的智能体服务'],
+    [12500, '建设系列 AI 投顾能力，统一沉淀至公司 Yingmi AI Market'],
+    [18500, '部分能力对外开放，形成盈米 AI 开放平台'],
+    [23500, '搭建盈米 AI 实验室，规模化生产工具 / 服务 / 应用'],
+    [29000, '顾问 AI 能力同步建设，结合 YingWork 长成顾问工作台'],
+    [34000, '全景成型：统一底座 · 共用能力 · 多入口分发 · 内外协同']
+  ];
+  const CIRCLED = ['①','②','③','④','⑤','⑥','⑦','⑧'];
+  const phaseEl = $('phase-title');
+  let lastPhase = -1;
+  function setPhase(t){
+    let idx = 0;
+    for(let i=0;i<PHASES.length;i++){ if(t>=PHASES[i][0]) idx=i; }
+    if(idx!==lastPhase){
+      lastPhase=idx;
+      phaseEl.classList.remove('phase-in');
+      phaseEl.innerHTML = '<span class="num">'+(idx+1)+'</span>'+PHASES[idx][1];
+      void phaseEl.offsetWidth;            // 重新触发动画
+      phaseEl.classList.add('phase-in');
+    }
+  }
+
+  /* ---------- 元素时间轴 ---------- */
+  const TL = [
+    ['layer-entry', 200, 700, 'fadeUp'],
+    ['card-app',    450, 700, 'pop'],
+    ['app-pill-xiaogu', 3800, 600, 'pop'],
+    ['app-pill-market', 4300, 600, 'pop'],
+    ['card-agent', 7700, 800, 'slideLeft'],
+    ['layer-base', 12600, 600, 'fadeUp'],
+    ['yingwork',   12900, 600, 'pop'],
+    ['aimarket',   13500, 600, 'pop'],
+    ['layer-cap',  14400, 600, 'fadeUp'],
+    ['cap-pro',    14700, 600, 'pop'],
+    ['cap-cust',   15300, 600, 'pop'],
+    ['card-open',  18600, 700, 'pop'],
+    ['open-badge', 19000, 500, 'badge'],
+    ['gold-ball',  19800, 700, 'pop'],
+    ['gold-badge', 20200, 500, 'badge'],
+    ['layer-studio', 23600, 600, 'fadeUp'],
+    ['studio-card',  23900, 700, 'pop'],
+    ['cap-adv',   29100, 600, 'pop'],
+    ['card-wb',   29700, 700, 'pop'],
+  ];
+
+  /* ---------- 连线时间轴 ---------- */
+  const PATHS = [
+    ['ln-app-agent', 8800, 700],
+    ['ln-m-yw',      14100, 500],
+    ['ln-c-l',       16000, 400],
+    ['ln-c-r',       16000, 400],
+    ['ln-b-pro',     16500, 500],
+    ['ln-b-cust',    16500, 500],
+    ['ln-bus',       16900, 900],
+    ['ln-b-app',     17400, 600],
+    ['ln-b-agent',   17400, 600],
+    ['ln-b-open',    19300, 600],
+    ['ln-g-main',    20500, 400],
+    ['ln-g-bus',     20800, 700],
+    ['ln-g-open',    21200, 400],
+    ['ln-p-main',    24700, 400],
+    ['ln-p-bus',     25000, 800],
+    ['ln-p-app',     25600, 500],
+    ['ln-p-agent',   25600, 500],
+    ['ln-p-open',    25600, 500],
+    ['ln-b-adv',     30300, 500],
+    ['ln-b-yw',      30500, 900],
+    ['ln-b-wb',      30700, 600],
+    ['ln-g-app',     34300, 400],
+    ['ln-g-agent',   34300, 400],
+    ['ln-loop',      34800, 1000],
+  ];
+
+  /* ---------- 初始化 ---------- */
+  const easeOut = x => 1 - Math.pow(1-x, 3);
+  const clamp = x => Math.max(0, Math.min(1, x));
+  const nodes = new Map();
+  TL.forEach(([id])=>{ nodes.set(id, $(id)); });
+
+  const pathMeta = new Map();
+  PATHS.forEach(([id])=>{
+    const el = $(id);
+    const len = el.getTotalLength();
+    pathMeta.set(id, {el, len});
+    el.style.strokeDasharray = len;
+    el.style.strokeDashoffset = len;
+    el.style.opacity = 1;
+  });
+
+  const ticksEl = $('ticks');
+  PHASES.forEach((p)=>{
+    const d=document.createElement('div');
+    d.className='tick';
+    d.style.left=(p[0]/TOTAL*100)+'%';
+    ticksEl.appendChild(d);
+  });
+
+  const fired = new Set();
+
+  function applyNode(id, start, dur, type, t){
+    const el = nodes.get(id);
+    const p = clamp((t-start)/dur);
+    if(p<=0){ el.style.opacity=0; return; }
+    const e = easeOut(p);
+    el.style.opacity = e;
+    if(type==='fadeUp'){
+      el.style.transform = 'translateY('+(26*(1-e))+'px)';
+    }else if(type==='pop'){
+      el.style.transform = 'scale('+(0.82+0.18*e)+')';
+    }else if(type==='slideLeft'){
+      el.style.transform = 'translateX('+(-90*(1-e))+'px) scale('+(0.9+0.1*e)+')';
+    }else if(type==='badge'){
+      el.style.transform = 'scale('+(0.5+0.5*e)+')';
+    }
+    if(p>=1 && !fired.has(id)){
+      fired.add(id);
+      el.style.transform='';
+      if(id==='app-pill-xiaogu') el.classList.add('breathe');
+      if(id==='card-open') el.classList.add('ext-glow');
+      if(id==='open-badge' || id==='gold-badge') el.style.animation='badgePop .5s ease';
+    }
+  }
+
+  function applyPath(id, start, dur, t){
+    const m = pathMeta.get(id);
+    const p = clamp((t-start)/dur);
+    if(p<=0){ m.el.style.opacity=0; return; }
+    m.el.style.opacity=1;
+    m.el.style.strokeDashoffset = m.len*(1-easeOut(p));
+  }
+
+  let notesShown=false, finalPulseFired=false;
+
+  function render(t){
+    t = Math.min(t, TOTAL);
+    TL.forEach(([id,s,d,type])=>applyNode(id,s,d,type,t));
+    PATHS.forEach(([id,s,d])=>applyPath(id,s,d,t));
+    setPhase(t);
+    $('progress-bar').style.width = (t/TOTAL*100)+'%';
+    if(t>=34000 && !notesShown){ notesShown=true; $('notes').classList.add('show'); }
+    if(t>=35200 && !finalPulseFired){
+      finalPulseFired=true;
+      ['card-open','gold-ball'].forEach(id=>$(id).classList.add('final-pulse'));
+    }
+  }
+
+  function resetOneShot(){
+    fired.clear(); notesShown=false; finalPulseFired=false;
+    $('notes').classList.remove('show');
+    ['app-pill-xiaogu','card-open','card-open','gold-ball'].forEach(id=>{
+      const el=$(id); el.classList.remove('breathe','ext-glow','final-pulse');
+    });
+  }
+
+  window.__render = render;
+  const params = new URLSearchParams(location.search);
+  const seekT = params.get('t');
+  if(seekT!==null){
+    render(Number(seekT));
+  }else{
+    let startTs = performance.now();
+    function loop(now){
+      let t = (now-startTs)%TOTAL;
+      if(t<80 && fired.size){ resetOneShot(); }
+      render(t);
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+  }
+})();
+</script>
+</body>
+</html>

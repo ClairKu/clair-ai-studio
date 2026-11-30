@@ -226,6 +226,19 @@ const initialState = {
   ],
   reports: [
     {
+      "id": "yingmi-ai-product-evolution-2026-11-30",
+      "groupId": "ai-platform",
+      "title": "盈米且慢 AI 产品能力演进历程｜从且慢 App、AI 小顾到开放平台、AI 实验室与顾问工作台",
+      "url": "https://clairku.github.io/clair-ai-studio/apps/yingmi-ai-product-evolution-2026-11-30/",
+      "preview": "yingmi-ai-product-evolution-2026-11-30.jpg",
+      "pinned": false,
+      "createdAt": "2026-11-30T15:40:00+08:00",
+      "source": "产品架构演进动画（HTML 自动播放，同目录附高清 GIF 与 4K MP4）：从且慢 App 起点，到 App 内孵化 AI 小顾、壮大为可独立访问的 Agent；系列 AI 投顾能力沉淀至 Yingmi AI Market 与 YingWork 统一底座；部分能力对外形成盈米 AI 开放平台；盈米 AI 实验室规模化生产工具/服务/应用，分发至且慢 App、AI 小顾与对外 AI 应用集市；顾问线共用同源专业能力与客户，结合 YingWork 长成顾问工作台。橙色标识对外服务，蓝紫标识内部沉淀能力，金色标识流量入口。",
+      "access": "production",
+      "workType": "product-demo",
+      "tags": ["且慢", "AI小顾", "AI开放平台", "AI实验室", "YingWork", "AI Market", "顾问工作台", "产品演进", "动画", "HTML"],
+    },
+    {
       "id": "qieman-2027-product-plan",
       "groupId": "product-planning",
       "title": "2027 且慢产品规划（七章整合版）｜把专业服务做成客户关系：三个前台·一套内核·全年四件事",
@@ -5907,6 +5920,7 @@ const initialState = {
 };
 
 const WORK_TYPE_BY_REPORT = {
+  "yingmi-ai-product-evolution-2026-11-30": "product-demo",
   "yingmi-qieman-2027-ai-plan": "product-planning",
   "qieman-customer-360-service-plan": "product-planning",
   "qieman-lodestar-service-story": "reporting",
@@ -6110,6 +6124,7 @@ const WORK_TYPE_BY_REPORT = {
 };
 
 const TOPIC_BY_REPORT = {
+  "yingmi-ai-product-evolution-2026-11-30": "ai-platform",
   "qieman-2027-product-plan": "product-planning",
   "yingmi-qieman-2027-ai-plan": "ai-platform",
   "qieman-customer-360-service-plan": "product-planning",
