@@ -2,7 +2,7 @@
 账户诊断,https://microapp.qieman.com/account-diagnosis/index.html#/diagnose-v2/entry
 账户分析,https://microapp.qieman.com/analysis-summary/index.html
 月度账户报告,https://microapp.qieman.com/account-analysis/account.html
-定投专区（设计示例，待真机核实）,qieman://aip
+定投专区,https://microapp.qieman.com/mini-pages/index.html?#/img-activity?id=cmifn0tkw28350knt4bvwh53r
 定制方案,https://qieman.com/alfa/portfolio/AP00000011/detail
 全球配置专区,https://qieman.com/global-invest/entry
 养老专区,https://microapp.qieman.com/retirement/index.html#/home
@@ -105,7 +105,7 @@ App 口令,https://qieman.com/app/copy-command/{id}
 盈米宝定取,https://qieman.com/mix-pay/wallet/arp
 长赢,https://qieman.com/mix-pay/longwin-sign
 新人参与长赢计划重要通知,https://qieman.com/mix-pay/longwin-redeem-all
-QDII额度管家,https://qieman.com/mix-pay/qdii-calculator
+额度管家（QDII）,https://qieman.com/mix-pay/qdii-calculator
 纳指限额一览,https://qieman.com/mix-pay/nasdaq-butler/share
 纳指管家,https://qieman.com/mix-pay/nasdaq-butler
 自建组合,https://qieman.com/mix-pay/self-built-portfolios
@@ -684,7 +684,7 @@ PDF 阅读,https://qieman.com/content/pdf
 订阅的专栏,https://qieman.com/content/subscribed-columns
 订阅的直播,https://qieman.com/content/subscribed-lives
 加入的小组,https://qieman.com/content/joined-groups
-市场风向,https://qieman.com/content/market-trend
+投资风向,https://qieman.com/content/market-trend
 用户空间,https://qieman.com/content/user-space
 帖子预览,https://qieman.com/content/preview-post/{previewKey}
 内容详情,https://qieman.com/content/content-detail
@@ -766,7 +766,7 @@ mcp个人中心页,https://qieman.com/mcp/account
 高客资料填写入口,https://qieman.com/vip/info-collect-entry
 高客资料填写,https://qieman.com/vip/info-collect
 全球资产配置拼图下载,https://qieman.com/global-invest/puzzle-download
-资产配置专区-首页,https://qieman.com/assets-allocation/entry
+资产配置专区,https://qieman.com/assets-allocation/entry
 资产配置专区-分析,https://qieman.com/assets-allocation/analysis
 高端专享,https://qieman.com/equity/vip-zone
 会员权益,https://qieman.com/equity
@@ -839,3 +839,7 @@ App 设置,—
 个人隐私,—
 个性化推荐开关,—
 注销且慢账户,—
+攒钱计划,https://qieman.com/wealth-scene/entry?source=homepage
+财富定制（首页入口）,https://qieman.com/alfa/portfolio/AP00000011/detail?from=poIndex
+私享理财（首页入口）,https://qieman.com/m4/hedge-funds/index?source=homepage
+健康守护,https://qieman.com/s/1jbbip4
