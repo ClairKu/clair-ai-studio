@@ -64,7 +64,7 @@
     box-shadow:0 4px 12px rgba(59,85,214,.35);
   }
   @keyframes phaseIn { from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:translateY(0);} }
-  .phase-in { animation:phaseIn .45s ease both; }
+  .phase-in { animation:phaseIn .35s ease both; }
 
   /* ---------- 分层容器 ---------- */
   .layer {
@@ -93,6 +93,8 @@
   .ln-loop   { stroke:#93A6E0; stroke-width:2.2; stroke-dasharray:9 7; }
   .ln-gray   { stroke:#9AA3B5; stroke-width:2.2; }
   .ln-app    { stroke:#B9A368; stroke-width:2.4; }
+  /* 持续流动的光包层 */
+  .flow-copy { fill:none; stroke-linecap:round; stroke-linejoin:round; opacity:0; }
 
   /* ---------- 服务入口卡片 ---------- */
   .svc-card {
@@ -137,16 +139,17 @@
   .ext-badge::before { content:""; display:inline-block; width:7px; height:7px; border-radius:50%;
     background:#fff; margin-right:7px; vertical-align:1px; }
 
+  /* 持续呼吸/脉冲：体现能力持续建设 */
   @keyframes breathe {
-    0%,100% { box-shadow:0 0 0 0 rgba(217,188,99,.55),0 6px 16px rgba(185,150,60,.18); }
-    50%     { box-shadow:0 0 0 13px rgba(217,188,99,0),0 6px 20px rgba(185,150,60,.3); }
+    0%,100% { box-shadow:0 0 0 0 rgba(217,188,99,.45),0 6px 16px rgba(185,150,60,.18); }
+    50%     { box-shadow:0 0 0 12px rgba(217,188,99,0),0 6px 20px rgba(185,150,60,.32); }
   }
-  .breathe { animation:breathe 1.5s ease-in-out 2; }
+  .breathe { animation:breathe 1.8s ease-in-out infinite; }
   @keyframes extGlow {
     0%,100% { box-shadow:0 10px 30px rgba(31,39,64,.08), 0 0 0 0 rgba(232,118,11,0); }
-    50%     { box-shadow:0 10px 30px rgba(31,39,64,.08), 0 0 0 10px rgba(232,118,11,.12); }
+    50%     { box-shadow:0 10px 30px rgba(31,39,64,.08), 0 0 0 11px rgba(232,118,11,.14); }
   }
-  .ext-glow { animation:extGlow 1.6s ease-in-out 2; }
+  .ext-glow { animation:extGlow 2s ease-in-out infinite; }
   @keyframes badgePop { 0%{transform:scale(.6);} 60%{transform:scale(1.12);} 100%{transform:scale(1);} }
 
   /* ---------- 流量入口金球 ---------- */
@@ -203,7 +206,7 @@
 
   /* ---------- 底部说明 & 进度 ---------- */
   #notes { position:absolute; left:40px; top:1072px; z-index:8; display:flex; gap:14px; opacity:0;
-    transition:opacity .6s ease; }
+    transition:opacity .4s ease; }
   #notes.show { opacity:1; }
   .note { font-size:15.5px; font-weight:700; padding:9px 18px; border-radius:11px; display:flex; align-items:center; gap:9px; }
   .note .n-dot { width:9px; height:9px; border-radius:50%; }
@@ -223,9 +226,9 @@
 
   @keyframes finalPulse {
     0%,100% { filter:drop-shadow(0 0 0 rgba(232,118,11,0)); }
-    50% { filter:drop-shadow(0 0 14px rgba(232,118,11,.45)); }
+    50% { filter:drop-shadow(0 0 15px rgba(232,118,11,.5)); }
   }
-  .final-pulse { animation:finalPulse 1.5s ease-in-out 2; }
+  .final-pulse { animation:finalPulse 1.8s ease-in-out infinite; }
 </style>
 </head>
 <body>
@@ -272,16 +275,18 @@
     <path id="ln-app-agent" class="ln-app" marker-start="url(#ar-app-s)" marker-end="url(#ar-app)"
       d="M452,376 L534,376"/>
 
-    <!-- 蓝色：共用能力供给 -->
+    <!-- 蓝色：共用能力持续供给（竖线在紫色总线处留过桥断点） -->
     <path id="ln-bus" class="ln-blue" d="M260,728 H1658"/>
     <path id="ln-b-pro" class="ln-blue" marker-end="url(#ar-blue)" d="M620,768 V728"/>
     <path id="ln-b-cust" class="ln-blue" marker-end="url(#ar-blue)" d="M1080,768 V728"/>
     <path id="ln-b-adv" class="ln-blue" marker-end="url(#ar-blue)" d="M1490,768 V728"/>
     <path id="ln-b-app" class="ln-blue" marker-end="url(#ar-blue)" d="M222,728 V536"/>
-    <path id="ln-b-agent" class="ln-blue" marker-end="url(#ar-blue)" d="M688,728 V536"/>
-    <path id="ln-b-open" class="ln-blue" marker-end="url(#ar-blue)" d="M1154,728 V536"/>
+    <path id="ln-b-agent-a" class="ln-blue" d="M688,728 V588"/>
+    <path id="ln-b-agent-b" class="ln-blue" marker-end="url(#ar-blue)" d="M688,580 V536"/>
+    <path id="ln-b-open-a" class="ln-blue" d="M1154,728 V588"/>
+    <path id="ln-b-open-b" class="ln-blue" marker-end="url(#ar-blue)" d="M1154,580 V536"/>
     <path id="ln-b-wb" class="ln-blue" marker-end="url(#ar-blue)" d="M1620,728 V536"/>
-    <!-- YingWork 支撑顾问线 -->
+    <!-- YingWork 支撑顾问线（圆角折线） -->
     <path id="ln-b-yw" class="ln-blue" marker-end="url(#ar-blue)" d="M900,983 H1490 V728"/>
 
     <!-- 紫色：实验室生产分发 -->
@@ -403,23 +408,21 @@
 
 <script>
 (function(){
-  const DURATION = 40000;
-  const HOLD     = 2000;
-  const TOTAL    = DURATION + HOLD;
+  const TOTAL = 10000;           // 全片 10 秒
+  const FADE  = 300;             // 片尾淡出时长，保证循环柔和
   const $ = id => document.getElementById(id);
 
   /* ---------- 阶段文案 ---------- */
   const PHASES = [
-    [0,     '起点：且慢 App —— 财富管理服务阵地'],
-    [3500,  '在 App 内孵化 AI 小顾（且慢 Agent）'],
-    [7500,  '能力持续壮大，AI 小顾成为可独立访问的智能体服务'],
-    [12500, '建设系列 AI 投顾能力，统一沉淀至公司 Yingmi AI Market'],
-    [18500, '部分能力对外开放，形成盈米 AI 开放平台'],
-    [23500, '搭建盈米 AI 实验室，规模化生产工具 / 服务 / 应用'],
-    [29000, '顾问 AI 能力同步建设，结合 YingWork 长成顾问工作台'],
-    [34000, '全景成型：统一底座 · 共用能力 · 多入口分发 · 内外协同']
+    [0,    '起点：且慢 App —— 财富管理服务阵地'],
+    [900,  '在 App 内孵化 AI 小顾（且慢 Agent）'],
+    [2000, '能力持续壮大，AI 小顾成为可独立访问的智能体服务'],
+    [3150, '建设系列 AI 投顾能力，统一沉淀至公司 Yingmi AI Market'],
+    [4850, '部分能力对外开放，形成盈米 AI 开放平台'],
+    [6100, '搭建盈米 AI 实验室，规模化生产工具 / 服务 / 应用'],
+    [7250, '顾问 AI 能力同步建设，结合 YingWork 长成顾问工作台'],
+    [8450, '全景成型：统一底座 · 共用能力 · 多入口分发 · 内外协同']
   ];
-  const CIRCLED = ['①','②','③','④','⑤','⑥','⑦','⑧'];
   const phaseEl = $('phase-title');
   let lastPhase = -1;
   function setPhase(t){
@@ -429,61 +432,73 @@
       lastPhase=idx;
       phaseEl.classList.remove('phase-in');
       phaseEl.innerHTML = '<span class="num">'+(idx+1)+'</span>'+PHASES[idx][1];
-      void phaseEl.offsetWidth;            // 重新触发动画
+      void phaseEl.offsetWidth;
       phaseEl.classList.add('phase-in');
     }
   }
 
   /* ---------- 元素时间轴 ---------- */
   const TL = [
-    ['layer-entry', 200, 700, 'fadeUp'],
-    ['card-app',    450, 700, 'pop'],
-    ['app-pill-xiaogu', 3800, 600, 'pop'],
-    ['app-pill-market', 4300, 600, 'pop'],
-    ['card-agent', 7700, 800, 'slideLeft'],
-    ['layer-base', 12600, 600, 'fadeUp'],
-    ['yingwork',   12900, 600, 'pop'],
-    ['aimarket',   13500, 600, 'pop'],
-    ['layer-cap',  14400, 600, 'fadeUp'],
-    ['cap-pro',    14700, 600, 'pop'],
-    ['cap-cust',   15300, 600, 'pop'],
-    ['card-open',  18600, 700, 'pop'],
-    ['open-badge', 19000, 500, 'badge'],
-    ['gold-ball',  19800, 700, 'pop'],
-    ['gold-badge', 20200, 500, 'badge'],
-    ['layer-studio', 23600, 600, 'fadeUp'],
-    ['studio-card',  23900, 700, 'pop'],
-    ['cap-adv',   29100, 600, 'pop'],
-    ['card-wb',   29700, 700, 'pop'],
+    ['layer-entry', 100, 350, 'fadeUp'],
+    ['card-app',    200, 400, 'pop'],
+    ['app-pill-xiaogu', 1000, 320, 'pop'],
+    ['app-pill-market', 1280, 280, 'pop'],
+    ['card-agent', 1450, 420, 'slideLeft'],
+    ['layer-base', 3150, 320, 'fadeUp'],
+    ['yingwork',   3300, 320, 'pop'],
+    ['aimarket',   3520, 320, 'pop'],
+    ['layer-cap',  3850, 320, 'fadeUp'],
+    ['cap-pro',    4000, 320, 'pop'],
+    ['cap-cust',   4250, 280, 'pop'],
+    ['card-open',  4850, 380, 'pop'],
+    ['open-badge', 5180, 280, 'badge'],
+    ['gold-ball',  5380, 380, 'pop'],
+    ['gold-badge', 5680, 280, 'badge'],
+    ['layer-studio', 6100, 280, 'fadeUp'],
+    ['studio-card',  6280, 340, 'pop'],
+    ['cap-adv',   7280, 320, 'pop'],
+    ['card-wb',   7500, 380, 'pop']
   ];
 
-  /* ---------- 连线时间轴 ---------- */
+  /* ---------- 连线时间轴（id, 起始, 时长, 语义类型） ---------- */
   const PATHS = [
-    ['ln-app-agent', 8800, 700],
-    ['ln-m-yw',      14100, 500],
-    ['ln-c-l',       16000, 400],
-    ['ln-c-r',       16000, 400],
-    ['ln-b-pro',     16500, 500],
-    ['ln-b-cust',    16500, 500],
-    ['ln-bus',       16900, 900],
-    ['ln-b-app',     17400, 600],
-    ['ln-b-agent',   17400, 600],
-    ['ln-b-open',    19300, 600],
-    ['ln-g-main',    20500, 400],
-    ['ln-g-bus',     20800, 700],
-    ['ln-g-open',    21200, 400],
-    ['ln-p-main',    24700, 400],
-    ['ln-p-bus',     25000, 800],
-    ['ln-p-app',     25600, 500],
-    ['ln-p-agent',   25600, 500],
-    ['ln-p-open',    25600, 500],
-    ['ln-b-adv',     30300, 500],
-    ['ln-b-yw',      30500, 900],
-    ['ln-b-wb',      30700, 600],
-    ['ln-g-app',     34300, 400],
-    ['ln-g-agent',   34300, 400],
-    ['ln-loop',      34800, 1000],
+    ['ln-app-agent', 1900, 320, 'app'],
+    ['ln-m-yw',      3720, 260, 'gray'],
+    ['ln-c-l',       4350, 240, 'gray'],
+    ['ln-c-r',       4350, 240, 'gray'],
+    ['ln-b-pro',     4400, 280, 'blue'],
+    ['ln-b-cust',    4400, 280, 'blue'],
+    ['ln-bus',       4550, 420, 'blue'],
+    ['ln-b-app',     4750, 300, 'blue'],
+    ['ln-b-agent-a', 4750, 260, 'blue'],
+    ['ln-b-agent-b', 5010, 240, 'blue'],
+    ['ln-b-open-a',  5250, 260, 'blue'],
+    ['ln-b-open-b',  5510, 240, 'blue'],
+    ['ln-g-main',    5800, 220, 'gold'],
+    ['ln-g-bus',     5920, 320, 'gold'],
+    ['ln-g-open',    6050, 220, 'gold'],
+    ['ln-p-main',    6650, 220, 'purple'],
+    ['ln-p-bus',     6780, 360, 'purple'],
+    ['ln-p-app',     7000, 260, 'purple'],
+    ['ln-p-agent',   7000, 260, 'purple'],
+    ['ln-p-open',    7000, 260, 'purple'],
+    ['ln-b-adv',     7850, 260, 'blue'],
+    ['ln-b-yw',      7900, 380, 'blue'],
+    ['ln-b-wb',      8050, 280, 'blue'],
+    ['ln-g-app',     8500, 260, 'gold'],
+    ['ln-g-agent',   8500, 260, 'gold'],
+    ['ln-loop',      8750, 420, 'loop']
   ];
+
+  /* ---------- 持续流动光包配置：dash 节奏 / 速度(px/ms) / 颜色 ---------- */
+  const FLOW = {
+    blue:   { color:'rgba(255,255,255,.92)', width:3.0, dash:[16,22], speed:0.16 },
+    purple: { color:'rgba(255,255,255,.92)', width:3.0, dash:[16,22], speed:0.16 },
+    gold:   { color:'#FFF0C2',               width:3.1, dash:[15,21], speed:0.15 },
+    loop:   { color:'rgba(255,255,255,.8)',  width:2.5, dash:[10,18], speed:0.14 },
+    gray:   { color:'rgba(255,255,255,.85)', width:2.4, dash:[10,20], speed:0.07 },
+    app:    { color:'#FFF3D2',               width:2.7, dash:[12,20], speed:0.13 }
+  };
 
   /* ---------- 初始化 ---------- */
   const easeOut = x => 1 - Math.pow(1-x, 3);
@@ -491,14 +506,35 @@
   const nodes = new Map();
   TL.forEach(([id])=>{ nodes.set(id, $(id)); });
 
+  // 为每条连线建立绘制元数据，并克隆持续流动的光包路径
   const pathMeta = new Map();
-  PATHS.forEach(([id])=>{
+  const svg = $('links');
+  function makeFlow(meta, reverse){
+    const f = meta.el.cloneNode(false);
+    f.removeAttribute('id');
+    f.removeAttribute('marker-start');
+    f.removeAttribute('marker-end');
+    f.setAttribute('class','flow-copy');
+    const cfg = FLOW[meta.kind];
+    f.style.stroke = cfg.color;
+    f.style.strokeWidth = cfg.width;
+    f.style.strokeDasharray = cfg.dash.join(' ');
+    f.style.strokeDashoffset = reverse ? cfg.period : -0;
+    svg.appendChild(f);
+    meta.flows.push({ el:f, reverse });
+  }
+  PATHS.forEach(([id,start,dur,kind])=>{
     const el = $(id);
     const len = el.getTotalLength();
-    pathMeta.set(id, {el, len});
+    const cfg = FLOW[kind];
+    const period = cfg.dash[0] + cfg.dash[1];
+    const meta = { el, len, kind, start, dur, period, flows:[] };
+    pathMeta.set(id, meta);
     el.style.strokeDasharray = len;
     el.style.strokeDashoffset = len;
     el.style.opacity = 1;
+    makeFlow(meta, false);
+    if(kind==='app') makeFlow(meta, true);   // App↔小顾 双向流动
   });
 
   const ticksEl = $('ticks');
@@ -531,16 +567,32 @@
       el.style.transform='';
       if(id==='app-pill-xiaogu') el.classList.add('breathe');
       if(id==='card-open') el.classList.add('ext-glow');
-      if(id==='open-badge' || id==='gold-badge') el.style.animation='badgePop .5s ease';
+      if(id==='open-badge' || id==='gold-badge') el.style.animation='badgePop .4s ease';
     }
   }
 
-  function applyPath(id, start, dur, t){
-    const m = pathMeta.get(id);
-    const p = clamp((t-start)/dur);
-    if(p<=0){ m.el.style.opacity=0; return; }
-    m.el.style.opacity=1;
-    m.el.style.strokeDashoffset = m.len*(1-easeOut(p));
+  function applyPath(meta, t){
+    const p = clamp((t-meta.start)/meta.dur);
+    const el = meta.el;
+    if(p<=0){ el.style.opacity=0; meta.flows.forEach(f=>f.el.style.opacity=0); return; }
+    el.style.opacity=1;
+    if(p<1){
+      // 入场：沿路径绘制
+      el.style.strokeDasharray = meta.len;
+      el.style.strokeDashoffset = meta.len*(1-easeOut(p));
+      meta.flows.forEach(f=>f.el.style.opacity=0);
+      return;
+    }
+    // 成型：底层恢复实线（回环保留虚线观感），光包启动并持续流动
+    el.style.strokeDasharray = meta.kind==='loop' ? '9 7' : 'none';
+    el.style.strokeDashoffset = 0;
+    const flowT = t - (meta.start + meta.dur);
+    const fo = easeOut(clamp(flowT/280));
+    const phase = (flowT * FLOW[meta.kind].speed) % meta.period;
+    meta.flows.forEach(f=>{
+      f.el.style.opacity = (meta.kind==='gray' ? 0.75 : 0.95) * fo;
+      f.el.style.strokeDashoffset = f.reverse ? (meta.period - phase) : (-phase);
+    });
   }
 
   let notesShown=false, finalPulseFired=false;
@@ -548,20 +600,23 @@
   function render(t){
     t = Math.min(t, TOTAL);
     TL.forEach(([id,s,d,type])=>applyNode(id,s,d,type,t));
-    PATHS.forEach(([id,s,d])=>applyPath(id,s,d,t));
+    PATHS.forEach(([id])=>applyPath(pathMeta.get(id), t));
     setPhase(t);
     $('progress-bar').style.width = (t/TOTAL*100)+'%';
-    if(t>=34000 && !notesShown){ notesShown=true; $('notes').classList.add('show'); }
-    if(t>=35200 && !finalPulseFired){
+    if(t>=8500 && !notesShown){ notesShown=true; $('notes').classList.add('show'); }
+    if(t>=8900 && !finalPulseFired){
       finalPulseFired=true;
       ['card-open','gold-ball'].forEach(id=>$(id).classList.add('final-pulse'));
     }
+    // 片尾淡出，循环衔接不闪屏
+    const fadeP = clamp((t-(TOTAL-FADE))/FADE);
+    $('stage').style.opacity = 1 - fadeP;
   }
 
   function resetOneShot(){
     fired.clear(); notesShown=false; finalPulseFired=false;
     $('notes').classList.remove('show');
-    ['app-pill-xiaogu','card-open','card-open','gold-ball'].forEach(id=>{
+    ['app-pill-xiaogu','card-open','gold-ball'].forEach(id=>{
       const el=$(id); el.classList.remove('breathe','ext-glow','final-pulse');
     });
   }
