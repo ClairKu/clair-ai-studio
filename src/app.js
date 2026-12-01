@@ -226,6 +226,35 @@ const initialState = {
   ],
   reports: [
     {
+      "id": "lodestar-launch-keynote-2026-12-01",
+      "groupId": "advisor-workbench",
+      "title": "Lodestar｜AI-Native 顾问工作台 · 投顾大会产品发布 Keynote",
+      "url": "https://clairku.github.io/clair-ai-studio/reports/lodestar-launch-keynote-2026-12-01/",
+      "preview": "lodestar-launch-keynote-2026-12-01.svg",
+      "pinned": false,
+      "position": -15,
+      "createdAt": "2026-12-01T12:05:00.000Z",
+      "modifiedAt": "2026-12-01T12:05:00.000Z",
+      "source": "按飞书《且慢顾问工作台介绍材料·叙事框架》重制的投顾大会产品发布长页，参考管理层汇报全景图视觉基线，单文件自包含、原生 JS 无外部图片：星空粒子首屏与八角北极星、滚动进度与章节导航；01 困局（时间/能力/质量三矛盾）、02 目标（提效/提质/顾问成长三柱）、03 破局（AI 管客户与任务、顾问管判断与信任，驱动/执行/引导三类主动能力）；场景一规划报告智能生成（七环节人机分工时间轴、财务规划 Skill 五步 stepper、一句话与定时事件两种发起、对话式口述修订演示窗）；场景二有备而来（主动引导/抓住重点/事件触发三能力、大额赎回客户 A 与 B 上下文推演 A/B 交互与置信度环、客户 360 雷达、定时与事件双巡检、含结论依据话术与置信度的服务包）；三层能力金字塔、任务中心四状态与自进化闭环；三道防线与不变边界。页面全部界面与数字均为模拟演示、待复核，非客户实证，不构成投资建议或交易指令。",
+      "access": "production",
+      "workType": "reporting",
+      "tags": [
+        "Lodestar",
+        "且慢",
+        "顾问工作台",
+        "投顾大会",
+        "产品发布",
+        "AI-Native",
+        "YingWork",
+        "财务规划Skill",
+        "客户360",
+        "三道防线",
+        "人机协同",
+        "Keynote",
+        "HTML"
+      ]
+    },
+    {
       "id": "yingmi-ai-product-evolution-2026-11-30",
       "groupId": "ai-platform",
       "title": "盈米且慢 AI 产品能力演进历程｜从且慢 App、AI 小顾到开放平台、AI 实验室与顾问工作台",
@@ -5920,6 +5949,7 @@ const initialState = {
 };
 
 const WORK_TYPE_BY_REPORT = {
+  "lodestar-launch-keynote-2026-12-01": "reporting",
   "yingmi-ai-product-evolution-2026-11-30": "product-demo",
   "yingmi-qieman-2027-ai-plan": "product-planning",
   "qieman-customer-360-service-plan": "product-planning",
@@ -6124,6 +6154,7 @@ const WORK_TYPE_BY_REPORT = {
 };
 
 const TOPIC_BY_REPORT = {
+  "lodestar-launch-keynote-2026-12-01": "advisor-workbench",
   "yingmi-ai-product-evolution-2026-11-30": "ai-platform",
   "qieman-2027-product-plan": "product-planning",
   "yingmi-qieman-2027-ai-plan": "ai-platform",
