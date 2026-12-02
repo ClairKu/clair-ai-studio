@@ -226,6 +226,26 @@ const initialState = {
   ],
   reports: [
     {
+      "id": "yingmi-ai-lab",
+      "groupId": "ai-platform",
+      "title": "盈米 AI 实验室 · 金融应用创作平台",
+      "url": "https://clairku.github.io/clair-ai-studio/reports/yingmi-ai-lab/",
+      "preview": "yingmi-ai-lab.jpg",
+      "pinned": false,
+      "position": -24,
+      "createdAt": "2026-12-02T03:29:00Z",
+      "modifiedAt": "2026-12-02T03:29:00Z",
+      "source": "七张真实界面串起基金看板从创建、需求确认到广场复用的过程，结合六个广场作品、MCP 工具与可视化组件介绍产品。",
+      "access": "production",
+      "workType": "product-demo",
+      "tags": [
+        "盈米 AI 实验室",
+        "应用创作",
+        "产品演示",
+        "MCP"
+      ]
+    },
+    {
       "id": "lodestar-launch-keynote-2026-12-01",
       "groupId": "advisor-workbench",
       "title": "Lodestar｜AI-Native 顾问工作台 · 投顾大会产品发布 Keynote",
@@ -5949,6 +5969,7 @@ const initialState = {
 };
 
 const WORK_TYPE_BY_REPORT = {
+  "yingmi-ai-lab": "product-demo",
   "lodestar-launch-keynote-2026-12-01": "reporting",
   "yingmi-ai-product-evolution-2026-11-30": "product-demo",
   "yingmi-qieman-2027-ai-plan": "product-planning",
@@ -6154,6 +6175,7 @@ const WORK_TYPE_BY_REPORT = {
 };
 
 const TOPIC_BY_REPORT = {
+  "yingmi-ai-lab": "ai-platform",
   "lodestar-launch-keynote-2026-12-01": "advisor-workbench",
   "yingmi-ai-product-evolution-2026-11-30": "ai-platform",
   "qieman-2027-product-plan": "product-planning",

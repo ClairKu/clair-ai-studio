@@ -2,6 +2,7 @@
   "schemaVersion": 2,
   "purpose": "Prevent an older or concurrent publisher from silently removing an existing workbench result.",
   "protectedReportIds": [
+    "yingmi-ai-lab",
     "lodestar-launch-keynote-2026-12-01",
     "yingmi-ai-product-evolution-2026-11-30",
     "qieman-2027-product-plan",
