@@ -225,6 +225,7 @@ const initialState = {
     },
   ],
   reports: [
+    {"id":"qieman-account-advisory-2","groupId":"product-planning","title":"且慢投顾 2.0 · 账户投顾服务方案","url":"https://clairku.github.io/clair-ai-studio/reports/qieman-account-advisory-2/","preview":"qieman-account-advisory-2.jpg","pinned":false,"position":-30,"createdAt":"2026-12-03T08:05:00Z","modifiedAt":"2026-12-03T08:05:00Z","source":"教育金账户的目标完成度、方案偏离度与优化建议。可模拟追加资金，并下载可编辑 PPT。","access":"production","workType":"product-planning","tags":["且慢","账户投顾","目标投顾"]},
     {
       "id": "yingmi-ai-lab",
       "groupId": "ai-platform",
