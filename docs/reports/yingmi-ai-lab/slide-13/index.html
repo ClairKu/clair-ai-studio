@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#ffffff">
+<title>盈米 AI 实验室 · 金融从业者的应用创作演示</title>
+<style>
+:root{--ink:#142742;--muted:#52637a;--blue:#125dda;--line:#dae3ef;--u:clamp(.72px,min(.0625vw,.115vh),1.22px);font-family:"PingFang SC","Microsoft YaHei","Helvetica Neue",sans-serif;color:var(--ink);background:#fff}
+*{box-sizing:border-box}body{margin:0}button,a{font:inherit}button{color:inherit}button:focus-visible,a:focus-visible{outline:3px solid #1d65e7;outline-offset:5px}
+.sheet{position:relative;isolation:isolate;width:100%;min-height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding:calc(38 * var(--u)) max(calc((100vw - 1740px)/2),6.25vw) calc(26 * var(--u));}
+.sheet:before{position:absolute;content:"";inset:0 0 auto auto;width:32vw;height:22vh;z-index:-1;background-image:radial-gradient(#d5e5fe 1.4px,transparent 1.5px);background-size:22px 22px;mask-image:linear-gradient(225deg,#000,transparent 75%)}
+.kicker{display:flex;align-items:center;gap:13px;color:var(--blue);font-size:calc(19 * var(--u));font-weight:700;letter-spacing:.065em}
+.kicker:after{content:"";height:2px;width:46px;background:#86b8fa}
+h1,h2,h3,p,figure{margin:0}h1{font-size:calc(53 * var(--u));line-height:1.22;letter-spacing:-.045em;margin:.19em 0 .22em;font-weight:750}h1 span{color:var(--blue)}
+.sub{color:#3f5068;font-size:calc(23 * var(--u));line-height:1.55}
+.stage{display:grid;grid-template-columns:minmax(0,1.98fr) minmax(0,1fr);gap:calc(43 * var(--u));align-items:stretch;margin-top:calc(26 * var(--u))}
+.player{min-width:0;align-self:center;border:1px solid #c8d6ea;overflow:hidden;border-radius:12px;background:#fff;box-shadow:0 12px 32px -18px #29498360}
+.screen{background:#f0f4fb;aspect-ratio:1200/640;position:relative}.screen canvas{display:block;width:100%;height:100%;object-fit:contain}
+.playerbar{display:flex;align-items:center;height:calc(47 * var(--u));min-height:35px;padding:0 1.6%;gap:1.5%;border-top:1px solid #d8e2f1;background:#f5f8fd;color:#304966;font-size:calc(15 * var(--u))}
+button{border:0;background:none;cursor:pointer}.ctrl{display:grid;place-items:center;padding:4px;width:30px;height:29px;border-radius:5px}.ctrl:hover{background:#e1eaff;color:var(--blue)}.icon{display:block;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.playerbar b{white-space:nowrap;font-weight:600}.track{height:5px;flex:1;min-width:28px;background:#d7e0ed;border-radius:5px;overflow:hidden}.track i{display:block;height:100%;background:#3068de;border-radius:inherit;width:0}
+time{min-width:39px;text-align:right;font:500 calc(14 * var(--u)) ui-monospace,monospace;color:#566b85}
+.player:fullscreen{border:0;border-radius:0;background:#0b1427;display:flex;flex-direction:column;justify-content:center}.player:fullscreen .screen{width:100%;height:calc(100% - 48px);aspect-ratio:auto;background:#0b1427}.player:fullscreen .playerbar{height:48px}
+.steps{display:flex;flex-direction:column;justify-content:space-evenly;list-style:none;padding:0;margin:0}.steps li+li{border-top:1px solid var(--line)}
+.step{display:grid;grid-template-columns:calc(42 * var(--u)) 1fr;column-gap:calc(13 * var(--u));align-items:baseline;position:relative;text-align:left;padding:calc(21 * var(--u)) 0;width:100%}
+.num{font:600 calc(23 * var(--u))/1.2 "Helvetica Neue",Arial,sans-serif;color:#717f93;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.step h2{font-size:calc(28 * var(--u));line-height:1.25;letter-spacing:-.04em}.step p{font-size:calc(20 * var(--u));line-height:1.55;color:var(--muted);margin-top:.38em}.step[aria-current=step] .num,.step:hover h2{color:var(--blue)}
+.stack{display:grid;grid-template-columns:.78fr 1fr 1fr 1.24fr;gap:calc(19 * var(--u));padding:calc(20 * var(--u)) calc(25 * var(--u));margin-top:calc(24 * var(--u));align-items:center;background:linear-gradient(110deg,#eaf2ff,#f4f8ff);border-left:4px solid #377bea;border-radius:0 7px 7px 0}
+.stack h2,.stack h3{font-size:calc(21 * var(--u));line-height:1.35}.stack h2{color:var(--blue)}.stack p{font-size:calc(17 * var(--u));line-height:1.4;margin-top:.22em;color:#4a617b}
+.cap{padding-left:calc(18 * var(--u));border-left:1px solid #c8d8ee}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:calc(20 * var(--u));color:#65758a;font-size:calc(14 * var(--u));line-height:1.5}.foot b{font-weight:600;color:#405a7f}.foot nav{display:flex;align-items:center;gap:16px;white-space:nowrap}.foot a{color:#325f99;text-decoration:none}.foot a:hover{text-decoration:underline}.folio{font-variant-numeric:tabular-nums}
+@media(min-width:1900px){.sheet{max-width:1950px;margin:auto;padding-inline:90px}}
+@media(max-width:830px){:root{--u:.9px}.sheet{padding:28px 5vw 20px;justify-content:flex-start}.kicker{font-size:14px}h1{font-size:clamp(29px,5.65vw,45px);margin:10px 0}.sub{font-size:17px}.stage{grid-template-columns:1fr;gap:12px;margin-top:24px}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.steps li+li{border:0}.step{display:block;padding:12px 0}.num{font-size:15px}.step h2{margin:6px 0;font-size:18px}.step p{font-size:14px}.stack{margin-top:16px}.foot{align-items:flex-start;flex-wrap:wrap}}
+@media(max-width:560px){.sheet{padding:22px 17px 20px}.kicker{font-size:13px}h1{font-size:33px;line-height:1.22;max-width:11em}.sub{font-size:16px}.stage{margin-top:21px}.steps{display:block}.steps li+li{border-top:1px solid var(--line)}.step{display:grid;grid-template-columns:30px 1fr;gap:8px;padding:13px 0}.step h2{font-size:19px;margin:0}.step p{font-size:15px}.num{font-size:17px}.stack{grid-template-columns:1fr;padding:16px 18px;gap:13px}.stack>div:first-child{display:flex;align-items:baseline;gap:10px}.stack h2{font-size:19px}.stack h3{font-size:16px}.stack .cap{padding:0 0 0 12px}.stack p{font-size:14px}.foot{font-size:12px;gap:12px}.playerbar{font-size:12px}.foot nav{gap:17px}}
+@media print{@page{size:landscape;margin:0}:root{--u:.72px}.sheet{min-height:100vh;padding:22px 4%}.stage{grid-template-columns:1.9fr 1fr}.steps{display:flex}.step{display:grid}.stack{grid-template-columns:.78fr 1fr 1fr 1.24fr}.playerbar,.foot nav a{display:none}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+.player:fullscreen .screen,.player.expanded .screen{display:grid;place-items:center}.player:fullscreen canvas,.player.expanded canvas{width:min(100%,calc((100dvh - 48px)*1.875));height:auto;aspect-ratio:1.875}.player.expanded{position:fixed;z-index:5;inset:0;border:0;background:#0b1427;display:flex;flex-direction:column;justify-content:center}.player.expanded .screen{width:100%;aspect-ratio:auto;background:#0b1427}.player.expanded .playerbar{height:48px}</style>
+</head>
+<body><main class="sheet">
+<header><div class="kicker">柔性制造 · 盈米 AI 实验室</div><h1>用一句业务需求，<span>做出自己的金融应用</span></h1><p class="sub">面向顾问、投研和运营的 AI 创作工具，开箱即用。无需写代码，也无需自己配置工具。</p></header>
+<section class="stage" aria-label="基金看板创作演示">
+<figure class="player" id="player"><div class="screen"><canvas id="lab-view" width="1200" height="640" role="img" aria-label="基金比较应用的过程演示，曲线与回撤使用虚构的示例基金净值。">基金比较应用的过程和结果见右侧三个步骤。</canvas></div>
+<figcaption class="playerbar"><button type="button" class="ctrl" id="play" aria-label="播放演示" title="播放或暂停"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path id="playShape" d="M7 4 20 12 7 20Z"/></svg></button><b id="sceneLabel">基金对比看板</b><span class="track" aria-hidden="true"><i id="progress"></i></span><time id="time">0:00</time><button type="button" class="ctrl" id="expand" aria-label="全屏演示" title="全屏"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></button></figcaption></figure>
+<ol class="steps" aria-label="点击步骤定位演示">
+<li><button class="step" data-time="1.35"><span class="num">01</span><span><h2>用业务语言提需求</h2><p>“做一个看板，比较两只基金近一年的收益和最大回撤。”</p></span></button></li>
+<li><button class="step" data-time="5"><span class="num">02</span><span><h2>让 AI 搭出第一版</h2><p>平台取回净值，按同一区间计算指标，生成能直接预览的收益曲线和回撤对比。</p></span></button></li>
+<li><button class="step" data-time="9.85"><span class="num">03</span><span><h2>看着结果，继续改</h2><p>“把区间改成近半年。”曲线和指标同步更新。核对后可提交发布，审核通过即可进入应用广场。</p></span></button></li></ol></section>
+<section class="stack" aria-label="平台内置能力"><div><h2>平台已经配好</h2><p>无需自行配置</p></div><div class="cap"><h3>金融数据工具 MCP</h3><p>按基金和日期取回历史净值</p></div><div class="cap"><h3>金融分析 Skills</h3><p>复用收益、回撤的分析方法</p></div><div class="cap"><h3>金融服务组件</h3><p>把计算结果呈现为曲线和指标表</p></div></section>
+<footer class="foot"><p><b>YingWork 生态展望</b>　沿用实验室工具链，探索面向投顾的专用版本。</p><nav aria-label="演示素材"><a href="https://qieman.com/qieman-lab" rel="noopener" target="_blank">进入盈米 AI 实验室 ↗</a><span class="folio">盈米基金 · 投顾大会　13</span></nav></footer>
+</main>
+<script>
+const canvas=document.getElementById('lab-view'), pen=canvas.getContext('2d');
+const ink='#192f50', blue='#1e61e6', teal='#007e82', muted='#5b6e86', line='#dbe4f1';
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+let paused=reduced.matches, elapsed=0, last=0,active=-2;
+const duration=16, steps=[...document.querySelectorAll('.step')];
+function cap(a){return Math.max(0,Math.min(1,a))}
+function ease(a){a=cap(a);return a*a*(3-2*a)}
+function box(x,y,w,h,fill,r=0,outline=''){
+ pen.beginPath();pen.roundRect(x,y,w,h,r);pen.fillStyle=fill;pen.fill();
+ if(outline){pen.strokeStyle=outline;pen.lineWidth=1.7;pen.stroke()}
+}
+function label(x,y,value,size=20,color=ink,bold=false,align='left'){
+ pen.fillStyle=color;pen.font=(bold?'650 ':'400 ')+size+'px "PingFang SC","Microsoft YaHei",sans-serif';pen.textBaseline='middle';pen.textAlign=align;pen.fillText(value,x,y);
+}
+function stroke(coords,c,w){pen.beginPath();coords.forEach(([x,y],i)=>i?pen.lineTo(x,y):pen.moveTo(x,y));pen.lineWidth=w;pen.lineJoin='round';pen.lineCap='round';pen.strokeStyle=c;pen.stroke()}
+function dot(x,y,r,c){pen.beginPath();pen.arc(x,y,r,0,2*Math.PI);pen.fillStyle=c;pen.fill()}
+function grad(x,y,x2,y2,a,b){const g=pen.createLinearGradient(x,y,x2,y2);g.addColorStop(0,a);g.addColorStop(1,b);return g}
+function chrome(labelText){
+ box(0,0,1200,65,'#fff');box(27,18,30,30,blue,8);label(42,34,'AI',15,'white',true,'center');
+ label(71,34,'盈米 AI 实验室',23,ink,true);stroke([[245,23],[245,44]],line,2);
+ label(265,34,'基金对比看板',19,muted);dot(1010,33,5,blue);label(1026,33,labelText,17,muted);
+ stroke([[0,64],[1200,64]],line,1)
+}
+const request='做一个看板，比较两只基金近一年的收益和最大回撤。';
+function home(t){
+ box(0,65,1200,575,grad(0,65,1200,640,'#eef3ff','#e4eaff'));chrome('创作流程示意');
+ label(600,167,'创建你的金融应用',40,ink,true,'center');label(600,211,'说说你想解决的业务问题',23,muted,false,'center');
+ box(100,266,1000,153,'#cddaf1',22);box(100,259,1000,152,'white',22,'#a1b8ec');
+ const text=request.slice(0,Math.round(3+cap((t-1.3)/1.8)*(request.length-3)));
+ label(133,312,text,30,ink,true);const tw=pen.measureText(text).width;
+ if(t<3.3&&Math.floor(t*3)%2===0)stroke([[135+tw,297],[135+tw,326]],blue,2);
+ label(133,379,'输入业务需求',19,muted);dot(1050,369,23,blue);stroke([[1050,379],[1050,359],[1042,367]],'white',3);stroke([[1050,359],[1058,367]],'white',3);
+ label(105,479,'最近项目',19,muted,true);[['基金对比看板','基金研究'],['基金有效前沿','组合研究']].forEach(([name,cat],i)=>{
+ const x=102+i*513;box(x,508,482,90,'#fff',13);box(x+17,529,44,44,i?'#e3f1f0':'#e6edff',10);
+ label(x+39,551,i?'配':'基',18,i?teal:blue,true,'center');label(x+77,538,name,23,ink,true);label(x+77,570,cat,16,muted)
+ });
+}
+const knot=[0,.10,.20,.28,.41,.49,.60,.67,.755,.83,.90,1];
+function pathFor(values,amplitude,seed){
+ let k=0;return Array.from({length:253},(_,i)=>{const x=i/252;while(k+1<knot.length-1&&x>knot[k+1])k++;
+ seed=(Math.imul(1664525,seed)+1013904223)>>>0;
+ const noise=(i===0||i===252)?0:(2*seed/4294967296-1)*amplitude;
+ return 1+(values[k]+(values[k+1]-values[k])*(x-knot[k])/(knot[k+1]-knot[k])+noise)/100})
+}
+const series=[pathFor([0,1.8,1.2,6.9,.1,5.8,9.8,7.5,12,8.4,10,13.64],.65,164),pathFor([0,.5,1.7,3.9,.4,3.8,5.1,3.2,5.7,4.6,6.5,7.28],.38,361)];
+function stats(s,half){
+ const a=half?s.slice(126):s;let peak=a[0],dd=0;for(const n of a){peak=Math.max(n,peak);dd=Math.min(dd,n/peak-1)}
+ return {vals:a.map(v=>(v/a[0]-1)*100),dd:dd*100}
+}
+const ranges=[series.map(s=>stats(s,false)),series.map(s=>stats(s,true))];
+function tick(x,y){dot(x,y,10,'#d9eeea');stroke([[x-5,y],[x-1,y+4],[x+6,y-5]],teal,2.5)}
+function panel(t,step){
+ chrome('应用效果示意');box(0,65,302,575,'#f5f8fd');stroke([[302,65],[302,640]],line,2);
+ label(23,100,'创作对话',23,ink,true);box(21,133,257,103,'#e4ebff',14);
+ label(35,165,'比较两只基金近一年的',21);label(35,201,'收益和最大回撤。',21);
+ label(23,273,'AI 已匹配内置能力',19,muted,true);
+ const n=step===1?Math.min(3,Math.floor((t-4.65)/.62)+1):3;
+ [['MCP','取回基金净值'],['Skills','计算收益与回撤'],['组件','绘制对比看板']].forEach(([a,b],i)=>{
+ const y=313+46*i;if(i<n)tick(34,y);else dot(34,y,9,line);label(55,y,a,18,i<n?blue:muted,true);label(125,y,b,18)
+ });
+ const half=step===2&&t>=11.55;
+ if(step===2){box(21,456,257,70,'#e4ebff',14);label(36,490,'把区间改成近半年。'.slice(0,Math.round(cap((t-9.8)/1.1)*9)),22,ink,true);if(half){tick(34,557);label(58,557,'曲线和指标已更新',19,teal)}}
+ else{stroke([[24,446],[277,446]],line,1);label(24,484,'你可以继续提修改意见',17,muted)}
+ box(19,593,260,34,'white',11,line);label(32,611,'继续描述你的需求…',16,muted);
+ label(338,98,'应用预览',18,muted,true);label(1164,98,'示例数据',18,muted,false,'right');
+ box(332,124,835,113,grad(332,124,1167,237,'#182f68','#285699'));
+ label(358,162,'基金对比看板',39,'white',true);label(358,207,'同一区间比较两只基金的收益与回撤',20,'#dae8ff');
+ box(1010,151,135,52,'#eef4ff',24);label(1078,178,half?'近半年':'近一年',23,'#234880',true,'center');
+ label(349,269,'累计收益走势',24,ink,true);
+ [[817,blue,'示例基金 A'],[1000,teal,'示例基金 B']].forEach(([x,c,text])=>{stroke([[x,269],[x+27,269]],c,4);label(x+37,269,text,18,muted)});
+ const x0=412,x1=1139,y0=310,y1=494,lo=half?-2:-4,hi=half?10:16;
+ const yy=v=>y1-(v-lo)/(hi-lo)*(y1-y0);
+ (half?[-2,2,6,10]:[-4,0,4,8,12,16]).forEach(v=>{const y=yy(v);stroke([[x0,y],[x1,y]],line,1);label(x0-12,y,v+'%',16,muted,false,'right')});
+ (half?['6个月前','4个月前','2个月前','本月']:['12个月前','8个月前','4个月前','本月']).forEach((s,i)=>label(x0+(x1-x0)*i/3,518,s,16,muted,false,'center'));
+ const fract=step===1?ease((t-5.75)/1.8):(step===2&&half?ease((t-11.55)/1.25):1);
+ const data=ranges[Number(half)];data.forEach((d,i)=>{const pts=d.vals.slice(0,Math.max(1,Math.round(fract*d.vals.length))).map((v,j)=>[x0+(x1-x0)*j/(d.vals.length-1),yy(v)]);
+ const col=i?teal:blue;stroke(pts,col,4);dot(...pts[pts.length-1],4,col);
+ const x=350+i*407;label(x,574,'基金 '+(i?'B':'A'),18,col,true);label(x+88,574,'区间收益',16,muted);label(x+249,574,'最大回撤',16,muted);
+ label(x+88,606,fract>.8?'+'+d.vals.at(-1).toFixed(2)+'%':'···',25,ink,true);label(x+249,606,fract>.8?d.dd.toFixed(2)+'%':'···',25,ink,true)
+ });stroke([[342,544],[1157,544]],line,1.5)
+}
+const toggle=document.getElementById('play');const stage=t=>t<1.2?-1:t<4.65?0:t<9.8?1:2;
+function render(){
+ const s=stage(elapsed);pen.setTransform(canvas.width/1200,0,0,canvas.height/640,0,0);box(0,0,1200,640,'white');
+ if(s===0)home(elapsed);else panel(elapsed,s);
+ if(s!==active){active=s;document.getElementById('sceneLabel').textContent=['完成效果','描述需求','生成看板','修改区间'][s+1];
+ steps.forEach((b,i)=>i===s?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'))}
+ document.getElementById('progress').style.width=(elapsed/duration*100)+'%';
+ document.getElementById('time').textContent='0:'+String(Math.floor(elapsed)).padStart(2,'0');
+ document.getElementById('playShape').setAttribute('d',paused?'M7 4 20 12 7 20Z':'M8 5v14m8-14v14');
+ toggle.setAttribute('aria-label',paused?'播放演示':'暂停演示');
+}
+let animation=0;
+function frame(now){animation=0;if(!paused&&!document.hidden){if(last)elapsed=(elapsed+Math.min(.12,(now-last)/1000))%duration;last=now;render();animation=requestAnimationFrame(frame)}}
+function restart(){last=0;cancelAnimationFrame(animation);animation=0;render();if(!paused&&!document.hidden)animation=requestAnimationFrame(frame)}
+function fit(){const px=Math.min(2,devicePixelRatio||1),w=Math.round(canvas.getBoundingClientRect().width*px);canvas.width=Math.max(400,w);canvas.height=Math.round(canvas.width*640/1200);render()}
+toggle.onclick=()=>{paused=!paused;restart()};steps.forEach((b,i)=>b.onclick=()=>{elapsed=(paused?[3.75,8.9,14.1]:[1.35,5,9.85])[i];restart()});
+const player=document.getElementById('player');const expand=document.getElementById('expand');
+expand.onclick=async()=>{if(document.fullscreenElement)await document.exitFullscreen();else if(player.requestFullscreen){try{await player.requestFullscreen()}catch{player.classList.toggle('expanded');fit()}}else{player.classList.toggle('expanded');fit()}};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&player.classList.contains('expanded')){player.classList.remove('expanded');fit()}});
+document.addEventListener('fullscreenchange',()=>{expand.setAttribute('aria-label',document.fullscreenElement?'退出全屏':'全屏演示');fit()});
+document.addEventListener('visibilitychange',restart);reduced.addEventListener('change',e=>{if(e.matches){paused=true;restart()}});
+new ResizeObserver(fit).observe(canvas.parentElement);fit();restart();
+</script>
+</body></html>
