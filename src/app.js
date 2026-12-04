@@ -225,6 +225,7 @@ const initialState = {
     },
   ],
   reports: [
+    {"id":"yingmi-institutional-ai-pricing","groupId":"ai-platform","title":"盈米基金 AI 服务报价表（金融机构版）","url":"https://clairku.github.io/clair-ai-studio/reports/yingmi-institutional-ai-pricing/","preview":"yingmi-institutional-ai-pricing.svg","pinned":false,"position":-33,"createdAt":"2026-12-04T01:58:00Z","modifiedAt":"2026-12-04T01:58:00Z","source":"MCP 与 Skills 机构年包、积分补给包、服务清单及采购预算测算。","access":"production","workType":"reporting","tags":["机构报价","MCP","Skills","盈米开放平台"]},
     {"id":"qieman-account-advisory-2","groupId":"product-planning","title":"且慢投顾 2.0 · 账户投顾服务方案","url":"https://clairku.github.io/clair-ai-studio/reports/qieman-account-advisory-2/","preview":"qieman-account-advisory-2.jpg","pinned":false,"position":-30,"createdAt":"2026-12-03T08:05:00Z","modifiedAt":"2026-12-03T08:05:00Z","source":"教育金账户的目标完成度、方案偏离度与优化建议。可模拟追加资金，并下载可编辑 PPT。","access":"production","workType":"product-planning","tags":["且慢","账户投顾","目标投顾"]},
     {
       "id": "yingmi-ai-lab",
@@ -5970,6 +5971,7 @@ const initialState = {
 };
 
 const WORK_TYPE_BY_REPORT = {
+  "yingmi-institutional-ai-pricing": "reporting",
   "yingmi-ai-lab": "product-demo",
   "lodestar-launch-keynote-2026-12-01": "reporting",
   "yingmi-ai-product-evolution-2026-11-30": "product-demo",
@@ -6176,6 +6178,7 @@ const WORK_TYPE_BY_REPORT = {
 };
 
 const TOPIC_BY_REPORT = {
+  "yingmi-institutional-ai-pricing": "ai-platform",
   "yingmi-ai-lab": "ai-platform",
   "lodestar-launch-keynote-2026-12-01": "advisor-workbench",
   "yingmi-ai-product-evolution-2026-11-30": "ai-platform",
