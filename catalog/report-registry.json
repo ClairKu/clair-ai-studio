@@ -2,6 +2,7 @@
   "schemaVersion": 2,
   "purpose": "Prevent an older or concurrent publisher from silently removing an existing workbench result.",
   "protectedReportIds": [
+    "global-ai-product-design-atlas",
     "yingmi-ai-website-upgrade",
     "product-team-progress",
     "yingmi-institutional-ai-pricing",
