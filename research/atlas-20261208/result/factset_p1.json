@@ -1,0 +1,1 @@
+{"k": "factset", "id": "factset_p1", "type": "fee", "label": "Pricing", "url": "https://www.factset.com/factset-pricing", "error": "Locator.click: Timeout 1200ms exceeded.\nCall log:\n  - waiting for get_by_role(\"button\", name=\"Reject"}

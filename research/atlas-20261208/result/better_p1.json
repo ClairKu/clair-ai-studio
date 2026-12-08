@@ -1,0 +1,1 @@
+{"k": "better", "id": "better_p1", "type": "home", "label": "自动投资产品首页", "url": "https://www.betterment.com/investing", "error": "Locator.click: Timeout 1200ms exceeded.\nCall log:\n  - waiting for get_by_role(\"button\", name=\"Reject"}
