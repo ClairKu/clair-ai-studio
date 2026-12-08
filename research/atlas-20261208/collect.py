@@ -11,11 +11,21 @@ async def main():
     c=await b.new_context(viewport={'width':1280,'height':800},device_scale_factor=1,accept_downloads=False)
     p=await c.new_page();k=r['id'];res=dict(r)
     try:
+     if r['type']=='apple':
+      q=await c.request.get('https://itunes.apple.com/lookup?id=6511224711&country=cn',timeout=20000)
+      cat=(await q.json())['results'][0];items=cat.get('screenshotUrls') or cat.get('ipadScreenshotUrls') or []
+      if not items:
+       await p.goto(r['url'],wait_until='domcontentloaded',timeout=25000);await p.wait_for_timeout(1200)
+       items=await p.locator('picture source').evaluate_all("els=>els.map(e=>e.srcset.split(',')[0].trim().split(' ')[0]).filter(s=>s.includes('mzstatic')&&(s.includes('313x')||s.includes('230x')||s.includes('Screenshot')))")
+      if len(items)<2:raise ValueError('No public app screen')
+      raw=await c.request.get(items[min(2,len(items)-1)],timeout=15000)
+      img=Image.open(io.BytesIO(await raw.body())).convert('RGB');img.thumbnail((980,1600));img.save(out/(k+'.webp'),quality=86)
+      res.update({'ok':True,'final':r['url'],'title':r['label'],'size':img.size,'height':0});(out/(k+'.json')).write_text(json.dumps(res,ensure_ascii=False));return
      if r['type']=='preview':
       raw=await c.request.get(r['url'],timeout=25000)
       if raw.status!=200:raise ValueError('media download '+str(raw.status))
       img=Image.open(io.BytesIO(await raw.body())).convert('RGB');img.thumbnail((1800,1800));img.save(out/(k+'.webp'),quality=85)
-      res.update({'ok':True,'final':'https://newsroom.wealthsimple.com/media/album/56609528-1580-49c3-a941-5339efd07b07','title':r['label'],'head':[],'size':img.size,'height':0})
+      res.update({'ok':True,'final':'https://www.blackrock.com/us/financial-professionals/tools/advisor-center-360','title':r['label'],'head':[],'size':img.size,'height':0})
       (out/(k+'.json')).write_text(json.dumps(res,ensure_ascii=False));return
      if r['type']=='doc':
       import fitz
@@ -63,3 +73,12 @@ async def main():
     (out/(k+'.json')).write_text(json.dumps(res,ensure_ascii=False))
   await asyncio.gather(*(run(r) for r in rows));await b.close()
 asyncio.run(main())
+
+from PIL import ImageDraw
+sheet=Image.new('RGB',(960,((len(rows)+3)//4)*165),'white');draw=ImageDraw.Draw(sheet)
+for i,r in enumerate(rows):
+ f=out/(r['id']+'.webp');x=(i%4)*240;y=(i//4)*165
+ if f.exists():
+  im=Image.open(f);im=im.crop((0,0,im.width,min(im.height,int(im.width*.64))));im.thumbnail((236,140));sheet.paste(im,(x,y))
+ draw.text((x,y+143),r['id'],fill='black')
+sheet.save(out/'audit-sheet.jpg',quality=78)
