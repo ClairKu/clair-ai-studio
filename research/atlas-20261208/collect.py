@@ -18,7 +18,7 @@ async def main():
        await p.goto(r['url'],wait_until='domcontentloaded',timeout=25000);await p.wait_for_timeout(1200)
        items=await p.locator('picture source').evaluate_all("els=>els.map(e=>e.srcset.split(',')[0].trim().split(' ')[0]).filter(s=>s.includes('mzstatic')&&(s.includes('313x')||s.includes('230x')||s.includes('Screenshot')))")
       if len(items)<2:raise ValueError('No public app screen')
-      raw=await c.request.get(items[min(2,len(items)-1)],timeout=15000)
+      raw=await c.request.get(items[-1],timeout=15000)
       img=Image.open(io.BytesIO(await raw.body())).convert('RGB');img.thumbnail((980,1600));img.save(out/(k+'.webp'),quality=86)
       res.update({'ok':True,'final':r['url'],'title':r['label'],'size':img.size,'height':0});(out/(k+'.json')).write_text(json.dumps(res,ensure_ascii=False));return
      if r['type']=='preview':
@@ -72,6 +72,12 @@ async def main():
     finally:await c.close()
     (out/(k+'.json')).write_text(json.dumps(res,ensure_ascii=False))
   await asyncio.gather(*(run(r) for r in rows));await b.close()
+import urllib.request,subprocess
+font=Path.home()/'.local/share/fonts/NotoSansCJKsc-Regular.otf';font.parent.mkdir(parents=True,exist_ok=True)
+try:
+ urllib.request.urlretrieve('https://raw.githubusercontent.com/notofonts/noto-cjk/main/Sans/OTF/SimplifiedChinese/NotoSansCJKsc-Regular.otf',font)
+ subprocess.run(['fc-cache','-f',str(font.parent)],check=True,timeout=20)
+except Exception as e: print('font unavailable',e)
 asyncio.run(main())
 
 from PIL import ImageDraw
