@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "runs": [
+    {
+      "run_id": "2026-11-28",
+      "test_date": "2026-11-28",
+      "executed": 306,
+      "total": 324,
+      "status_counts": {
+        "fail": 13,
+        "partial": 104,
+        "pass": 189,
+        "blocked": 18
+      },
+      "scope_note": "276题MCP后台实调＋30题本地Skills；18题原生Agent未完成",
+      "url": "tests-2026-11-28/"
+    }
+  ]
+}
