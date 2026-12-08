@@ -1,0 +1,1 @@
+{"k": "ef", "id": "ef_tab0", "type": "state", "label": "AI Skills", "url": "https://www.etf.com.cn/#/", "click": "AI Skills", "error": "Locator.click: Timeout 3000ms exceeded.\nCall log:\n  - waiting for get_by_text(\"AI Skills\", exact=Tru"}
