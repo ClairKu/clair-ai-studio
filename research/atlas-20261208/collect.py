@@ -12,7 +12,7 @@ async def main():
     p=await c.new_page();k=r['id'];res=dict(r)
     try:
      if r['type']=='apple':
-      q=await c.request.get('https://itunes.apple.com/lookup?id=6511224711&country=cn',timeout=20000)
+      q=await c.request.get('https://itunes.apple.com/lookup?id=407358186&country=us',timeout=20000)
       cat=(await q.json())['results'][0];items=cat.get('screenshotUrls') or cat.get('ipadScreenshotUrls') or []
       if not items:
        await p.goto(r['url'],wait_until='domcontentloaded',timeout=25000);await p.wait_for_timeout(1200)
@@ -48,14 +48,14 @@ async def main():
         if await el.first.is_visible():await el.first.click(timeout=1500);break
        except Exception:pass
      headings=await p.locator('h1,h2,h3').all_inner_texts()
-     title=await p.title();body=(await p.locator('body').inner_text())[:1800];url=p.url
+     title=await p.title();body=(await p.locator('body').first.inner_text())[:1800];url=p.url
      if re.search(r'captcha|just a moment|access denied|verify you are human|human verification|checking your browser|page not found|error 404|安全验证',title+' '+body[:150],re.I) or re.search('/(login|signin|sign-in)(/|[?#]|$)',url):raise ValueError('unavailable')
      if len(body.strip())<60:raise ValueError('minimal visible text')
      if r.get('click'):
       btn=p.get_by_text(r['click'],exact=True)
       if not await btn.count():raise ValueError('control not present')
       await btn.first.click(timeout=3000);await p.wait_for_timeout(700)
-      after=(await p.locator('body').inner_text())[:2400]
+      after=(await p.locator('body').first.inner_text())[:2400]
       if after[:1800]==body and p.url==url:raise ValueError('same state')
       body=after;url=p.url
       if re.search(r'手机号登录|请输入验证码|扫码登录|登录后查看',body[:460]):raise ValueError('login')
