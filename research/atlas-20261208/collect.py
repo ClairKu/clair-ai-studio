@@ -11,6 +11,12 @@ async def main():
     c=await b.new_context(viewport={'width':1280,'height':800},device_scale_factor=1,accept_downloads=False)
     p=await c.new_page();k=r['id'];res=dict(r)
     try:
+     if r['type']=='preview':
+      raw=await c.request.get(r['url'],timeout=25000)
+      if raw.status!=200:raise ValueError('media download '+str(raw.status))
+      img=Image.open(io.BytesIO(await raw.body())).convert('RGB');img.thumbnail((1800,1800));img.save(out/(k+'.webp'),quality=85)
+      res.update({'ok':True,'final':'https://newsroom.wealthsimple.com/media/album/56609528-1580-49c3-a941-5339efd07b07','title':r['label'],'head':[],'size':img.size,'height':0})
+      (out/(k+'.json')).write_text(json.dumps(res,ensure_ascii=False));return
      if r['type']=='doc':
       import fitz
       rpdf=await c.request.get(r['url'],timeout=25000)
@@ -25,6 +31,12 @@ async def main():
      for t in ['Reject all','Reject All','Only necessary','Continue without accepting','仅必要','拒绝所有']:
       btn=p.get_by_role('button',name=t,exact=True).first
       if await btn.is_visible():await btn.click(timeout=1200);break
+     if r['k']=='black':
+      # Dismiss a non-binding site-selection notification only if the public options include a simple close.
+      for el in [p.get_by_role('button',name='Close investor selector',exact=True),p.get_by_role('button',name='Close',exact=True)]:
+       try:
+        if await el.first.is_visible():await el.first.click(timeout=1500);break
+       except Exception:pass
      headings=await p.locator('h1,h2,h3').all_inner_texts()
      title=await p.title();body=(await p.locator('body').inner_text())[:1800];url=p.url
      if re.search(r'captcha|just a moment|access denied|verify you are human|human verification|checking your browser|page not found|error 404|安全验证',title+' '+body[:150],re.I) or re.search('/(login|signin|sign-in)(/|[?#]|$)',url):raise ValueError('unavailable')
