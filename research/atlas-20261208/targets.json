@@ -1,0 +1,527 @@
+[
+ {
+  "k": "better",
+  "id": "better_p1",
+  "type": "home",
+  "label": "自动投资产品首页",
+  "url": "https://www.betterment.com/investing"
+ },
+ {
+  "k": "better",
+  "id": "better_p2",
+  "type": "fee",
+  "label": "管理费说明",
+  "url": "https://www.betterment.com/help/fees"
+ },
+ {
+  "k": "better",
+  "id": "better_p3",
+  "type": "fee",
+  "label": "管理费如何计算",
+  "url": "https://www.betterment.com/help/pricing-fee-calculation"
+ },
+ {
+  "k": "wealthfront",
+  "id": "wealthfront_p1",
+  "type": "service",
+  "label": "自动投资组合",
+  "url": "https://www.wealthfront.com/investing"
+ },
+ {
+  "k": "wealthfront",
+  "id": "wealthfront_p2",
+  "type": "fee",
+  "label": "产品与收费",
+  "url": "https://www.wealthfront.com/pricing"
+ },
+ {
+  "k": "wealthfront",
+  "id": "wealthfront_p3",
+  "type": "trial",
+  "label": "开户前说明",
+  "url": "https://support.wealthfront.com/hc/en-us/articles/213576166-Open-an-Automated-Investing-Account"
+ },
+ {
+  "k": "wealthsimple",
+  "id": "wealthsimple_p1",
+  "type": "service",
+  "label": "Classic 投资组合",
+  "url": "https://www.wealthsimple.com/en-ca/invest/classic-portfolios"
+ },
+ {
+  "k": "wealthsimple",
+  "id": "wealthsimple_p2",
+  "type": "product",
+  "label": "自动投资服务",
+  "url": "https://www.wealthsimple.com/en-ca/automated-investing"
+ },
+ {
+  "k": "wealthsimple",
+  "id": "wealthsimple_p3",
+  "type": "fee",
+  "label": "会员等级与收费",
+  "url": "https://www.wealthsimple.com/en-ca/pricing"
+ },
+ {
+  "k": "wealthsimple",
+  "id": "wealthsimple_p4",
+  "type": "fee",
+  "label": "投资费用明细",
+  "url": "https://www.wealthsimple.com/en-ca/legal/fees/invest"
+ },
+ {
+  "k": "schwab",
+  "id": "schwab_p1",
+  "type": "catalog",
+  "label": "自动投顾服务对比",
+  "url": "https://www.schwab.com/automated-investing/compare-us"
+ },
+ {
+  "k": "schwab",
+  "id": "schwab_p2",
+  "type": "service",
+  "label": "智能投顾常见问题",
+  "url": "https://www.schwab.com/automated-investing/faqs"
+ },
+ {
+  "k": "vanguard",
+  "id": "vanguard_p1",
+  "type": "catalog",
+  "label": "投顾服务目录",
+  "url": "https://investor.vanguard.com/advice"
+ },
+ {
+  "k": "vanguard",
+  "id": "vanguard_p2",
+  "type": "product",
+  "label": "人机协作投顾",
+  "url": "https://investor.vanguard.com/advice/personal-hybrid-robo-advisor"
+ },
+ {
+  "k": "alpaca",
+  "id": "alpaca_p1",
+  "type": "service",
+  "label": "金融 Agent 服务主页",
+  "url": "https://alpaca.markets/agentic"
+ },
+ {
+  "k": "alpaca",
+  "id": "alpaca_p2",
+  "type": "catalog",
+  "label": "Agent 工具清单",
+  "url": "https://docs.alpaca.markets/us/docs/agentic"
+ },
+ {
+  "k": "alpaca",
+  "id": "alpaca_p3",
+  "type": "product",
+  "label": "Trading API MCP",
+  "url": "https://docs.alpaca.markets/us/docs/trading-api-mcp"
+ },
+ {
+  "k": "alpaca",
+  "id": "alpaca_p4",
+  "type": "product",
+  "label": "Broker API MCP",
+  "url": "https://docs.alpaca.markets/us/docs/broker-api-mcp"
+ },
+ {
+  "k": "alpaca",
+  "id": "alpaca_p5",
+  "type": "catalog",
+  "label": "Skills 服务清单与使用场景",
+  "url": "https://alpaca.markets/blog/alpaca-launches-skills-library-for-ai-agents/"
+ },
+ {
+  "k": "openbb",
+  "id": "openbb_p1",
+  "type": "service",
+  "label": "Workspace 产品页",
+  "url": "https://openbb.co/products/workspace"
+ },
+ {
+  "k": "openbb",
+  "id": "openbb_p2",
+  "type": "catalog",
+  "label": "工作台 MCP 工具",
+  "url": "https://docs.openbb.co/workspace/analysts/ai-features/mcp-tools"
+ },
+ {
+  "k": "openbb",
+  "id": "openbb_p3",
+  "type": "product",
+  "label": "工作台 MCP 接入指南",
+  "url": "https://docs.openbb.co/agents/workspace-mcp-quickstart"
+ },
+ {
+  "k": "openbb",
+  "id": "openbb_p4",
+  "type": "fee",
+  "label": "工作台收费与版本",
+  "url": "https://openbb.co/pricing"
+ },
+ {
+  "k": "quantconnect",
+  "id": "quantconnect_p1",
+  "type": "service",
+  "label": "量化研究 MCP 产品页",
+  "url": "https://www.quantconnect.com/mcp"
+ },
+ {
+  "k": "quantconnect",
+  "id": "quantconnect_p2",
+  "type": "catalog",
+  "label": "MCP 工具与接入",
+  "url": "https://www.quantconnect.com/docs/v2/ai-assistance/mcp-server"
+ },
+ {
+  "k": "quantconnect",
+  "id": "quantconnect_p3",
+  "type": "fee",
+  "label": "团队版本与资源定价",
+  "url": "https://www.quantconnect.com/pricing/"
+ },
+ {
+  "k": "morning",
+  "id": "morning_p1",
+  "type": "service",
+  "label": "Morningstar MCP Server",
+  "url": "https://www.morningstar.com/business/products/morningstar-mcp-server"
+ },
+ {
+  "k": "morning",
+  "id": "morning_p2",
+  "type": "product",
+  "label": "Agent API 产品页",
+  "url": "https://www.morningstar.com/en-us/business/products/agent-api"
+ },
+ {
+  "k": "claude",
+  "id": "claude_p1",
+  "type": "service",
+  "label": "金融 Agent 工作流",
+  "url": "https://www.anthropic.com/news/finance-agents"
+ },
+ {
+  "k": "claude",
+  "id": "claude_p2",
+  "type": "catalog",
+  "label": "金融服务技能与工作流清单",
+  "url": "https://github.com/anthropics/financial-services"
+ },
+ {
+  "k": "alpha",
+  "id": "alpha_p1",
+  "type": "fee",
+  "label": "Pricing",
+  "url": "https://www.alpha-sense.com/pricing/"
+ },
+ {
+  "k": "alpha",
+  "id": "alpha_p2",
+  "type": "product",
+  "label": "Explore PowerPoint and Excel Assistants",
+  "url": "https://www.alpha-sense.com/platform/add-ins/"
+ },
+ {
+  "k": "black",
+  "id": "black_p1",
+  "type": "product",
+  "label": "Risk Management",
+  "url": "https://www.blackrock.com/aladdin/platforms/products/aladdin-risk"
+ },
+ {
+  "k": "cursorx",
+  "id": "cursorx_p1",
+  "type": "fee",
+  "label": "定价",
+  "url": "https://cursor.com/cn/pricing"
+ },
+ {
+  "k": "cursorx",
+  "id": "cursorx_p2",
+  "type": "catalog",
+  "label": "应用市场 ↗",
+  "url": "https://cursor.com/marketplace"
+ },
+ {
+  "k": "cursorx",
+  "id": "cursorx_p3",
+  "type": "product",
+  "label": "云端智能体",
+  "url": "https://cursor.com/agents"
+ },
+ {
+  "k": "deep",
+  "id": "deep_p1",
+  "type": "fee",
+  "label": "API 价格",
+  "url": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing"
+ },
+ {
+  "k": "deep",
+  "id": "deep_p2",
+  "type": "product",
+  "label": "API 文档",
+  "url": "https://api-docs.deepseek.com/zh-cn/"
+ },
+ {
+  "k": "eleven",
+  "id": "eleven_p1",
+  "type": "fee",
+  "label": "Pricing",
+  "url": "https://elevenlabs.io/pricing"
+ },
+ {
+  "k": "eleven",
+  "id": "eleven_p2",
+  "type": "trial",
+  "label": "Contact sales",
+  "url": "https://elevenlabs.io/contact-sales"
+ },
+ {
+  "k": "eleven",
+  "id": "eleven_p3",
+  "type": "catalog",
+  "label": "Iconic Marketplace",
+  "url": "https://elevenlabs.io/iconic-marketplace"
+ },
+ {
+  "k": "eleven",
+  "id": "eleven_p4",
+  "type": "product",
+  "label": "ElevenAgents",
+  "url": "https://elevenlabs.io/agents"
+ },
+ {
+  "k": "factset",
+  "id": "factset_p1",
+  "type": "fee",
+  "label": "Pricing",
+  "url": "https://www.factset.com/factset-pricing"
+ },
+ {
+  "k": "factset",
+  "id": "factset_p2",
+  "type": "catalog",
+  "label": "Learn More about PM Hub",
+  "url": "https://www.factset.com/marketplace/catalog/product/factset-pm-hub"
+ },
+ {
+  "k": "factset",
+  "id": "factset_p3",
+  "type": "product",
+  "label": "EXPLORE FACTSET MCP",
+  "url": "https://www.factset.com/marketplace/catalog/product/model-context-protocol"
+ },
+ {
+  "k": "figma",
+  "id": "figma_p1",
+  "type": "fee",
+  "label": "Pricing",
+  "url": "https://www.figma.com/pricing/"
+ },
+ {
+  "k": "figma",
+  "id": "figma_p2",
+  "type": "trial",
+  "label": "Contact sales",
+  "url": "https://www.figma.com/contact/"
+ },
+ {
+  "k": "figma",
+  "id": "figma_p3",
+  "type": "product",
+  "label": "Figma agent",
+  "url": "https://www.figma.com/agent/"
+ },
+ {
+  "k": "gildatamcp",
+  "id": "gildatamcp_p1",
+  "type": "product",
+  "label": "AIDB",
+  "url": "https://www.gildata.com/products/AIDB"
+ },
+ {
+  "k": "hebbia",
+  "id": "hebbia_p1",
+  "type": "trial",
+  "label": "Request demo",
+  "url": "https://www.hebbia.com/demo"
+ },
+ {
+  "k": "hebbia",
+  "id": "hebbia_p2",
+  "type": "product",
+  "label": "Overview",
+  "url": "https://www.hebbia.com/product/"
+ },
+ {
+  "k": "jimeng",
+  "id": "jimeng_p1",
+  "type": "fee",
+  "label": "价格",
+  "url": "https://jimeng.jianying.com/tools/jimeng-seedance-price"
+ },
+ {
+  "k": "kensho",
+  "id": "kensho_p1",
+  "type": "product",
+  "label": "Explore",
+  "url": "https://kensho.com/solutions/core-ai-capabilities"
+ },
+ {
+  "k": "lovable",
+  "id": "lovable_p1",
+  "type": "fee",
+  "label": "Pricing",
+  "url": "https://lovable.dev/pricing"
+ },
+ {
+  "k": "lovable",
+  "id": "lovable_p2",
+  "type": "product",
+  "label": "MCP server",
+  "url": "https://lovable.dev/mcp"
+ },
+ {
+  "k": "lseg",
+  "id": "lseg_p1",
+  "type": "product",
+  "label": "LSEG AI Strategy",
+  "url": "https://www.lseg.com/en/solutions/ai-finance-solutions"
+ },
+ {
+  "k": "manus",
+  "id": "manus_p1",
+  "type": "fee",
+  "label": "价格",
+  "url": "https://manus.im/pricing"
+ },
+ {
+  "k": "manus",
+  "id": "manus_p2",
+  "type": "product",
+  "label": "所有模型",
+  "url": "https://manus.im/zh-cn/models"
+ },
+ {
+  "k": "modelml",
+  "id": "modelml_p1",
+  "type": "trial",
+  "label": "Book a demo",
+  "url": "https://modelml.com/contact-us"
+ },
+ {
+  "k": "modelml",
+  "id": "modelml_p2",
+  "type": "product",
+  "label": "Custom Agents",
+  "url": "https://modelml.com/product/custom-agents"
+ },
+ {
+  "k": "occredit",
+  "id": "occredit_p1",
+  "type": "product",
+  "label": "加马平台",
+  "url": "https://www.ocft.com/website/solution/gamma-platform/index.html"
+ },
+ {
+  "k": "ocrecord",
+  "id": "ocrecord_p1",
+  "type": "product",
+  "label": "数字化保险",
+  "url": "https://www.ocft.com/website/solution/digital-insurance/index.html"
+ },
+ {
+  "k": "ocwealth",
+  "id": "ocwealth_p1",
+  "type": "product",
+  "label": "数字化银行",
+  "url": "https://www.ocft.com/website/solution/digital-banking/index.html"
+ },
+ {
+  "k": "openai",
+  "id": "openai_p1",
+  "type": "fee",
+  "label": "定价",
+  "url": "https://chatgpt.com/zh-Hans-CN/pricing/"
+ },
+ {
+  "k": "rogo",
+  "id": "rogo_p1",
+  "type": "trial",
+  "label": "Contact sales",
+  "url": "https://rogo.com/demo"
+ },
+ {
+  "k": "rogo",
+  "id": "rogo_p2",
+  "type": "product",
+  "label": "Agents",
+  "url": "https://rogo.com/platform/agents"
+ },
+ {
+  "k": "volc",
+  "id": "volc_p1",
+  "type": "catalog",
+  "label": "模型广场",
+  "url": "https://ark.volcengine.com/region:cn-beijing/model"
+ },
+ {
+  "k": "volc",
+  "id": "volc_p2",
+  "type": "product",
+  "label": "智能体安全防护平台",
+  "url": "https://www.volcengine.com/product/aipp"
+ },
+ {
+  "k": "warren",
+  "id": "warren_p1",
+  "type": "product",
+  "label": "MCP&SKILL",
+  "url": "https://www.gildata.com/products/MCP&SKILL"
+ },
+ {
+  "k": "xf",
+  "id": "xf_p1",
+  "type": "product",
+  "label": "星火大模型",
+  "url": "https://xinghuo.xfyun.cn/"
+ },
+ {
+  "k": "yingplatform",
+  "id": "yingplatform_p1",
+  "type": "product",
+  "label": "盈米MCP",
+  "url": "https://qieman.com/mcp/mcp-market"
+ },
+ {
+  "k": "yingwork",
+  "id": "yingwork_p1",
+  "type": "catalog",
+  "label": "↗",
+  "url": "https://ai.yingmi.com/yingwork/assets/marketplace.png"
+ },
+ {
+  "k": "yingwork",
+  "id": "yingwork_p2",
+  "type": "product",
+  "label": "查看账户事实与判断依据 ↗",
+  "url": "https://ai.yingmi.com/yingwork/assets/market-rebalance-task.png"
+ },
+ {
+  "k": "zhongan",
+  "id": "zhongan_p1",
+  "type": "product",
+  "label": "X-MA 营销策略系统",
+  "url": "https://www.zhongan.tech/product/x-ma"
+ },
+ {
+  "k": "zkj",
+  "id": "zkj_p1",
+  "type": "catalog",
+  "label": "解决方案",
+  "url": "https://www.zkj.com/solutions"
+ }
+]
