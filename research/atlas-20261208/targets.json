@@ -1,0 +1,614 @@
+[
+ {
+  "k": "pilot",
+  "id": "pilot_b1",
+  "type": "home",
+  "label": "AI 投资顾问服务首页",
+  "url": "https://www.portfoliopilot.com/"
+ },
+ {
+  "k": "pilot",
+  "id": "pilot_b2",
+  "type": "product",
+  "label": "个性化持仓建议",
+  "url": "https://portfoliopilot.com/ai-financial-advisor/personalized-recommendations"
+ },
+ {
+  "k": "pilot",
+  "id": "pilot_b3",
+  "type": "fee",
+  "label": "会员权益、费用与试用",
+  "url": "https://www.portfoliopilot.com/pricing"
+ },
+ {
+  "k": "pilot",
+  "id": "pilot_b4",
+  "type": "catalog",
+  "label": "组合评分说明",
+  "url": "https://portfoliopilot.com/help/faqs/what-is-the-portfolio-score"
+ },
+ {
+  "k": "rangeai",
+  "id": "rangeai_b1",
+  "type": "home",
+  "label": "综合财富规划首页",
+  "url": "https://www.range.com/"
+ },
+ {
+  "k": "rangeai",
+  "id": "rangeai_b2",
+  "type": "fee",
+  "label": "服务等级与年费",
+  "url": "https://www.range.com/pricing"
+ },
+ {
+  "k": "rangeai",
+  "id": "rangeai_b3",
+  "type": "service",
+  "label": "Rai 服务及责任披露",
+  "url": "https://www.range.com/start/disclosures/ai"
+ },
+ {
+  "k": "rangeai",
+  "id": "rangeai_b4",
+  "type": "product",
+  "label": "综合财富规划服务",
+  "url": "https://www.range.com/lp/financial-planning-and-estate-planning"
+ },
+ {
+  "k": "massive",
+  "id": "massive_b1",
+  "type": "home",
+  "label": "金融数据官网",
+  "url": "https://massive.com/"
+ },
+ {
+  "k": "massive",
+  "id": "massive_b2",
+  "type": "service",
+  "label": "AI 工具与 MCP 快速接入",
+  "url": "https://massive.com/docs/ai-tools/quickstart"
+ },
+ {
+  "k": "massive",
+  "id": "massive_b3",
+  "type": "catalog",
+  "label": "可构建的应用与示例",
+  "url": "https://massive.com/builds"
+ },
+ {
+  "k": "massive",
+  "id": "massive_b4",
+  "type": "fee",
+  "label": "数据产品定价",
+  "url": "https://massive.com/pricing"
+ },
+ {
+  "k": "fmp",
+  "id": "fmp_b1",
+  "type": "home",
+  "label": "官方金融数据开发者站",
+  "url": "https://site.financialmodelingprep.com/"
+ },
+ {
+  "k": "fmp",
+  "id": "fmp_b2",
+  "type": "service",
+  "label": "AI Agent 与 MCP 服务",
+  "url": "https://site.financialmodelingprep.com/developer/docs/mcp-server"
+ },
+ {
+  "k": "fmp",
+  "id": "fmp_b3",
+  "type": "catalog",
+  "label": "基本面数据能力清单",
+  "url": "https://site.financialmodelingprep.com/datasets/fundamental-financial-statements"
+ },
+ {
+  "k": "fmp",
+  "id": "fmp_b4",
+  "type": "fee",
+  "label": "数据 API 定价",
+  "url": "https://site.financialmodelingprep.com/developer/docs/pricing"
+ },
+ {
+  "k": "openbb",
+  "id": "openbb_b1",
+  "type": "notice",
+  "label": "开源与社区维护公告",
+  "url": "https://openbb.co/company/about/"
+ },
+ {
+  "k": "guosen",
+  "id": "guosen_clean",
+  "type": "home",
+  "label": "公开产品入口",
+  "url": "https://iquant.guosen.com.cn/gs/xxskills/index.html"
+ },
+ {
+  "k": "gf",
+  "id": "gf_clean",
+  "type": "home",
+  "label": "公开产品入口",
+  "url": "https://hd.gf.com.cn/gfwskill2026/#/index"
+ },
+ {
+  "k": "ef",
+  "id": "ef_clean",
+  "type": "home",
+  "label": "公开产品入口",
+  "url": "https://www.etf.com.cn/#/"
+ },
+ {
+  "k": "east",
+  "id": "east_clean",
+  "type": "home",
+  "label": "公开产品入口",
+  "url": "https://ai.eastmoney.com/miaoxiang/"
+ },
+ {
+  "k": "zhongan",
+  "id": "zhongan_clean",
+  "type": "home",
+  "label": "公开产品入口",
+  "url": "https://www.zhongan.tech/ais"
+ },
+ {
+  "k": "wind",
+  "id": "wind_clean",
+  "type": "home",
+  "label": "公开产品入口",
+  "url": "https://windalice.com/"
+ },
+ {
+  "k": "ifind",
+  "id": "ifind_clean",
+  "type": "home",
+  "label": "公开产品入口",
+  "url": "https://mcp.51ifind.com/?syncCookieTimes=1"
+ },
+ {
+  "k": "warren",
+  "id": "warren_clean",
+  "type": "home",
+  "label": "公开产品入口",
+  "url": "https://www.gildata.com/products/warrenq"
+ },
+ {
+  "k": "gildatamcp",
+  "id": "gildatamcp_clean",
+  "type": "home",
+  "label": "公开产品入口",
+  "url": "https://www.gildata.com/products/MCP&SKILL"
+ },
+ {
+  "k": "choice",
+  "id": "choice_clean",
+  "type": "home",
+  "label": "公开产品入口",
+  "url": "https://choice.eastmoney.com/"
+ },
+ {
+  "k": "light",
+  "id": "light_clean",
+  "type": "home",
+  "label": "公开产品入口",
+  "url": "https://www.hundsun.com/lightgpt"
+ },
+ {
+  "k": "icbc",
+  "id": "icbc_clean",
+  "type": "home",
+  "label": "公开产品入口",
+  "url": "https://www.sh.icbc.com.cn/page/1111696122533318656.html"
+ },
+ {
+  "k": "cicc",
+  "id": "cicc_clean",
+  "type": "home",
+  "label": "公开产品入口",
+  "url": "https://www.research.cicc.com/zh_CN/home?entrance_source=empty"
+ },
+ {
+  "k": "ocrecord",
+  "id": "ocrecord_clean",
+  "type": "home",
+  "label": "公开产品入口",
+  "url": "https://www.ocft.com/website/solution/digital-insurance/health-insurance-core-system/almighty-agent/index.html"
+ },
+ {
+  "k": "ocwealth",
+  "id": "ocwealth_clean",
+  "type": "home",
+  "label": "公开产品入口",
+  "url": "https://www.ocft.com/website/solution/digital-banking/digital-retail/zhinengcaifu/index.html"
+ },
+ {
+  "k": "occredit",
+  "id": "occredit_clean",
+  "type": "home",
+  "label": "公开产品入口",
+  "url": "https://www.ocft.com/website/solution/digital-banking/digital-credit/znjd/index.html"
+ },
+ {
+  "k": "zkj",
+  "id": "zkj_clean",
+  "type": "home",
+  "label": "公开产品入口",
+  "url": "https://www.zkj.com/fin-agent"
+ },
+ {
+  "k": "yingplatform",
+  "id": "yingplatform_clean",
+  "type": "home",
+  "label": "公开产品入口",
+  "url": "https://qieman.com/mcp"
+ },
+ {
+  "k": "lab",
+  "id": "lab_clean",
+  "type": "home",
+  "label": "公开产品入口",
+  "url": "https://qieman.com/qieman-lab/publish/if29l7cg2ukn"
+ },
+ {
+  "k": "yingwork",
+  "id": "yingwork_clean",
+  "type": "home",
+  "label": "公开产品入口",
+  "url": "https://ai.yingmi.com/yingwork/"
+ },
+ {
+  "k": "morning",
+  "id": "morning_clean",
+  "type": "home",
+  "label": "公开产品入口",
+  "url": "https://www.morningstar.com/business/platforms/direct-platform"
+ },
+ {
+  "k": "lseg",
+  "id": "lseg_clean",
+  "type": "home",
+  "label": "公开产品入口",
+  "url": "https://www.lseg.com/en/solutions/ai-finance-solutions/lseg-mcp"
+ },
+ {
+  "k": "kensho",
+  "id": "kensho_clean",
+  "type": "home",
+  "label": "公开产品入口",
+  "url": "https://kensho.com/home"
+ },
+ {
+  "k": "factset",
+  "id": "factset_clean",
+  "type": "home",
+  "label": "公开产品入口",
+  "url": "https://www.factset.com/ai"
+ },
+ {
+  "k": "alpha",
+  "id": "alpha_clean",
+  "type": "home",
+  "label": "公开产品入口",
+  "url": "https://www.alpha-sense.com/platform/"
+ },
+ {
+  "k": "hebbia",
+  "id": "hebbia_clean",
+  "type": "home",
+  "label": "公开产品入口",
+  "url": "https://www.hebbia.com/"
+ },
+ {
+  "k": "rogo",
+  "id": "rogo_clean",
+  "type": "home",
+  "label": "公开产品入口",
+  "url": "https://rogo.com/"
+ },
+ {
+  "k": "black",
+  "id": "black_clean",
+  "type": "home",
+  "label": "公开产品入口",
+  "url": "https://www.blackrock.com/aladdin/platforms/products/aladdin-copilot"
+ },
+ {
+  "k": "erica",
+  "id": "erica_clean",
+  "type": "home",
+  "label": "公开产品入口",
+  "url": "https://info.bankofamerica.com/en/digital-banking/erica"
+ },
+ {
+  "k": "cora",
+  "id": "cora_clean",
+  "type": "home",
+  "label": "公开产品入口",
+  "url": "https://www.natwest.com/support-centre/cora.html"
+ },
+ {
+  "k": "modelml",
+  "id": "modelml_clean",
+  "type": "home",
+  "label": "公开产品入口",
+  "url": "https://modelml.com/"
+ },
+ {
+  "k": "deep",
+  "id": "deep_clean",
+  "type": "home",
+  "label": "公开产品入口",
+  "url": "https://www.deepseek.com/"
+ },
+ {
+  "k": "moon",
+  "id": "moon_clean",
+  "type": "home",
+  "label": "公开产品入口",
+  "url": "https://www.moonshot.cn/"
+ },
+ {
+  "k": "jimeng",
+  "id": "jimeng_clean",
+  "type": "home",
+  "label": "公开产品入口",
+  "url": "https://jimeng.jianying.com/"
+ },
+ {
+  "k": "xf",
+  "id": "xf_clean",
+  "type": "home",
+  "label": "公开产品入口",
+  "url": "https://www.xfyun.cn/"
+ },
+ {
+  "k": "volc",
+  "id": "volc_clean",
+  "type": "home",
+  "label": "公开产品入口",
+  "url": "https://www.volcengine.com/home"
+ },
+ {
+  "k": "cnk",
+  "id": "cnk_clean",
+  "type": "home",
+  "label": "公开产品入口",
+  "url": "https://www.coze.cn/overview"
+ },
+ {
+  "k": "openai",
+  "id": "openai_clean",
+  "type": "home",
+  "label": "公开产品入口",
+  "url": "https://chatgpt.com/zh-Hans-CN/overview/"
+ },
+ {
+  "k": "lovable",
+  "id": "lovable_clean",
+  "type": "home",
+  "label": "公开产品入口",
+  "url": "https://lovable.dev/"
+ },
+ {
+  "k": "eleven",
+  "id": "eleven_clean",
+  "type": "home",
+  "label": "公开产品入口",
+  "url": "https://elevenlabs.io/"
+ },
+ {
+  "k": "mscop",
+  "id": "mscop_clean",
+  "type": "home",
+  "label": "公开产品入口",
+  "url": "https://www.microsoft.com/en-us/copilot/solutions/individuals"
+ },
+ {
+  "k": "figma",
+  "id": "figma_clean",
+  "type": "home",
+  "label": "公开产品入口",
+  "url": "https://www.figma.com/ai/"
+ },
+ {
+  "k": "aigithub",
+  "id": "aigithub_clean",
+  "type": "home",
+  "label": "公开产品入口",
+  "url": "https://github.com/features/copilot"
+ },
+ {
+  "k": "mid",
+  "id": "mid_clean",
+  "type": "home",
+  "label": "公开产品入口",
+  "url": "https://www.midjourney.com/home"
+ },
+ {
+  "k": "cursorx",
+  "id": "cursorx_clean",
+  "type": "home",
+  "label": "公开产品入口",
+  "url": "https://cursor.com/"
+ },
+ {
+  "k": "better",
+  "id": "better_clean",
+  "type": "home",
+  "label": "公开服务入口",
+  "url": "https://www.betterment.com/investing"
+ },
+ {
+  "k": "wealthsimple",
+  "id": "wealthsimple_clean",
+  "type": "home",
+  "label": "公开服务入口",
+  "url": "https://www.wealthsimple.com/en-ca/invest"
+ },
+ {
+  "k": "alpaca",
+  "id": "alpaca_clean",
+  "type": "home",
+  "label": "公开服务入口",
+  "url": "https://alpaca.markets/"
+ },
+ {
+  "k": "quantconnect",
+  "id": "quantconnect_clean",
+  "type": "home",
+  "label": "公开服务入口",
+  "url": "https://www.quantconnect.com/"
+ },
+ {
+  "k": "openbb",
+  "id": "openbb_clean",
+  "type": "home",
+  "label": "公开服务入口",
+  "url": "https://openbb.co/"
+ },
+ {
+  "k": "wealthfront",
+  "id": "wealthfront_clean",
+  "type": "home",
+  "label": "自动投资服务主页",
+  "url": "https://www.wealthfront.com/investing"
+ },
+ {
+  "k": "guosen",
+  "id": "guosen_tab0",
+  "type": "state",
+  "label": "使用说明",
+  "url": "https://iquant.guosen.com.cn/gs/xxskills/index.html",
+  "click": "使用说明"
+ },
+ {
+  "k": "guosen",
+  "id": "guosen_tab1",
+  "type": "state",
+  "label": "基金对比",
+  "url": "https://iquant.guosen.com.cn/gs/xxskills/index.html",
+  "click": "基金对比"
+ },
+ {
+  "k": "ifind",
+  "id": "ifind_tab0",
+  "type": "state",
+  "label": "个人订阅",
+  "url": "https://mcp.51ifind.com/?syncCookieTimes=1",
+  "click": "个人订阅"
+ },
+ {
+  "k": "ifind",
+  "id": "ifind_tab1",
+  "type": "state",
+  "label": "机构合作",
+  "url": "https://mcp.51ifind.com/?syncCookieTimes=1",
+  "click": "机构合作"
+ },
+ {
+  "k": "gf",
+  "id": "gf_tab0",
+  "type": "state",
+  "label": "ETF 筛选",
+  "url": "https://hd.gf.com.cn/gfwskill2026/#/index",
+  "click": "ETF 筛选"
+ },
+ {
+  "k": "gf",
+  "id": "gf_tab1",
+  "type": "state",
+  "label": "使用说明",
+  "url": "https://hd.gf.com.cn/gfwskill2026/#/index",
+  "click": "使用说明"
+ },
+ {
+  "k": "east",
+  "id": "east_tab0",
+  "type": "state",
+  "label": "MCP",
+  "url": "https://ai.eastmoney.com/miaoxiang/",
+  "click": "MCP"
+ },
+ {
+  "k": "east",
+  "id": "east_tab1",
+  "type": "state",
+  "label": "产品功能",
+  "url": "https://ai.eastmoney.com/miaoxiang/",
+  "click": "产品功能"
+ },
+ {
+  "k": "ef",
+  "id": "ef_tab0",
+  "type": "state",
+  "label": "AI Skills",
+  "url": "https://www.etf.com.cn/#/",
+  "click": "AI Skills"
+ },
+ {
+  "k": "cicc",
+  "id": "cicc_tab0",
+  "type": "state",
+  "label": "Skills",
+  "url": "https://www.research.cicc.com/zh_CN/home?entrance_source=empty",
+  "click": "Skills"
+ },
+ {
+  "k": "choice",
+  "id": "choice_tab0",
+  "type": "state",
+  "label": "产品中心",
+  "url": "https://choice.eastmoney.com/",
+  "click": "产品中心"
+ },
+ {
+  "k": "choice",
+  "id": "choice_tab1",
+  "type": "state",
+  "label": "申请试用",
+  "url": "https://choice.eastmoney.com/",
+  "click": "申请试用"
+ },
+ {
+  "k": "yingplatform",
+  "id": "yingplatform_tab0",
+  "type": "state",
+  "label": "工具广场",
+  "url": "https://qieman.com/mcp",
+  "click": "工具广场"
+ },
+ {
+  "k": "yingplatform",
+  "id": "yingplatform_tab1",
+  "type": "state",
+  "label": "技能广场",
+  "url": "https://qieman.com/mcp",
+  "click": "技能广场"
+ },
+ {
+  "k": "lab",
+  "id": "lab_tab0",
+  "type": "state",
+  "label": "产品能力",
+  "url": "https://qieman.com/qieman-lab/publish/if29l7cg2ukn",
+  "click": "产品能力"
+ },
+ {
+  "k": "light",
+  "id": "light_tab0",
+  "type": "state",
+  "label": "LightGPT",
+  "url": "https://www.hundsun.com/lightgpt",
+  "click": "LightGPT"
+ },
+ {
+  "k": "gildatamcp",
+  "id": "gildatamcp_tab0",
+  "type": "state",
+  "label": "在线咨询",
+  "url": "https://www.gildata.com/products/MCP&SKILL",
+  "click": "在线咨询"
+ }
+]
