@@ -2,6 +2,7 @@
   "schemaVersion": 2,
   "purpose": "Prevent an older or concurrent publisher from silently removing an existing workbench result.",
   "protectedReportIds": [
+    "product-team-annual-review-2026",
     "a2ui-field-guide",
     "product-hiring-market-2026",
     "global-ai-product-design-atlas",
