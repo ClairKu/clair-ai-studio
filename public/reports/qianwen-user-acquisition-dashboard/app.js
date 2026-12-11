@@ -334,6 +334,9 @@ const viewState = {
 
 let currentData = null;
 let bindingReceipt = null;
+let bindingTrendSnapshot = null;
+let bindingRenderEpoch = 0;
+let bindingDateWasChosen = false;
 let currentRows = [];
 let resizeTimer = null;
 let questionCorpus = null;
@@ -761,22 +764,75 @@ async function loadPublishedData({ allowFallback = true } = {}) {
 
 async function applyBindingReceipt() {
   const snapshot = currentData;
+  const epoch = bindingRenderEpoch;
   try {
     const response = await fetch("./data/binding-receipt.json", { cache: "no-store" });
     if (!response.ok) return;
     const receipt = await response.json();
     const counts = [receipt.bound_accounts, receipt.new_accounts, receipt.existing_accounts];
-    if (currentData !== snapshot || !counts.every(isWholeCount)
+    if (currentData !== snapshot || epoch !== bindingRenderEpoch || !counts.every(isWholeCount)
       || receipt.bound_accounts !== receipt.new_accounts + receipt.existing_accounts
       || !(parseTime(receipt.as_of) > parseTime(snapshot.meta.data_cutoff))) return;
+    let atomicTrend = null;
+    if (window.QIANWEN_BINDING_ATOMIC) {
+      try {
+        if (typeof window.QIANWEN_BINDING_TREND_VALIDATE !== "function") throw new Error("缺少绑定日表校验");
+        atomicTrend = window.QIANWEN_BINDING_TREND_VALIDATE(window.QIANWEN_BINDING_TREND, receipt, snapshot.meta.data_cutoff);
+        if (!atomicTrend) return;
+      } catch {
+        setNotice("绑定人数与走势暂未完成共同核验，仍显示截至 " + formatCutoff(snapshot.meta.data_cutoff) + " 的已核数据。");
+        return;
+      }
+    }
     bindingReceipt = receipt;
-    renderHeroLead();
-    renderKpis(currentRows);
+    if (atomicTrend) activateBindingTrendSnapshot(atomicTrend, epoch, snapshot);
+    else {
+      renderHeroLead();
+      renderKpis(currentRows);
+    }
     const title = $("#segment-title");
     if (title) title.textContent = "千问用户关键转化数据 · " + formatCutoff(snapshot.meta.data_cutoff);
   } catch {
     // The complete dashboard has already rendered and remains usable if this receipt is unavailable.
   }
+}
+
+// Only binding views consume this independently dated snapshot. All conversion,
+// App, profile and question data continue to use currentData and its old scope.
+function bindingSnapshot() {
+  return bindingTrendSnapshot || { as_of: currentData.meta.data_cutoff, daily: currentData.daily, metrics: currentData.metrics };
+}
+
+function applyBindingTrendSnapshot(epoch = bindingRenderEpoch) {
+  if (epoch !== bindingRenderEpoch || !window.QIANWEN_BINDING_TREND) return;
+  const snapshot = currentData;
+  let trend;
+  try {
+    if (typeof window.QIANWEN_BINDING_TREND_VALIDATE !== "function") throw new Error("缺少绑定日表校验");
+    trend = window.QIANWEN_BINDING_TREND_VALIDATE(window.QIANWEN_BINDING_TREND, bindingReceipt, snapshot.meta.data_cutoff);
+  } catch {
+    setNotice("绑定走势暂未完成核验，仍显示截至 " + formatCutoff(snapshot.meta.data_cutoff) + " 的已核数据。");
+    return;
+  }
+  if (!trend || currentData !== snapshot || epoch !== bindingRenderEpoch) return;
+  activateBindingTrendSnapshot(trend, epoch, snapshot);
+}
+
+function activateBindingTrendSnapshot(trend, epoch, snapshot) {
+  if (currentData !== snapshot || epoch !== bindingRenderEpoch) return;
+  const firstDate = trend.daily[0].date, lastDate = trend.daily.at(-1).date;
+  bindingTrendSnapshot = trend;
+  if (!viewState.customApplied) {
+    viewState.start = firstDate;
+    viewState.end = lastDate;
+  } else {
+    viewState.start = viewState.start < firstDate ? firstDate : viewState.start;
+    viewState.end = viewState.end > lastDate ? lastDate : viewState.end;
+  }
+  if (!bindingDateWasChosen && !viewState.customApplied) viewState.selectedDate = lastDate;
+  $("#range-hint").textContent = `可选 ${firstDate.replaceAll("-", "/")} 至 ${lastDate.replaceAll("-", "/")}`;
+  renderHeroLead();
+  renderView();
 }
 
 function setFreshness(mode, text) {
@@ -811,7 +867,7 @@ function renderHeroLead() {
   const metrics = bindingReceipt || currentData.metrics;
   const bindingDate = bindingReceipt ? "截至 " + formatCutoff(bindingReceipt.as_of) : "上线以来";
   sentences.push(`${bindingDate}，已有 ${number.format(metrics.bound_accounts)} 个千问用户绑定且慢账户，其中带来 ${number.format(metrics.new_accounts)} 个新用户注册，并连接 ${number.format(metrics.existing_accounts)} 位且慢老用户`);
-  if (bindingReceipt) sentences.push("以下转化、App 使用及逐日数据截至 " + formatCutoff(currentData.meta.data_cutoff)
+  if (bindingReceipt) sentences.push((bindingTrendSnapshot ? "以下转化、App 使用及提问数据截至 " : "以下转化、App 使用及逐日数据截至 ") + formatCutoff(currentData.meta.data_cutoff)
     + "，资产截至 " + currentData.meta.asset_as_of);
   if (all?.state === "confirmed" && firstInvestors?.state === "confirmed" && newInvestors?.state === "confirmed") {
     sentences.push(`绑定后完成开户 ${number.format(all.opened_after_binding_accounts)} 人、风测 ${number.format(all.risk_after_binding_accounts)} 人，首投 ${number.format(firstInvestors.population_accounts)} 人、新投 ${number.format(newInvestors.population_accounts)} 人，新投用户入金 ${formatAmount(newInvestors.inflow_amount_wan)}`);
@@ -843,7 +899,7 @@ function decorateRows(rows) {
 
 function filteredRows() {
   if (!currentData) return [];
-  let rows = currentData.daily;
+  let rows = bindingSnapshot().daily;
   const last = rows.at(-1)?.date || "";
   if (viewState.range === "since-launch") rows = rows.filter((row) => row.date >= LAUNCH_DAY);
   if (viewState.range === "ytd") rows = rows.filter((row) => row.date >= `${last.slice(0, 4)}-01-01`);
@@ -855,7 +911,7 @@ function filteredRows() {
 }
 
 function scopeLabel(rows, short = false) {
-  if (viewState.range === "full-window") return short ? "全部" : `${formatDay(currentData.daily[0].date)}以来（含上线前灰度）`;
+  if (viewState.range === "full-window") return short ? "全部" : `${formatDay(bindingSnapshot().daily[0].date)}以来（含上线前灰度）`;
   if (viewState.range === "since-launch") return short ? "首发来" : "服务上线以来";
   if (viewState.range === "ytd") return "今年来";
   if (viewState.range === "mtd") return "本月来";
@@ -961,7 +1017,8 @@ function renderKpis(rows) {
   // 顶部三张总览卡固定展示全窗口累计口径；日期筛选只影响下方走势和日明细。
   const metrics = bindingReceipt || currentData.metrics;
   const totals = { bound: metrics.bound_accounts, new: metrics.new_accounts, existing: metrics.existing_accounts };
-  const allRows = currentData.daily;
+  const binding = bindingSnapshot();
+  const allRows = binding.daily;
   $("#bound-total").textContent = number.format(totals.bound);
   $("#new-accounts").textContent = number.format(totals.new);
   $("#existing-accounts").textContent = number.format(totals.existing);
@@ -982,6 +1039,7 @@ function renderKpis(rows) {
     $("#app-breakdown").textContent = formatDay(currentData.meta.data_cutoff.slice(0, 10)) + " 快照（分母 "
       + number.format(currentData.metrics.bound_accounts) + " 人）· " + $("#app-breakdown").textContent;
   }
+  if (bindingTrendSnapshot) $("#bound-context").textContent = `${range} ${formatClock(binding.as_of)} · ${allRows.length} 天`;
   // 老用户卡小字同样固定为全窗口生命周期拆分。
   const lifecycle = currentData.profile?.cohorts?.existing?.dimensions?.find((item) => item.id === "holding_lifecycle_status");
   const breakdown = $("#existing-breakdown");
@@ -994,7 +1052,9 @@ function renderKpis(rows) {
       breakdown.textContent = "绑定时已有且慢账户";
     }
   }
-  setFreshness("ready", `数据截至 ${formatCutoff(currentData.meta.data_cutoff)}`);
+  setFreshness("ready", bindingTrendSnapshot
+    ? `绑定趋势截至 ${formatCutoff(binding.as_of)}；其他完整快照截至 ${formatCutoff(currentData.meta.data_cutoff)}`
+    : `数据截至 ${formatCutoff(currentData.meta.data_cutoff)}`);
 }
 
 function niceMaximum(value) {
@@ -1191,8 +1251,9 @@ function chartMarkup(rows) {
 }
 
 function rowLabel(row) {
-  const lastDate = currentData.daily.at(-1).date;
-  if (row.date === lastDate) return `${formatDay(row.date)} · 截至 ${formatTime(currentData.meta.data_cutoff)}`;
+  const binding = bindingSnapshot();
+  const lastDate = binding.daily.at(-1).date;
+  if (row.date === lastDate) return `${formatDay(row.date)} · 截至 ${formatTime(binding.as_of)}`;
   if (row.date === LAUNCH_DAY) return `${formatDay(row.date)} · 08:00 正式上线`;
   if (row.date < LAUNCH_DAY) return `${formatDay(row.date)} · 上线前灰度`;
   return formatDay(row.date);
@@ -1235,9 +1296,10 @@ function announceSelection(row) {
   $("#selection-announcement").textContent = values.length ? `${formatDay(row.date)}，${values.join("，")}。` : "当前未选择走势图数据。";
 }
 
-function applySelectedDate(date, { announce = true, focusPoint = false, showTooltip = false } = {}) {
+function applySelectedDate(date, { announce = true, focusPoint = false, showTooltip = false, userInitiated = false } = {}) {
   const row = currentRows.find((item) => item.date === date);
   if (!row) return;
+  if (userInitiated) bindingDateWasChosen = true;
   viewState.selectedDate = date;
   document.querySelectorAll(".chart-point").forEach((point) => {
     const selected = point.dataset.date === date;
@@ -1272,7 +1334,7 @@ function bindChartInteractions(rows) {
     point.addEventListener("focus", enter);
     point.addEventListener("mouseleave", leave);
     point.addEventListener("blur", leave);
-    point.addEventListener("click", () => applySelectedDate(row.date, { showTooltip: true }));
+    point.addEventListener("click", () => applySelectedDate(row.date, { showTooltip: true, userInitiated: true }));
     point.addEventListener("keydown", (event) => {
       const index = Number(point.dataset.index);
       let nextIndex = index;
@@ -1282,11 +1344,11 @@ function bindChartInteractions(rows) {
       else if (event.key === "End") nextIndex = rows.length - 1;
       else if (event.key === "Enter" || event.key === " ") {
         event.preventDefault();
-        applySelectedDate(row.date, { showTooltip: true });
+        applySelectedDate(row.date, { showTooltip: true, userInitiated: true });
         return;
       } else return;
       event.preventDefault();
-      applySelectedDate(rows[nextIndex].date, { focusPoint: true, showTooltip: true });
+      applySelectedDate(rows[nextIndex].date, { focusPoint: true, showTooltip: true, userInitiated: true });
     });
   });
 }
@@ -1348,10 +1410,11 @@ function renderTable(rows) {
       ${metricCell(row.window_cumulative_existing, formatShare(row.window_cumulative_existing, row.window_cumulative_bound), "metric-existing")}
       ${hasUnclassified ? metricCell(row.window_cumulative_unclassified, formatShare(row.window_cumulative_unclassified, row.window_cumulative_bound), "") : ""}
     </tr>`).join("");
-  document.querySelectorAll(".date-button").forEach((button) => button.addEventListener("click", () => applySelectedDate(button.dataset.date, { showTooltip: true })));
+  document.querySelectorAll(".date-button").forEach((button) => button.addEventListener("click", () => applySelectedDate(button.dataset.date, { showTooltip: true, userInitiated: true })));
   $("#detail-range").textContent = `${formatDay(rows[0].date)}—${formatDay(rows.at(-1).date)}`;
   $("#detail-count").textContent = `${rows.length} 个日期 · 增量、占比与累计`;
-  $("#data-footnote").textContent = `新用户指在千问绑定时当场新注册且慢账户；老用户指绑定前账户已经存在——按每个用户自己的绑定时刻判定，与服务上线时刻无关。统计窗口自 ${formatDay(currentData.daily[0].date)} 起，按自然日归集绑定时间；${formatDay(currentData.daily.at(-1).date)}截至 ${formatTime(currentData.meta.data_cutoff)}，不是完整自然日。`;
+  const binding = bindingSnapshot();
+  $("#data-footnote").textContent = `新用户指在千问绑定时当场新注册且慢账户；老用户指绑定前账户已经存在——按每个用户自己的绑定时刻判定，与服务上线时刻无关。统计窗口自 ${formatDay(binding.daily[0].date)} 起，按自然日归集绑定时间；${formatDay(binding.daily.at(-1).date)}截至 ${formatTime(binding.as_of)}，不是完整自然日。`;
 }
 
 const REASON_COPY = {
@@ -1648,7 +1711,8 @@ function renderAudience({ announce = false } = {}) {
   if (inflow) insight.push(`绑定后新增入金 ${formatAmount(inflow.amount_wan)}（${number.format(inflow.accounts)} 人）`);
   if (isWholeCount(assetCount)) insight.push(`可识别有资产 ${number.format(assetCount)} 人（${formatShare(assetCount, population)}）`);
   if (isWholeCount(activity?.reached_accounts)) insight.push(`绑定后新增入金 ${number.format(activity.reached_accounts)} 人`);
-  $("#audience-summary-copy").textContent = available.length && insight.length ? `${insight.join("；")}。` : "数据源待确认";
+  $("#audience-summary-copy").textContent = available.length && insight.length
+    ? `${insight.join("；")}。${bindingTrendSnapshot ? `截至 ${formatCutoff(currentData.meta.data_cutoff)}；资产截至 ${currentData.meta.asset_as_of}。` : ""}` : "数据源待确认";
   renderBusinessTiles(business, population);
   renderDistributionPanels(profile, population);
   renderBehaviorBars(behavior);
@@ -1989,7 +2053,7 @@ function ensureQuestionOriginOption(value, label) {
 
 function renderQuestionOverview(insight, research) {
   const journey = research.journey;
-  $("#question-overview-note").textContent = `${formatShare(journey.self_authored_questions, journey.user_question_turns)} 由用户主动输入 · ${formatShare(journey.followup_users, journey.substantive_users)} 进入实质追问`;
+  $("#question-overview-note").textContent = `${formatShare(journey.self_authored_questions, journey.user_question_turns)} 由用户主动输入 · ${formatShare(journey.followup_users, journey.substantive_users)} 进入实质追问${bindingTrendSnapshot ? ` · 截至 ${formatCutoff(currentData.question_insights.as_of)}` : ""}`;
   $("#question-askers").textContent = number.format(journey.asking_users);
   $("#question-ask-rate").textContent = `覆盖新用户 ${formatShare(journey.asking_users, insight.summary.bound_users)}`;
   $("#question-sessions").textContent = number.format(journey.conversation_sessions);
@@ -2272,7 +2336,9 @@ function renderView({ announce = false } = {}) {
 
 function render(data) {
   currentData = validateData(data);
+  bindingRenderEpoch += 1;
   bindingReceipt = null;
+  bindingTrendSnapshot = null;
   const firstDate = currentData.daily[0].date;
   const lastDate = currentData.daily.at(-1).date;
   if (!viewState.start || viewState.start < firstDate || viewState.start > lastDate) viewState.start = firstDate;
@@ -2536,8 +2602,8 @@ function bindInteractions() {
   $("#range-form").addEventListener("submit", (event) => {
     event.preventDefault();
     const parsed = parseRangeInput($("#range-input").value);
-    const firstDate = currentData.daily[0].date;
-    const lastDate = currentData.daily.at(-1).date;
+    const firstDate = bindingSnapshot().daily[0].date;
+    const lastDate = bindingSnapshot().daily.at(-1).date;
     if (!parsed) { $("#range-error").textContent = "格式应为 YYYY/MM/DD-YYYY/MM/DD。"; return; }
     let [start, end] = parsed;
     if (start > end) { $("#range-error").textContent = "开始日期不能晚于结束日期。"; return; }
@@ -2548,6 +2614,7 @@ function bindInteractions() {
     viewState.end = end;
     viewState.range = "custom";
     viewState.customApplied = true;
+    bindingDateWasChosen = true;
     $("#range-error").textContent = "";
     $("#range-dialog").close();
     renderView({ announce: true });
@@ -2566,7 +2633,8 @@ async function init() {
   setFreshness("loading", "正在读取数据");
   try {
     render(await loadPublishedData());
-    void applyBindingReceipt();
+    const epoch = bindingRenderEpoch;
+    void applyBindingReceipt().then(() => { if (!window.QIANWEN_BINDING_ATOMIC) applyBindingTrendSnapshot(epoch); });
     setNotice("");
   } catch {
     setFreshness("error", "数据读取失败");

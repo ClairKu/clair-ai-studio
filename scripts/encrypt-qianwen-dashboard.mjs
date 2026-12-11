@@ -13,6 +13,7 @@ import { join } from "node:path";
 import { gunzipSync, gzipSync } from "node:zlib";
 import { buildReadableQuestionCorpus } from "./build-readable-question-corpus.mjs";
 import { readOptionalBindingReceipt, restoreBindingReceipt } from "./qianwen-refresh/binding-receipt.mjs";
+import { readPrivateBindingTrend, validateBindingTrendSnapshot } from "./qianwen-refresh/binding-trend.mjs";
 
 const SLUG = "qianwen-user-acquisition-dashboard";
 const SRC = join("public", "reports", SLUG);
@@ -45,6 +46,10 @@ JSON.parse(dataRaw);   // 数据损坏时早失败，别加密出一份打不开
 const bindingReceiptRestoreBytes = await readOptionalBindingReceipt(
   join(SRC, "data", "binding-receipt.json"), JSON.parse(dataRaw).meta.data_cutoff,
 );
+const bindingTrendInput = await readPrivateBindingTrend(process.env.QW_BINDING_TREND_PRIVATE_INPUT,
+  bindingReceiptRestoreBytes ? JSON.parse(bindingReceiptRestoreBytes.toString("utf8")) : null,
+  JSON.parse(dataRaw).meta.data_cutoff, process.cwd());
+if (bindingReceiptRestoreBytes && !bindingTrendInput) throw new Error("较新绑定人数必须与同截止的完整绑定日表原子构建");
 const questionEnvelope = JSON.parse(questionEnvelopeRaw);
 if (questionEnvelope.schema_version !== "qianwen-question-corpus-envelope-v2") throw new Error("原始提问密文版本异常");
 
@@ -54,6 +59,10 @@ const inlineData = `<script>
 (function(){
   var raw = ${JSON.stringify(dataRaw)};
   var bindingReceiptRaw = ${JSON.stringify(bindingReceiptRestoreBytes?.toString("utf8") ?? null)};
+  var bindingTrendRaw = ${JSON.stringify(bindingTrendInput?.bytes.toString("utf8") ?? null)};
+  window.QIANWEN_BINDING_TREND = bindingTrendRaw === null ? null : JSON.parse(bindingTrendRaw);
+  window.QIANWEN_BINDING_ATOMIC = ${Boolean(bindingTrendInput)};
+  window.QIANWEN_BINDING_TREND_VALIDATE = ${validateBindingTrendSnapshot.toString()};
   window.QIANWEN_ACQUISITION_DATA = JSON.parse(raw);
   var original = window.fetch ? window.fetch.bind(window) : null;
   window.fetch = function(input, init){

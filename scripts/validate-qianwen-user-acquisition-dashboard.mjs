@@ -4,15 +4,29 @@ import { fileURLToPath } from "node:url";
 import { validateAppUsage } from "./validate-app-usage.mjs";
 import { createHash, webcrypto } from "node:crypto";
 import { gunzipSync } from "node:zlib";
+import { readOptionalBindingReceipt } from "./qianwen-refresh/binding-receipt.mjs";
+import { readPrivateBindingTrend } from "./qianwen-refresh/binding-trend.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const reportRoot = join(root, "public", "reports", "qianwen-user-acquisition-dashboard");
 const dataPath = join(reportRoot, "data", "latest.json");
 const fallbackPath = join(reportRoot, "data", "fallback-data.js");
 const data = JSON.parse(readFileSync(dataPath, "utf8"));
+const independentBindingBytes = await readOptionalBindingReceipt(join(reportRoot, "data", "binding-receipt.json"), data.meta.data_cutoff);
+const independentBindingTrend = await readPrivateBindingTrend(process.env.QW_BINDING_TREND_PRIVATE_INPUT,
+  independentBindingBytes ? JSON.parse(independentBindingBytes.toString("utf8")) : null, data.meta.data_cutoff, root);
 validateAppUsage(data);
 const html = readFileSync(join(reportRoot, "index.html"), "utf8");
 const app = readFileSync(join(reportRoot, "app.js"), "utf8");
+if (independentBindingTrend) {
+  for (const guard of ["function bindingSnapshot()", "function activateBindingTrendSnapshot(", "window.QIANWEN_BINDING_ATOMIC",
+    "activateBindingTrendSnapshot(atomicTrend, epoch, snapshot)", "epoch !== bindingRenderEpoch",
+    "bindingDateWasChosen", "bindingTrendSnapshot = null;", "bindingSnapshot().daily",
+    "formatTime(binding.as_of)", "formatClock(binding.as_of)"]) {
+    if (!app.includes(guard)) throw new Error("绑定趋势独立快照缺少原子激活、视图统一或日期保护");
+  }
+  if (app.includes("applyFundingReceipt") || app.includes("QIANWEN_FUNDING_RECEIPT")) throw new Error("绑定走势修复不得混入未发布资金功能");
+}
 const styles = readFileSync(join(reportRoot, "styles.css"), "utf8");
 const questionEnvelope = JSON.parse(readFileSync(join(reportRoot, "data", "questions.enc.json"), "utf8"));
 const preview = readFileSync(join(root, "public", "previews", "qianwen-user-acquisition-dashboard.svg"), "utf8");

@@ -78,6 +78,10 @@ test("dashboard validator accepts the reviewed alias without weakening cutoff or
     const fixtureReport = join(fixture, reportRel);
     await mkdir(fixtureReport, { recursive: true });
     await mkdir(join(fixture, "scripts"));
+    await mkdir(join(fixture, "scripts/qianwen-refresh"));
+    for (const name of ["binding-receipt.mjs", "binding-trend.mjs"]) {
+      await copyFile(join(project, "scripts/qianwen-refresh", name), join(fixture, "scripts/qianwen-refresh", name));
+    }
     await copyFile(join(project, "scripts/validate-qianwen-user-acquisition-dashboard.mjs"), join(fixture, "scripts/validate-qianwen-user-acquisition-dashboard.mjs"));
     await copyFile(join(project, "scripts/validate-app-usage.mjs"), join(fixture, "scripts/validate-app-usage.mjs"));
     for (const name of await readdir(sourceReport)) {
