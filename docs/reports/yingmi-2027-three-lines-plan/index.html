@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>2027 三线产品规划｜顾问工作台 · 小顾 · 盈米 AI 开放平台</title>
+<meta name="description" content="一个内核，三个界面：2027 年顾问工作台 Lodestar、AI 小顾、盈米 AI 开放平台的产品战略、季度路线图与指标体系。" />
+<style>
+/* ============ 基础变量 ============ */
+:root{
+  --bg:#0a0b10;
+  --bg-2:#0e1018;
+  --panel:#12141d;
+  --panel-2:#161926;
+  --line:rgba(255,255,255,.09);
+  --line-2:rgba(255,255,255,.16);
+  --ink:#f2f3f7;
+  --ink-2:#c3c7d4;
+  --ink-3:#8c92a4;
+  --ink-4:#61677a;
+  --orange:#ff6a2b;
+  --orange-soft:rgba(255,106,43,.14);
+  --violet:#7356d8;
+  --violet-soft:rgba(115,86,216,.16);
+  --cyan:#38c5d8;
+  --green:#3fbf87;
+  --amber:#e2a13a;
+  --red:#e8615e;
+  --r:14px;
+  --max:1120px;
+  --font:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:"SF Mono",ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:var(--font);font-size:16px;line-height:1.75;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  background-image:
+    radial-gradient(1000px 620px at 82% -8%,rgba(255,106,43,.13),transparent 62%),
+    radial-gradient(860px 560px at 6% 6%,rgba(115,86,216,.16),transparent 60%),
+    linear-gradient(180deg,#0a0b10 0%,#0a0b10 55%,#080910 100%);
+  background-repeat:no-repeat;
+}
+::selection{background:rgba(255,106,43,.32)}
+a{color:inherit}
+
+/* 顶部滚动进度 */
+#progress{position:fixed;top:0;left:0;height:2px;width:0;z-index:99;
+  background:linear-gradient(90deg,var(--violet),var(--orange));box-shadow:0 0 12px rgba(255,106,43,.5)}
+
+/* ============ 首屏 ============ */
+.hero{max-width:var(--max);margin:0 auto;padding:84px 28px 40px;position:relative}
+.hero::after{content:"";position:absolute;right:28px;top:70px;width:190px;height:190px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.07);pointer-events:none}
+.hero::before{content:"";position:absolute;right:96px;top:138px;width:56px;height:56px;border-radius:50%;
+  background:radial-gradient(circle at 34% 30%,#ffb08a,var(--orange) 58%,#c33d05);filter:blur(.2px);opacity:.9;pointer-events:none}
+.brandline{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:11.5px;
+  letter-spacing:.22em;text-transform:uppercase;color:var(--ink-3);margin-bottom:26px}
+.brandline .dot{width:6px;height:6px;border-radius:50%;background:var(--orange);box-shadow:0 0 10px var(--orange)}
+.hero h1{margin:0;font-size:clamp(38px,6.4vw,74px);line-height:1.08;letter-spacing:-.02em;font-weight:800}
+.hero h1 em{font-style:normal;background:linear-gradient(100deg,#ffb493,var(--orange) 55%,#ff8a4d);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .sub{margin:22px 0 0;max-width:840px;font-size:clamp(17px,2vw,21px);color:var(--ink-2);line-height:1.72}
+.hero .sub b{color:var(--ink);font-weight:650}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:34px;font-family:var(--mono);font-size:12px;color:var(--ink-3);letter-spacing:.04em}
+.hero-meta span b{color:var(--ink-2);font-weight:500}
+.hero-nums{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin-top:52px;
+  background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.hero-nums div{background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.008));padding:20px 20px 18px}
+.hero-nums .n{font-family:var(--mono);font-size:clamp(24px,3.2vw,34px);font-weight:600;letter-spacing:-.02em;line-height:1.1}
+.hero-nums .n small{font-size:12px;letter-spacing:.02em;color:var(--ink-3);margin-left:4px;font-family:var(--font)}
+.hero-nums .l{display:block;margin-top:8px;font-size:12.5px;color:var(--ink-3);letter-spacing:.02em}
+.hero-nums .o .n{color:var(--orange)} .hero-nums .v .n{color:#a893ff} .hero-nums .c .n{color:var(--cyan)}
+
+/* ============ 目录 ============ */
+.toc{position:sticky;top:0;z-index:50;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  background:rgba(9,10,15,.82);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.toc-in{max-width:var(--max);margin:0 auto;display:flex;gap:4px;overflow-x:auto;padding:0 22px}
+.toc a{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:13px 12px;text-decoration:none;
+  font-size:13px;color:var(--ink-3);border-bottom:2px solid transparent;transition:.2s;white-space:nowrap}
+.toc a i{font-family:var(--mono);font-size:10.5px;font-style:normal;color:var(--ink-4)}
+.toc a:hover{color:var(--ink)}
+.toc a.on{color:var(--ink);border-bottom-color:var(--orange)}
+.toc a.on i{color:var(--orange)}
+
+/* ============ 通用区块 ============ */
+.section{max-width:var(--max);margin:0 auto;padding:74px 28px 10px}
+.section-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,350px);gap:8px 44px;align-items:end;
+  padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:38px}
+.kicker{grid-column:1 / -1;font-family:var(--mono);font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--orange);margin-bottom:4px}
+.section-head h2{margin:0;grid-column:1;font-size:clamp(24px,3.2vw,34px);line-height:1.28;letter-spacing:-.015em;font-weight:750}
+.section-head p{margin:0;grid-column:2;font-size:13.4px;color:var(--ink-3);line-height:1.72}
+.lead{font-size:clamp(16px,1.9vw,19px);color:var(--ink-2);line-height:1.85;max-width:900px}
+.lead strong{color:var(--ink);font-weight:650}
+
+/* 标签 */
+.tag{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 9px;border-radius:999px;
+  font-size:11.5px;letter-spacing:.03em;border:1px solid var(--line-2);color:var(--ink-2);white-space:nowrap}
+.tag i{width:5px;height:5px;border-radius:50%;background:currentColor;font-style:normal}
+.tag.ok{color:#7fe0b4;border-color:rgba(63,191,135,.35);background:rgba(63,191,135,.09)}
+.tag.warn{color:#f0c179;border-color:rgba(226,161,58,.34);background:rgba(226,161,58,.09)}
+.tag.risk{color:#ef9593;border-color:rgba(232,97,94,.34);background:rgba(232,97,94,.09)}
+.tag.info{color:#9fd3ea;border-color:rgba(56,197,216,.3);background:rgba(56,197,216,.08)}
+.tag.vio{color:#b9a8ff;border-color:rgba(115,86,216,.42);background:var(--violet-soft)}
+
+/* ============ 基线卡 ============ */
+.base-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.base{position:relative;background:linear-gradient(180deg,var(--panel-2),var(--panel));border:1px solid var(--line);
+  border-radius:var(--r);padding:24px 22px 20px;overflow:hidden}
+.base::before{content:"";position:absolute;left:0;top:0;width:100%;height:2px;background:var(--accent,var(--orange));opacity:.85}
+.base .bh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px}
+.base .bh h3{margin:0;font-size:16.5px;font-weight:700;letter-spacing:0}
+.base .bh span{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;color:var(--ink-4)}
+.base .desc{font-size:13px;color:var(--ink-3);margin:2px 0 16px;line-height:1.6}
+.base ul{margin:0;padding:0;list-style:none;display:grid;gap:11px}
+.base li{display:grid;grid-template-columns:14px 1fr;gap:9px;font-size:13.4px;line-height:1.62;color:var(--ink-2)}
+.base li b{color:var(--ink);font-weight:600}
+.base li .sq{margin-top:7px;width:6px;height:6px;border-radius:2px;background:var(--accent);opacity:.8}
+.base .foot{margin-top:18px;padding-top:14px;border-top:1px dashed var(--line);font-family:var(--mono);font-size:11px;color:var(--ink-4);letter-spacing:.02em}
+
+.gap-bar{margin-top:18px;display:grid;grid-template-columns:auto 1fr;gap:0;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:rgba(232,97,94,.05)}
+.gap-bar .gh{padding:16px 20px;background:rgba(232,97,94,.08);border-right:1px solid var(--line);font-size:12.5px;font-weight:650;color:#ef9593;display:flex;align-items:center;line-height:1.5;min-width:150px}
+.gap-bar .gb{padding:16px 20px;display:flex;flex-wrap:wrap;gap:10px}
+.gap-bar .gb span{font-size:13px;color:var(--ink-2);border:1px solid rgba(255,255,255,.1);border-radius:8px;padding:6px 11px;background:rgba(0,0,0,.18)}
+.gap-bar .gb span b{color:#ffb0ae;font-weight:600}
+
+/* ============ 主张 ============ */
+.thesis{display:grid;grid-template-columns:1.15fr .85fr;gap:34px;align-items:center}
+.core-fig{position:relative;width:100%;max-width:540px;margin:0 auto;aspect-ratio:1/.92;display:grid;place-items:center}
+.ring{position:absolute;border-radius:50%;border:1px solid var(--line-2)}
+.ring.r1{width:100%;height:100%;opacity:.5}
+.ring.r2{width:74%;height:74%;border-style:dashed;opacity:.55}
+.ring.r3{width:47%;height:47%;border-color:rgba(255,106,43,.45)}
+.core{position:relative;z-index:2;width:41%;height:41%;border-radius:50%;display:grid;place-items:center;text-align:center;
+  background:radial-gradient(circle at 40% 34%,rgba(255,106,43,.28),rgba(255,106,43,.06) 62%,transparent 72%);
+  border:1px solid rgba(255,106,43,.4)}
+.core span{font-size:12.5px;line-height:1.5;color:#ffcdb4;letter-spacing:.04em}
+.core b{display:block;font-size:15px;color:#fff;font-weight:700;margin-bottom:3px}
+.node{position:absolute;z-index:3;padding:9px 13px;border-radius:10px;font-size:12.5px;line-height:1.35;
+  background:rgba(255,255,255,.05);border:1px solid var(--line-2);backdrop-filter:blur(6px);white-space:nowrap}
+.node b{display:block;font-size:13.5px;font-weight:650}
+.node small{color:var(--ink-3);font-size:11px}
+.node.n1{top:2%;left:50%;transform:translateX(-50%);border-color:rgba(255,106,43,.38)}
+.node.n2{bottom:5%;left:2%;border-color:rgba(115,86,216,.45)}
+.node.n3{bottom:5%;right:1%;border-color:rgba(56,197,216,.4)}
+.thesis-copy p{margin:0 0 16px;font-size:15px;color:var(--ink-2);line-height:1.85}
+.thesis-copy p b{color:var(--ink);font-weight:650}
+.notdo{margin-top:22px;border-top:1px solid var(--line);padding-top:18px}
+.notdo h4{margin:0 0 10px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-4);font-family:var(--mono);font-weight:500}
+.notdo li{font-size:13.5px;color:var(--ink-2);line-height:1.7;margin-bottom:7px;list-style:none;display:grid;grid-template-columns:16px 1fr;gap:6px}
+.notdo li em{font-style:normal;color:var(--red)}
+.notdo ul{margin:0;padding:0}
+
+/* ============ 三线战役 ============ */
+.line{border:1px solid var(--line);border-radius:calc(var(--r) + 4px);overflow:hidden;margin-bottom:22px;background:var(--panel)}
+.line-head{display:grid;grid-template-columns:auto 1fr auto;gap:20px;align-items:center;padding:24px 26px;
+  background:linear-gradient(100deg,var(--tint),transparent 68%);border-bottom:1px solid var(--line)}
+.line-head .idx{font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--accent);writing-mode:vertical-rl;text-orientation:mixed;opacity:.9}
+.line-head h3{margin:0;font-size:clamp(19px,2.3vw,24px);font-weight:750;letter-spacing:-.01em}
+.line-head .aim{margin:7px 0 0;font-size:14px;color:var(--ink-2);line-height:1.65;max-width:640px}
+.line-head .aim b{color:var(--ink)}
+.verdict{display:flex;flex-direction:column;gap:6px;align-items:flex-end;text-align:right}
+.verdict .v{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--ink-3)}
+.line-body{padding:22px 26px 26px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.camp{background:rgba(255,255,255,.022);border:1px solid var(--line);border-radius:12px;padding:18px 16px 16px;position:relative}
+.camp .cn{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--accent);opacity:.9}
+.camp h4{margin:6px 0 10px;font-size:14.5px;font-weight:680;line-height:1.45}
+.camp p{margin:0;font-size:13px;color:var(--ink-3);line-height:1.68}
+.line-foot{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;padding:16px 26px 20px;
+  border-top:1px dashed var(--line);background:rgba(0,0,0,.16)}
+.line-foot .fl{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--ink-4);padding-top:4px;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{font-size:12px;color:var(--ink-2);border:1px solid var(--line-2);border-radius:6px;padding:4px 9px;background:rgba(255,255,255,.03)}
+.chip b{color:var(--ink);font-weight:600}
+
+/* ============ 路线图 ============ */
+.filter{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.filter button{appearance:none;cursor:pointer;font-family:var(--font);font-size:12.5px;padding:7px 14px;border-radius:999px;
+  border:1px solid var(--line-2);background:transparent;color:var(--ink-3);transition:.18s}
+.filter button:hover{color:var(--ink);border-color:var(--ink-4)}
+.filter button.on{background:var(--ink);color:#0a0b10;border-color:var(--ink);font-weight:650}
+.road{display:grid;grid-template-columns:132px repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.road .rh{background:var(--bg-2);padding:14px 14px;font-size:12px;color:var(--ink-3);letter-spacing:.04em}
+.road .rh b{display:block;font-family:var(--mono);font-size:13px;color:var(--ink);letter-spacing:.06em;font-weight:600}
+.road .rh.ql{background:linear-gradient(180deg,rgba(255,106,43,.1),rgba(255,106,43,.02))}
+.road .rl{background:var(--bg-2);padding:16px 14px;display:flex;flex-direction:column;gap:6px;justify-content:center}
+.road .rl b{font-size:13.5px;line-height:1.35;font-weight:680}
+.road .rl small{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--ink-4)}
+.road .rc{background:var(--panel);padding:15px 14px;display:grid;gap:7px;align-content:start;min-height:132px}
+.road .rc .pt{font-size:12.6px;line-height:1.55;color:var(--ink-2);padding-left:12px;position:relative}
+.road .rc .pt::before{content:"";position:absolute;left:0;top:8px;width:4px;height:4px;border-radius:50%;background:var(--accent,var(--ink-4));opacity:.8}
+.road .rc .pt b{color:var(--ink);font-weight:600}
+.road .rc .gate{margin-top:3px;font-family:var(--mono);font-size:10.5px;letter-spacing:.02em;color:#f0c179;
+  border-top:1px dashed rgba(226,161,58,.28);padding-top:7px}
+.road .row-wb{--accent:var(--orange)} .road .row-xg{--accent:var(--cyan)} .road .row-oap{--accent:#a893ff}
+.road .rh.q2{background:linear-gradient(180deg,rgba(115,86,216,.1),rgba(115,86,216,.02))}
+.road .rh.q3{background:linear-gradient(180deg,rgba(56,197,216,.09),rgba(56,197,216,.02))}
+.road .rh.q4{background:linear-gradient(180deg,rgba(63,191,135,.09),rgba(63,191,135,.02))}
+.dim{opacity:.26;filter:saturate(.4)}
+.road-note{margin-top:14px;font-size:12.5px;color:var(--ink-4);line-height:1.7}
+.road-note b{color:var(--ink-3);font-weight:600}
+
+/* ============ 指标 ============ */
+.mtable{width:100%;border-collapse:collapse;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;font-size:13px}
+.mtable th,.mtable td{text-align:left;padding:14px 15px;vertical-align:top;border-bottom:1px solid var(--line);line-height:1.6}
+.mtable thead th{background:var(--bg-2);font-size:11.5px;letter-spacing:.1em;color:var(--ink-3);font-weight:500;text-transform:uppercase}
+.mtable tbody tr:last-child td{border-bottom:0}
+.mtable td.lay{width:132px;background:rgba(255,255,255,.018)}
+.mtable td.lay b{display:block;font-size:13.5px;color:var(--ink)}
+.mtable td.lay small{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--ink-4)}
+.mtable td ul{margin:0;padding:0;list-style:none;display:grid;gap:5px}
+.mtable td li{position:relative;padding-left:10px;color:var(--ink-2)}
+.mtable td li::before{content:"";position:absolute;left:0;top:8px;width:3px;height:3px;border-radius:50%;background:var(--ink-4)}
+.mtable td.goal{color:var(--ink-2);font-size:12.5px;width:190px;background:rgba(255,106,43,.035)}
+
+/* ============ 依赖 ============ */
+.dep-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.dep{border:1px solid var(--line);border-radius:12px;padding:18px 18px 16px;background:var(--panel)}
+.dep .dh{display:flex;align-items:center;gap:9px;margin-bottom:10px}
+.dep .dh b{font-size:14px;font-weight:650}
+.dep .dh .pip{width:7px;height:7px;border-radius:2px;background:var(--accent,var(--ink-4))}
+.dep p{margin:0;font-size:12.8px;color:var(--ink-3);line-height:1.68}
+.dep p b{color:var(--ink-2);font-weight:600}
+
+/* ============ 决策 ============ */
+.dec{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.dec-row{display:grid;grid-template-columns:40px 1fr 1fr 108px;gap:0;background:var(--panel)}
+.dec-row>div{padding:16px 16px;font-size:13.2px;line-height:1.62;display:flex;align-items:center;border-right:1px solid var(--line)}
+.dec-row>div:last-child{border-right:0}
+.dec-row .no{font-family:var(--mono);font-size:12px;color:var(--orange);justify-content:center}
+.dec-row .q{color:var(--ink);font-weight:600}
+.dec-row .why{color:var(--ink-3);font-size:12.6px}
+.dec-row .when{font-family:var(--mono);font-size:11.5px;color:#f0c179;justify-content:center;letter-spacing:.04em}
+.dec-head{background:var(--bg-2)}
+.dec-head>div{font-size:11px;letter-spacing:.12em;color:var(--ink-4);text-transform:uppercase;font-family:var(--mono)}
+
+/* ============ 红线 ============ */
+.redlines{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:4px}
+.rl{border:1px solid rgba(255,106,43,.24);border-radius:12px;padding:16px 14px;background:linear-gradient(180deg,rgba(255,106,43,.07),transparent)}
+.rl b{display:block;font-size:12.8px;margin-bottom:6px;color:#ffc9ad;line-height:1.5}
+.rl span{font-size:12.2px;color:var(--ink-3);line-height:1.6;display:block}
+
+/* ============ 页脚 ============ */
+.foot{max-width:var(--max);margin:60px auto 0;padding:30px 28px 70px;border-top:1px solid var(--line)}
+.foot h4{margin:0 0 10px;font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--ink-4);text-transform:uppercase;font-weight:500}
+.foot p{margin:0 0 8px;font-size:12.5px;color:var(--ink-4);line-height:1.75}
+.foot .sig{margin-top:22px;font-family:var(--mono);font-size:11px;color:var(--ink-4);letter-spacing:.08em;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+/* ============ 响应式 ============ */
+@media (max-width:960px){
+  .section-head{grid-template-columns:1fr;gap:10px}
+  .section-head h2,.section-head p{grid-column:1}
+  .base-grid,.line-body,.dep-grid{grid-template-columns:1fr}
+  .thesis{grid-template-columns:1fr}
+  .core-fig{max-width:420px;margin:0 auto}
+  .hero-nums{grid-template-columns:repeat(2,1fr)}
+  .redlines{grid-template-columns:repeat(2,1fr)}
+  .road{grid-template-columns:104px repeat(4,minmax(150px,1fr));overflow-x:auto}
+  .dec-row{grid-template-columns:32px 1fr 96px}
+  .dec-row .why{display:none}
+  .mtable{display:block;overflow-x:auto;white-space:nowrap}
+  .mtable td,.mtable th{white-space:normal;min-width:150px}
+}
+@media (max-width:600px){
+  .hero{padding-top:56px}
+  .hero::after,.hero::before{display:none}
+  .section{padding:56px 18px 6px}
+  .hero-nums{grid-template-columns:1fr 1fr}
+  .line-head{grid-template-columns:1fr;gap:12px}
+  .line-head .idx{writing-mode:horizontal-tb}
+  .verdict{align-items:flex-start;text-align:left}
+  .redlines{grid-template-columns:1fr}
+  .gap-bar{grid-template-columns:1fr}
+  .gap-bar .gh{border-right:0;border-bottom:1px solid var(--line)}
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<!-- ================= 首屏 ================= -->
+<header class="hero">
+  <div class="brandline"><span class="dot"></span><span>盈米基金 · 产品团队</span><span style="opacity:.4">/</span><span>2027 年度产品规划</span></div>
+  <h1>一个内核<br />三个界面<br /><em>把 AI 从能生成，做到能交付。</em></h1>
+  <p class="sub">2027 年，<b>顾问工作台 Lodestar</b> 交付顾问产能，<b>AI 小顾</b> 交付客户结果，<b>盈米 AI 开放平台</b> 交付可复用、可计价的能力资产。三条线不各自造轮子，共用一个客户主线。</p>
+  <div class="hero-meta">
+    <span>版本 <b>v1.0 · 讨论稿</b></span>
+    <span>编制 <b>2026-12-13</b></span>
+    <span>事实基线 <b>2026-12-11</b>（末次核对 12-13）</span>
+    <span>周期 <b>2027 Q1–Q4</b></span>
+  </div>
+  <div class="hero-nums">
+    <div class="o"><span class="n">3</span><span class="l">条产品线，一套客户主线</span></div>
+    <div class="v"><span class="n">9</span><span class="l">场关键战役，每季必须验收</span></div>
+    <div class="c"><span class="n">4</span><span class="l">层指标：结果、增长、效率、护栏</span></div>
+    <div><span class="n">7</span><span class="l">项待拍板决策，决定全年节奏</span></div>
+  </div>
+</header>
+
+<!-- ================= 目录 ================= -->
+<nav class="toc" aria-label="章节导航">
+  <div class="toc-in">
+    <a href="#baseline" class="on"><i>01</i><span>基线</span></a>
+    <a href="#thesis"><i>02</i><span>主张</span></a>
+    <a href="#lines"><i>03</i><span>三线战役</span></a>
+    <a href="#roadmap"><i>04</i><span>季度路线</span></a>
+    <a href="#metrics"><i>05</i><span>指标体系</span></a>
+    <a href="#deps"><i>06</i><span>依赖与资源</span></a>
+    <a href="#decisions"><i>07</i><span>待拍板</span></a>
+    <a href="#redlines"><i>08</i><span>红线</span></a>
+  </div>
+</nav>
+
+<!-- ================= 01 基线 ================= -->
+<section class="section" id="baseline">
+  <div class="section-head">
+    <span class="kicker">01 / Baseline</span>
+    <h2>先看清 2026 年末的真实位置</h2>
+    <p>三条线都已跨过“能不能做出来”，卡在“能不能被用起来、被算清楚、被复制出去”。以下每条都标了证据日期，未回执的事项保留原状态。</p>
+  </div>
+
+  <div class="base-grid">
+    <article class="base" style="--accent:var(--orange)">
+      <div class="bh"><h3>顾问工作台 Lodestar</h3><span>WB</span></div>
+      <p class="desc">面向顾问与高客服务的 AI 工作台</p>
+      <ul>
+        <li><span class="sq"></span><span><b>首版已上线</b>：12-11 18:48 发布正式上线通知，含线索管理、客户管理、任务中心、AI 工作流四个模块；12-10 完成安全审查。</span></li>
+        <li><span class="sq"></span><span><b>范围有限</b>：开放给已授权人员与小范围顾问体验，不等于全量开放；角色权限仍在完善。</span></li>
+        <li><span class="sq"></span><span><b>下一步</b>：12-14 当周安排内测培训，VIP 顾问试用与一线反馈待闭环。</span></li>
+      </ul>
+      <div class="foot">证据 2026-12-11 · 核对 2026-12-13</div>
+    </article>
+
+    <article class="base" style="--accent:var(--cyan)">
+      <div class="bh"><h3>AI 小顾</h3><span>XG</span></div>
+      <p class="desc">且慢客户侧的个人财富 Agent</p>
+      <ul>
+        <li><span class="sq"></span><span><b>交易能力已落地</b>：两端支持 9 张交易意向卡片及配套 Skills，覆盖基金、组合、信号策略、盈米宝与长赢。</span></li>
+        <li><span class="sq"></span><span><b>3.0 收口未完成</b>：加密服务阻塞已解决、协议待签；策略表达素材库仍在测试环境验证。</span></li>
+        <li><span class="sq"></span><span><b>4.0 还在方案期</b>：已收集慧客通客户数据维度，先定义“对外能讲清的成果”再定方案。</span></li>
+      </ul>
+      <div class="foot">证据 2026-12-02 / 12-04 / 12-08</div>
+    </article>
+
+    <article class="base" style="--accent:#a893ff">
+      <div class="bh"><h3>盈米 AI 开放平台</h3><span>OAP</span></div>
+      <p class="desc">MCP / Skills / Agent 的对外能力出口</p>
+      <ul>
+        <li><span class="sq"></span><span><b>渠道在审不在卖</b>：千问办公应用审核中，qwapp 两应用已提交；WorkBuddy 退回后重提，等渠道审核；荣耀材料待审与真机复测。</span></li>
+        <li><span class="sq"></span><span><b>计量刚起步</b>：Stargate 看板已剔除小顾流量、统一官网与动态报告口径，测试验证完成、待审查上线。</span></li>
+        <li><span class="sq"></span><span><b>收入未闭环</b>：机构采购分“已收票待款／合同准备／试用”三段记录，暂无到账或签约日期。</span></li>
+      </ul>
+      <div class="foot">证据 2026-12-11 · 核对 2026-12-13</div>
+    </article>
+  </div>
+
+  <div class="gap-bar">
+    <div class="gh">三条线共有的三项欠账</div>
+    <div class="gb">
+      <span><b>证据链</b>：上线、可用、可复制是三件事，回执与验收口径没跟上</span>
+      <span><b>事实底座</b>：客户档案、服务包版本、权限在三条线上各存一份</span>
+      <span><b>商业闭环</b>：计量、计价、对账、续费没有一条跑完整</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 02 主张 ================= -->
+<section class="section" id="thesis">
+  <div class="section-head">
+    <span class="kicker">02 / Thesis</span>
+    <h2>一个内核，三个界面</h2>
+    <p>2027 年不做三件新产品，做一件共用的事，然后用三种界面交付给三类人。</p>
+  </div>
+
+  <div class="thesis">
+    <div class="core-fig" aria-hidden="true">
+      <div class="ring r1"></div>
+      <div class="ring r2"></div>
+      <div class="ring r3"></div>
+      <div class="core"><span><b>客户主线</b>同一份事实<br />同一套服务包<br />同一套权限与回执</span></div>
+      <div class="node n1"><b>顾问界面</b><small>Lodestar · 交付产能</small></div>
+      <div class="node n2"><b>客户界面</b><small>小顾 · 交付结果</small></div>
+      <div class="node n3"><b>生态界面</b><small>OAP · 交付资产</small></div>
+    </div>
+
+    <div class="thesis-copy">
+      <p><b>内核是什么。</b>一份客户事实（身份、目标、资产、持仓、沟通、承诺）、一套服务包（步骤、话术、工具、模板、回执）、一套权限与留痕（可见范围、适当性、审批、撤回）。顾问在工作台里产出的东西，客户在小顾里能接着用；小顾跑通的服务，开放平台能封装成能力卖出去。</p>
+      <p><b>为什么合成一条。</b>三条线各自的瓶颈已经不是功能数量，而是重复建设：客户理解写三遍、服务流程对三次、合规边界谈三轮。合内核之后，边际成本从“再做一个”变成“再接一个界面”。</p>
+      <p><b>分工的硬边界。</b>顾问承担判断、信任与问责；AI 承担发现、准备、执行与记录；开放平台只输出已经被人验证过的能力，不输出未验收的实验品。</p>
+      <div class="notdo">
+        <h4>2027 明确不做</h4>
+        <ul>
+          <li><em>✕</em><span>不做通用大模型与自有基座，能力来自可替换的外部模型。</span></li>
+          <li><em>✕</em><span>不做无对账的定制项目：不能计量、不能续费的机构需求不接。</span></li>
+          <li><em>✕</em><span>不做脱离顾问的“全自动投顾”，授权、适当性与人工接管不放松。</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 03 三线战役 ================= -->
+<section class="section" id="lines">
+  <div class="section-head">
+    <span class="kicker">03 / Campaigns</span>
+    <h2>三线九役：每条线三场必须打赢的仗</h2>
+    <p>每场战役只回答一个问题——年底能用什么证据证明它赢了。指标口径在 Q1 建，全年逐季抬。</p>
+  </div>
+
+  <!-- Lodestar -->
+  <article class="line" style="--accent:var(--orange);--tint:rgba(255,106,43,.13)">
+    <div class="line-head">
+      <div class="idx">LINE 01</div>
+      <div>
+        <h3>顾问工作台 Lodestar｜把 AI 变成顾问的产能</h3>
+        <p class="aim">从“上线的工作台”走到“顾问每天第一个打开的工具”：<b>打开就知道今天该服务谁，点进去就有能交付的东西。</b></p>
+      </div>
+      <div class="verdict">
+        <span class="tag ok"><i></i>首版已上线</span>
+        <span class="v">全量待定 · 权限待完善</span>
+      </div>
+    </div>
+    <div class="line-body">
+      <div class="camp">
+        <div class="cn">CAMPAIGN 01</div>
+        <h4>任务中心变成经营入口</h4>
+        <p>把会谈结束、赎回意向、用款日、承诺到期、计划异常统一送进队列；同一事项合并，随单附触发依据、建议服务包与截止时间，可接单、延期、转派、说明无须处理。</p>
+      </div>
+      <div class="camp">
+        <div class="cn">CAMPAIGN 02</div>
+        <h4>交付质量可抽检</h4>
+        <p>先把“账户检视”“明确用款”两条作业做成端到端样板：事实包对账 → 顾问复核 → 客户沟通 → 后续安排 → 结果回收，失败与人工补救也要覆盖；再按九项标准作业逐条下沉到 AI 完成层。</p>
+      </div>
+      <div class="camp">
+        <div class="cn">CAMPAIGN 03</div>
+        <h4>组织化放大，而不是试点自嗨</h4>
+        <p>角色权限、培训认证、主管负荷视图、双轨派单（新客展业／存量管户）一起上；第二组顾问不靠原班人马也能独立跑完一次服务，才算具备扩容资格。</p>
+      </div>
+    </div>
+    <div class="line-foot">
+      <span class="fl">验收</span>
+      <div class="chips">
+        <span class="chip"><b>首谈及时率</b> 与一讲到二讲转化</span>
+        <span class="chip"><b>服务覆盖率</b>／逾期未跟进数</span>
+        <span class="chip"><b>报告一次质检通过率</b></span>
+        <span class="chip"><b>每 40 工时有效服务户数</b>：试点基线 ×2</span>
+        <span class="chip"><b>人均有效管户</b>：分层推进至 500+</span>
+        <span class="chip"><b>独立合格交付周期</b> ≤30 天</span>
+      </div>
+    </div>
+  </article>
+
+  <!-- 小顾 -->
+  <article class="line" style="--accent:var(--cyan);--tint:rgba(56,197,216,.12)">
+    <div class="line-head">
+      <div class="idx">LINE 02</div>
+      <div>
+        <h3>AI 小顾｜把 AI 变成客户拿得到的结果</h3>
+        <p class="aim">从“能聊”走到“能办完”：<b>记得人、也记得事；能下单、也能收尾；复杂的事交得回人。</b></p>
+      </div>
+      <div class="verdict">
+        <span class="tag warn"><i></i>3.0 协议待签</span>
+        <span class="v">4.0 方案期 · 未立项</span>
+      </div>
+    </div>
+    <div class="line-body">
+      <div class="camp">
+        <div class="cn">CAMPAIGN 01</div>
+        <h4>交易闭环：从卡片到扣款</h4>
+        <p>9 张意向卡已覆盖主要品类，2027 要把“查询—创建—确认—回写—首扣对账”整条链走通。每一环都要有状态回执，客户在小顾里看到进度，客服与顾问看到同一份记录。</p>
+      </div>
+      <div class="camp">
+        <div class="cn">CAMPAIGN 02</div>
+        <h4>记得人与事：个人上下文与长期任务</h4>
+        <p>按目标恢复进度，不重复问背景；中断、扣款异常、订单进度、顾问回复主动跟进；服务记忆可见、可纠正、可撤回。语音与动态界面是形态，记忆与接续才是壁垒。</p>
+      </div>
+      <div class="camp">
+        <div class="cn">CAMPAIGN 03</div>
+        <h4>分工清爽：小顾办标准事，人办判断事</h4>
+        <p>标准服务由小顾承接并留痕，超出授权或需要取舍的事项携带完整上下文移交原顾问；不让客户在 AI 与真人之间重述一遍，也不让 AI 替人做适当性判断。</p>
+      </div>
+    </div>
+    <div class="line-foot">
+      <span class="fl">验收</span>
+      <div class="chips">
+        <span class="chip"><b>服务覆盖率</b>：目录内可办比例</span>
+        <span class="chip"><b>需求解决率</b>与任务完成率</span>
+        <span class="chip"><b>主动服务响应率</b></span>
+        <span class="chip"><b>真人转接完成率</b>与重述次数</span>
+        <span class="chip"><b>交易转化</b>与入金规模</span>
+        <span class="chip"><b>持续使用率</b>（次月／次季）</span>
+      </div>
+    </div>
+  </article>
+
+  <!-- OAP -->
+  <article class="line" style="--accent:#a893ff;--tint:rgba(115,86,216,.16)">
+    <div class="line-head">
+      <div class="idx">LINE 03</div>
+      <div>
+        <h3>盈米 AI 开放平台｜把 AI 变成可复用的资产</h3>
+        <p class="aim">从“能接进来”走到“能算清楚”：<b>能力走出去，新客与收入走回来，每一笔调用都能对上账。</b></p>
+      </div>
+      <div class="verdict">
+        <span class="tag info"><i></i>渠道在审</span>
+        <span class="v">计量待上线 · 收入未闭环</span>
+      </div>
+    </div>
+    <div class="line-body">
+      <div class="camp">
+        <div class="cn">CAMPAIGN 01</div>
+        <h4>计费与权益：先能算，再能卖</h4>
+        <p>Key／OAuth 归属到用户、机构、应用、渠道四层；积分账本、资源包、机构年包、退款与对账同一套口径；Stargate 看板成为唯一读数入口，新增、累计、月活与平台流量分列，历史可比性单独核验。</p>
+      </div>
+      <div class="camp">
+        <div class="cn">CAMPAIGN 02</div>
+        <h4>渠道分级经营：审核、上线、用量、转化同口径</h4>
+        <p>千问、荣耀、WorkBuddy、办公渠道各自独立记录“提交—审核—真机复测—开放—用量—转化”，不用一个渠道的进展替代另一个；外部意图要能接回注册、规划、办理与持续服务。</p>
+      </div>
+      <div class="camp">
+        <div class="cn">CAMPAIGN 03</div>
+        <h4>能力商品化：目录 × 分级 × 样例 × 验收</h4>
+        <p>每个能力写清用途、权限、组合方式、版本与效果，配沙箱样例与验收用例；只把“有维护人、可评测、已被复用”的作品从实验室放进 OAP，避免把实验品当产品卖。</p>
+      </div>
+    </div>
+    <div class="line-foot">
+      <span class="fl">验收</span>
+      <div class="chips">
+        <span class="chip"><b>外部 AI 新客数</b>与渠道转化率</span>
+        <span class="chip"><b>能力调用量与复用率</b></span>
+        <span class="chip"><b>可对账商业模式</b> 2–3 种</span>
+        <span class="chip"><b>机构付费客户</b>与续费率</span>
+        <span class="chip"><b>单次成功服务成本</b></span>
+        <span class="chip"><b>渠道开放数</b>（按回执计）</span>
+      </div>
+    </div>
+  </article>
+</section>
+
+<!-- ================= 04 路线图 ================= -->
+<section class="section" id="roadmap">
+  <div class="section-head">
+    <span class="kicker">04 / Roadmap</span>
+    <h2>全年四段节奏：接通 → 试点 → 放大 → 结算</h2>
+    <p>每季一个主题词、一个闸门。闸门不过，不进下一季——这比多做两个功能重要。</p>
+  </div>
+
+  <div class="filter" role="group" aria-label="按产品线筛选">
+    <button class="on" data-f="all">全部三线</button>
+    <button data-f="wb">顾问工作台</button>
+    <button data-f="xg">AI 小顾</button>
+    <button data-f="oap">开放平台</button>
+  </div>
+
+  <div class="road">
+    <div class="rh"><b>2027</b><span>季度闸门</span></div>
+    <div class="rh ql"><b>Q1</b>接通 · 1–3 月</div>
+    <div class="rh q2"><b>Q2</b>试点 · 4–6 月</div>
+    <div class="rh q3"><b>Q3</b>放大 · 7–9 月</div>
+    <div class="rh q4"><b>Q4</b>结算 · 10–12 月</div>
+
+    <div class="rl row-wb" data-line="wb"><b>顾问工作台</b><small>LODESTAR</small></div>
+    <div class="rc row-wb" data-line="wb">
+      <span class="pt"><b>权限与培训收口</b>：角色权限定稿，试点组完成培训</span>
+      <span class="pt"><b>两条作业试点</b>：账户检视、明确用款，选 3–5 名顾问</span>
+      <span class="pt">任务中心接入事件与承诺到期</span>
+      <span class="gate">闸门：一单端到端服务跑完并留痕</span>
+    </div>
+    <div class="rc row-wb" data-line="wb">
+      <span class="pt"><b>第二组独立使用</b>：不靠原班人马跑完标准服务</span>
+      <span class="pt">双轨派单（新客／管户）+ 主管负荷视图</span>
+      <span class="pt">接单、待审报告、交付回写闭环</span>
+      <span class="gate">闸门：独立合格交付周期 ≤45 天</span>
+    </div>
+    <div class="rc row-wb" data-line="wb">
+      <span class="pt"><b>作业 L2→L3</b>：系统监控、备料、派给责任人</span>
+      <span class="pt">管户扩容 + 专家协同（投研／合规）</span>
+      <span class="pt">顾问成长 AI：诊断—案例—练习—复测</span>
+      <span class="gate">闸门：每 40 工时有效服务户数达基线 1.5×</span>
+    </div>
+    <div class="rc row-wb" data-line="wb">
+      <span class="pt"><b>九项作业可组装输出</b>：分层服务包 + 年度复盘</span>
+      <span class="pt">带教与能力认证，形成可复制打法</span>
+      <span class="pt">复盘保有、净流入与贡献</span>
+      <span class="gate">闸门：人均有效管户 500+ 达标批次</span>
+    </div>
+
+    <div class="rl row-xg" data-line="xg"><b>AI 小顾</b><small>PERSONAL AGENT</small></div>
+    <div class="rc row-xg" data-line="xg">
+      <span class="pt"><b>3.0 收口</b>：协议签署、全量开放、素材上线三件分别取回执</span>
+      <span class="pt">交易灰度：创建／查询／暂停，首扣对账</span>
+      <span class="pt">定时任务排队的业务启用范围核实</span>
+      <span class="gate">闸门：一笔真实交易全链路可查</span>
+    </div>
+    <div class="rc row-xg" data-line="xg">
+      <span class="pt"><b>4.0 立骨</b>：语音交互 + 动态界面 + 长期任务</span>
+      <span class="pt">个人记忆可查看、可纠正、可撤回</span>
+      <span class="pt">跨端接续同一事项（App／小顾／顾问）</span>
+      <span class="gate">闸门：需求解决率首次可测</span>
+    </div>
+    <div class="rc row-xg" data-line="xg">
+      <span class="pt"><b>服务目录全覆盖</b>：补齐办理链路与优先级</span>
+      <span class="pt">客服、顾问接续同一上下文</span>
+      <span class="pt">主动服务：中断、异常、波动、订单进度</span>
+      <span class="gate">闸门：服务覆盖率 ≥70%</span>
+    </div>
+    <div class="rc row-xg" data-line="xg">
+      <span class="pt"><b>增长收口</b>：复用率、转化率、入金规模</span>
+      <span class="pt">主动服务与交互稳定化，压降误触与投诉</span>
+      <span class="pt">与工作台共用服务包版本，不各写一套</span>
+      <span class="gate">闸门：持续使用率与转接完成率双达标</span>
+    </div>
+
+    <div class="rl row-oap" data-line="oap"><b>开放平台</b><small>OAP</small></div>
+    <div class="rc row-oap" data-line="oap">
+      <span class="pt"><b>账户体系</b>：Key／OAuth 归属与分级授权</span>
+      <span class="pt">积分账本 + 能力目录 + 输入输出规范</span>
+      <span class="pt">Stargate 统一口径上线，历史可比性核验</span>
+      <span class="gate">闸门：一次调用可归因到人、应用、渠道</span>
+    </div>
+    <div class="rc row-oap" data-line="oap">
+      <span class="pt"><b>可接入可收款</b>：沙箱样例 + 验收用例</span>
+      <span class="pt">试付资源包／机构年包，退款对账跑通</span>
+      <span class="pt">渠道分级台账（提交—审核—复测—开放）</span>
+      <span class="gate">闸门：首笔可对账收入</span>
+    </div>
+    <div class="rc row-oap" data-line="oap">
+      <span class="pt"><b>重点合作</b>：千问授权至且慢承接，做深一条</span>
+      <span class="pt">任务中心、机构权限用量结算</span>
+      <span class="pt">披露边界清单落地（策略／持仓／调仓）</span>
+      <span class="gate">闸门：渠道带来可归因新客</span>
+    </div>
+    <div class="rc row-oap" data-line="oap">
+      <span class="pt"><b>复制入口</b>：第二入口与机构按 MCP／Skill／Agent 接入</span>
+      <span class="pt">成熟作品从实验室进 OAP 分发</span>
+      <span class="pt">按实收与续用毛益决定下一年投入</span>
+      <span class="gate">闸门：2–3 种模式走通并出单位经济</span>
+    </div>
+  </div>
+  <p class="road-note"><b>读法：</b>每格最后一行是闸门，只写可验证的结果，不写“推进中”。计划日期不作为完成依据；未取回执的事项保留原状态。</p>
+</section>
+
+<!-- ================= 05 指标 ================= -->
+<section class="section" id="metrics">
+  <div class="section-head">
+    <span class="kicker">05 / Metrics</span>
+    <h2>四层指标：别用上线数证明价值</h2>
+    <p>客户结果、业务增长、组织效率、风险护栏四层同时看。2027 的多数目标先建口径、逐季抬，Q1 出基线值，Q2 起纳入经营复盘。</p>
+  </div>
+
+  <table class="mtable">
+    <thead>
+      <tr><th>层次</th><th>顾问工作台</th><th>AI 小顾</th><th>开放平台</th><th>2027 目标方向</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="lay"><b>客户结果</b><small>RESULT</small></td>
+        <td><ul><li>服务覆盖率</li><li>报告一次质检通过率</li><li>客户满意度与回访补救率</li></ul></td>
+        <td><ul><li>需求解决率</li><li>任务完成率</li><li>持续使用率（次月／次季）</li></ul></td>
+        <td><ul><li>接入方服务完成率</li><li>能力复用率</li><li>合作方满意度</li></ul></td>
+        <td class="goal">Q1 建口径与基线，全年逐季提升；不以单点峰值代替分布</td>
+      </tr>
+      <tr>
+        <td class="lay"><b>业务增长</b><small>GROWTH</small></td>
+        <td><ul><li>首谈及时率、一讲到二讲转化</li><li>成熟批次首笔入金转化</li><li>保有与净流入贡献</li></ul></td>
+        <td><ul><li>交易转化率与入金规模</li><li>规划完成率</li><li>自然推荐与复访</li></ul></td>
+        <td><ul><li>外部 AI 新客与渠道转化</li><li>机构付费客户与续费</li><li>单客获取成本</li></ul></td>
+        <td class="goal">按来源与服务链分别复盘，不合并成一个总数</td>
+      </tr>
+      <tr>
+        <td class="lay"><b>组织效率</b><small>EFFICIENCY</small></td>
+        <td><ul><li>每 40 工时有效服务户数</li><li>准备与返工耗时</li><li>记录完整率</li></ul></td>
+        <td><ul><li>人工接管率与转接次数</li><li>单次服务成本</li><li>服务包复用率</li></ul></td>
+        <td><ul><li>接入周期（签约到上线）</li><li>单次成功调用成本</li><li>能力从产出到上架周期</li></ul></td>
+        <td class="goal">周期缩短、复用提升，用效率换扩容空间</td>
+      </tr>
+      <tr>
+        <td class="lay"><b>风险护栏</b><small>GUARDRAIL</small></td>
+        <td><ul><li>权限越界与留痕完整率</li><li>合规抽检通过率</li><li>客户投诉与撤回</li></ul></td>
+        <td><ul><li>适当性与风险确认通过率</li><li>误答与误导事件</li><li>授权撤回与注销响应</li></ul></td>
+        <td><ul><li>披露边界符合率</li><li>越权调用为零</li><li>数据删除与审计可查</li></ul></td>
+        <td class="goal">红线项按“零容忍”管理，出现即停并复盘</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ================= 06 依赖 ================= -->
+<section class="section" id="deps">
+  <div class="section-head">
+    <span class="kicker">06 / Dependencies</span>
+    <h2>真正的排期风险在别的团队</h2>
+    <p>三条线自己可控的部分不难，难的是五个外部接口。每个接口都要指定对接人与可验证交付物，否则计划只是日历。</p>
+  </div>
+
+  <div class="dep-grid">
+    <div class="dep" style="--accent:var(--orange)">
+      <div class="dh"><span class="pip"></span><b>客户事实与身份</b></div>
+      <p><b>SCRM、财富档案、客户 360、Stargate</b>：一份客户事实要能被三条线同时读。当前卡点：档案字段口径、身份授权跨端关联、看板统计范围。交付物：字段字典 v1 + 授权关系图 + 三端一致性抽检。</p>
+    </div>
+    <div class="dep" style="--accent:var(--cyan)">
+      <div class="dh"><span class="pip"></span><b>交易与办理</b></div>
+      <p><b>TP、点金、长赢、盈米宝</b>：小顾的交易闭环与工作台的交付回写都落在这里。当前卡点：T 份额与 CA 签解约维度未定、份额上架与联调流程。交付物：接口状态机 + 首扣对账样例 + 异常回执。</p>
+    </div>
+    <div class="dep" style="--accent:#a893ff">
+      <div class="dh"><span class="pip"></span><b>合规与披露</b></div>
+      <p><b>合规、法务、投研</b>：MCP 策略／持仓／调仓披露边界仍在复核。交付物：披露清单（可出／需授权／不可出）、对外材料模板、敏感节点拦截规则；新能力上线前先过这张表。</p>
+    </div>
+    <div class="dep" style="--accent:var(--amber)">
+      <div class="dh"><span class="pip"></span><b>渠道与平台</b></div>
+      <p><b>千问、荣耀、WorkBuddy、办公渠道</b>：审核节奏不完全可控。交付物：渠道分级台账（提交／审核／真机复测／开放／用量／转化），每条独立取回执，不用一条的进展替代另一条。</p>
+    </div>
+    <div class="dep" style="--accent:var(--green)">
+      <div class="dh"><span class="pip"></span><b>财务与结算</b></div>
+      <p><b>财务、商务</b>：积分、资源包、机构年包的收款与退款对账。交付物：计价单页（口径、账期、退款规则）+ 月度对账表；没有对账口径的模式不进入试付。</p>
+    </div>
+    <div class="dep" style="--accent:var(--ink-3)">
+      <div class="dh"><span class="pip"></span><b>人与组织</b></div>
+      <p><b>产品、研发、运营、售前</b>：工作台试点需要顾问时间，实验室需要专业维护人，OAP 需要售前与交付。交付物：试点顾问名单与工时承诺、维护人机制、机构交付责任矩阵。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 07 决策 ================= -->
+<section class="section" id="decisions">
+  <div class="section-head">
+    <span class="kicker">07 / Decisions</span>
+    <h2>七件必须在上半年拍板的事</h2>
+    <p>这些不是产品问题，是资源和规则问题。悬着一天，三条线就各按自己的假设往前走一天。</p>
+  </div>
+
+  <div class="dec">
+    <div class="dec-row dec-head"><div>#</div><div>要定的事</div><div>为什么现在必须定</div><div>建议时点</div></div>
+    <div class="dec-row"><div class="no">01</div><div class="q">T 份额按 CA 签解约维度的最终结论</div><div class="why">直接决定小顾交易链路与工作台交付口径，2027-01-01 新规切换不可延</div><div class="when">2026-12</div></div>
+    <div class="dec-row"><div class="no">02</div><div class="q">Lodestar 全量开放的准入标准</div><div class="why">首版已上线但范围受限；没有准入标准就无法排培训与扩容</div><div class="when">2027-01</div></div>
+    <div class="dec-row"><div class="no">03</div><div class="q">小顾 3.0 协议、全量开放与素材上线</div><div class="why">三件事各自取回执，任一未决都会拖住 4.0 立项</div><div class="when">2027-01</div></div>
+    <div class="dec-row"><div class="no">04</div><div class="q">OAP 定价与计费口径</div><div class="why">年包／资源包／积分三套并行会互相稀释，先定主模式</div><div class="when">2027-Q1</div></div>
+    <div class="dec-row"><div class="no">05</div><div class="q">机构采购的阶段定义与回款口径</div><div class="why">“已收票待款／合同准备／试用”不能算成单，需统一认定规则</div><div class="when">2027-Q1</div></div>
+    <div class="dec-row"><div class="no">06</div><div class="q">实验室维护人机制与激励</div><div class="why">没有维护人的作品不能进 OAP，否则交付成本无法估</div><div class="when">2027-Q1</div></div>
+    <div class="dec-row"><div class="no">07</div><div class="q">披露边界清单的最终版</div><div class="why">MCP 策略／持仓／调仓边界仍在复核，直接约束对外能力范围</div><div class="when">2027-Q1</div></div>
+  </div>
+</section>
+
+<!-- ================= 08 红线 ================= -->
+<section class="section" id="redlines">
+  <div class="section-head">
+    <span class="kicker">08 / Guardrails</span>
+    <h2>五条不因增长而松动的红线</h2>
+    <p>越是“AI 自动化”，越要把不可让渡的部分写死。</p>
+  </div>
+  <div class="redlines">
+    <div class="rl"><b>授权与适当性不让渡</b><span>谁可见、可调用、可发送，执行前检查，敏感节点必须人工确认。</span></div>
+    <div class="rl"><b>人工接管随时可用</b><span>任何自动流程都要能撤回、撤销、接管，并留有记录。</span></div>
+    <div class="rl"><b>AI 评分不作考核结论</b><span>成长诊断只用于培养，不直接作为晋级与淘汰依据。</span></div>
+    <div class="rl"><b>上线 ≠ 可用</b><span>没有回执、没有验收、没有口径的记录，一律不进对外材料。</span></div>
+    <div class="rl"><b>示例必须标注</b><span>演示数据、模拟场景、待复核结论在页面与话术中明确标识。</span></div>
+  </div>
+</section>
+
+<footer class="foot">
+  <h4>口径说明</h4>
+  <p>一、事实基线取 2026-12-11 的末次可读汇报，核对日 2026-12-13；未取回执的事项保留原状态，计划日期不作为完成依据。</p>
+  <p>二、本页所有指标为目标方向与管理口径建议，非承诺值；具体阈值由 Q1 口径会确认后写入经营复盘。</p>
+  <p>三、产品范围、排期与资源为规划建议，不构成已上线能力说明；对外引用前需按披露清单复核。</p>
+  <p>四、本页不含客户明细与交易指令，界面与数字示意均为演示。</p>
+  <div class="sig"><span>盈米基金 · 产品团队 / 2027 三线产品规划 v1.0</span><span>壹个内核 · 三个界面</span></div>
+</footer>
+
+<script>
+/* 滚动进度 */
+var bar=document.getElementById('progress');
+function onScroll(){
+  var h=document.documentElement;
+  var max=h.scrollHeight-h.clientHeight;
+  var p=max>0?(h.scrollTop||document.body.scrollTop)/max:0;
+  bar.style.width=(p*100).toFixed(2)+'%';
+}
+document.addEventListener('scroll',onScroll,{passive:true});
+onScroll();
+
+/* 章节高亮 */
+var links=[].slice.call(document.querySelectorAll('.toc a'));
+var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'));});
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){
+        links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id);});
+      }
+    });
+  },{rootMargin:'-45% 0px -50% 0px',threshold:0});
+  secs.forEach(function(s){if(s)io.observe(s);});
+}
+
+/* 路线图筛选 */
+var btns=[].slice.call(document.querySelectorAll('.filter button'));
+btns.forEach(function(b){
+  b.addEventListener('click',function(){
+    btns.forEach(function(x){x.classList.remove('on');});
+    b.classList.add('on');
+    var f=b.getAttribute('data-f');
+    [].slice.call(document.querySelectorAll('[data-line]')).forEach(function(el){
+      var on=(f==='all'||el.getAttribute('data-line')===f);
+      el.classList.toggle('dim',!on);
+    });
+  });
+});
+</script>
+</body>
+</html>
