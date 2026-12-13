@@ -107,7 +107,7 @@ a{color:inherit}
 
 /* ============ 基线卡 ============ */
 .base-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.base{position:relative;background:linear-gradient(180deg,var(--panel-2),var(--panel));border:1px solid var(--line);
+.base{position:relative;display:flex;flex-direction:column;background:linear-gradient(180deg,var(--panel-2),var(--panel));border:1px solid var(--line);
   border-radius:var(--r);padding:24px 22px 20px;overflow:hidden}
 .base::before{content:"";position:absolute;left:0;top:0;width:100%;height:2px;background:var(--accent,var(--orange));opacity:.85}
 .base .bh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px}
@@ -118,7 +118,7 @@ a{color:inherit}
 .base li{display:grid;grid-template-columns:14px 1fr;gap:9px;font-size:13.4px;line-height:1.62;color:var(--ink-2)}
 .base li b{color:var(--ink);font-weight:600}
 .base li .sq{margin-top:7px;width:6px;height:6px;border-radius:2px;background:var(--accent);opacity:.8}
-.base .foot{margin-top:18px;padding-top:14px;border-top:1px dashed var(--line);font-family:var(--mono);font-size:11px;color:var(--ink-4);letter-spacing:.02em}
+.base .bfoot{margin-top:auto;padding:14px 0 0;border-top:1px dashed var(--line);font-family:var(--mono);font-size:11px;color:var(--ink-4);letter-spacing:.02em}
 
 .gap-bar{margin-top:18px;display:grid;grid-template-columns:auto 1fr;gap:0;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:rgba(232,97,94,.05)}
 .gap-bar .gh{padding:16px 20px;background:rgba(232,97,94,.08);border-right:1px solid var(--line);font-size:12.5px;font-weight:650;color:#ef9593;display:flex;align-items:center;line-height:1.5;min-width:150px}
@@ -139,7 +139,7 @@ a{color:inherit}
 .core span{font-size:12.5px;line-height:1.5;color:#ffcdb4;letter-spacing:.04em}
 .core b{display:block;font-size:15px;color:#fff;font-weight:700;margin-bottom:3px}
 .node{position:absolute;z-index:3;padding:9px 13px;border-radius:10px;font-size:12.5px;line-height:1.35;
-  background:rgba(255,255,255,.05);border:1px solid var(--line-2);backdrop-filter:blur(6px);white-space:nowrap}
+  background:#12141d;border:1px solid var(--line-2);white-space:nowrap}
 .node b{display:block;font-size:13.5px;font-weight:650}
 .node small{color:var(--ink-3);font-size:11px}
 .node.n1{top:2%;left:50%;transform:translateX(-50%);border-color:rgba(255,106,43,.38)}
@@ -265,6 +265,7 @@ a{color:inherit}
 }
 @media (max-width:600px){
   .hero{padding-top:56px}
+  .hero h1{font-size:33px;line-height:1.16}
   .hero::after,.hero::before{display:none}
   .section{padding:56px 18px 6px}
   .hero-nums{grid-template-columns:1fr 1fr}
@@ -292,10 +293,10 @@ a{color:inherit}
     <span>周期 <b>2027 Q1–Q4</b></span>
   </div>
   <div class="hero-nums">
-    <div class="o"><span class="n">3</span><span class="l">条产品线，一套客户主线</span></div>
-    <div class="v"><span class="n">9</span><span class="l">场关键战役，每季必须验收</span></div>
-    <div class="c"><span class="n">4</span><span class="l">层指标：结果、增长、效率、护栏</span></div>
-    <div><span class="n">7</span><span class="l">项待拍板决策，决定全年节奏</span></div>
+    <div class="o"><span class="n">3</span><span class="l">条产品线，一套内核</span></div>
+    <div class="v"><span class="n">9</span><span class="l">场战役，按季验收</span></div>
+    <div class="c"><span class="n">4</span><span class="l">层指标同时看</span></div>
+    <div><span class="n">7</span><span class="l">项决策待拍板</span></div>
   </div>
 </header>
 
@@ -330,7 +331,7 @@ a{color:inherit}
         <li><span class="sq"></span><span><b>范围有限</b>：开放给已授权人员与小范围顾问体验，不等于全量开放；角色权限仍在完善。</span></li>
         <li><span class="sq"></span><span><b>下一步</b>：12-14 当周安排内测培训，VIP 顾问试用与一线反馈待闭环。</span></li>
       </ul>
-      <div class="foot">证据 2026-12-11 · 核对 2026-12-13</div>
+      <div class="bfoot">证据 2026-12-11 · 核对 2026-12-13</div>
     </article>
 
     <article class="base" style="--accent:var(--cyan)">
@@ -341,7 +342,7 @@ a{color:inherit}
         <li><span class="sq"></span><span><b>3.0 收口未完成</b>：加密服务阻塞已解决、协议待签；策略表达素材库仍在测试环境验证。</span></li>
         <li><span class="sq"></span><span><b>4.0 还在方案期</b>：已收集慧客通客户数据维度，先定义“对外能讲清的成果”再定方案。</span></li>
       </ul>
-      <div class="foot">证据 2026-12-02 / 12-04 / 12-08</div>
+      <div class="bfoot">证据 2026-12-02 / 12-04 / 12-08</div>
     </article>
 
     <article class="base" style="--accent:#a893ff">
@@ -352,7 +353,7 @@ a{color:inherit}
         <li><span class="sq"></span><span><b>计量刚起步</b>：Stargate 看板已剔除小顾流量、统一官网与动态报告口径，测试验证完成、待审查上线。</span></li>
         <li><span class="sq"></span><span><b>收入未闭环</b>：机构采购分“已收票待款／合同准备／试用”三段记录，暂无到账或签约日期。</span></li>
       </ul>
-      <div class="foot">证据 2026-12-11 · 核对 2026-12-13</div>
+      <div class="bfoot">证据 2026-12-11 · 核对 2026-12-13</div>
     </article>
   </div>
 
