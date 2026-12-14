@@ -110,7 +110,7 @@
       ],
       "call_count": 2,
       "execution_mode": "Codex同名本地Skill业务执行 + 本轮官方OAuth公共MCP",
-      "scope_note": "local Skill execution is distinct from cloud package load and client native route ",
+      "scope_note": "local Skill execution is distinct from cloud package load and client native route  本轮为本地Skill实际执行；云端包入口连续3次HTTP403后熔断，其余7项未逐项加载，不能称10项均独立失败或云端已跑通；豆包/WorkBuddy/千问原生路由未由本地结果证明。",
       "tested_at": "2026-12-14T09:53:22.481191+08:00",
       "fix": null,
       "artifacts": [
@@ -139,7 +139,9 @@
       ],
       "last_known_status": "fail",
       "last_tested_at": "2026-11-28T16:01:00.609482+08:00",
-      "business_call_executed": true
+      "business_call_executed": true,
+      "cloud_skill_status": "blocked_provider_after_three_403",
+      "local_skill_status": "fail"
     },
     {
       "question_id": "Q001-2",
@@ -211,7 +213,7 @@
       ],
       "call_count": 4,
       "execution_mode": "Codex同名本地Skill业务执行 + 本轮官方OAuth公共MCP",
-      "scope_note": "local Skill execution is distinct from cloud package load and client native route ",
+      "scope_note": "local Skill execution is distinct from cloud package load and client native route  本轮为本地Skill实际执行；云端包入口连续3次HTTP403后熔断，其余7项未逐项加载，不能称10项均独立失败或云端已跑通；豆包/WorkBuddy/千问原生路由未由本地结果证明。",
       "tested_at": "2026-12-14T09:53:22.482814+08:00",
       "fix": null,
       "artifacts": [
@@ -242,7 +244,9 @@
       ],
       "last_known_status": "partial",
       "last_tested_at": "2026-11-28T16:01:00.611194+08:00",
-      "business_call_executed": true
+      "business_call_executed": true,
+      "cloud_skill_status": "blocked_provider_after_three_403",
+      "local_skill_status": "partial"
     },
     {
       "question_id": "Q001-3",
@@ -311,7 +315,7 @@
       ],
       "call_count": 2,
       "execution_mode": "Codex同名本地Skill业务执行 + 本轮官方OAuth公共MCP",
-      "scope_note": "local Skill execution is distinct from cloud package load and client native route ",
+      "scope_note": "local Skill execution is distinct from cloud package load and client native route  本轮为本地Skill实际执行；云端包入口连续3次HTTP403后熔断，其余7项未逐项加载，不能称10项均独立失败或云端已跑通；豆包/WorkBuddy/千问原生路由未由本地结果证明。",
       "tested_at": "2026-12-14T09:53:22.484304+08:00",
       "fix": null,
       "artifacts": [
@@ -340,7 +344,9 @@
       ],
       "last_known_status": "pass",
       "last_tested_at": "2026-11-28T16:01:00.613073+08:00",
-      "business_call_executed": true
+      "business_call_executed": true,
+      "cloud_skill_status": "blocked_provider_after_three_403",
+      "local_skill_status": "pass"
     },
     {
       "question_id": "Q002-1",
@@ -408,7 +414,7 @@
       ],
       "call_count": 1,
       "execution_mode": "Codex同名本地Skill业务执行 + 本轮官方OAuth公共MCP",
-      "scope_note": "local Skill execution is distinct from cloud package load and client native route ",
+      "scope_note": "local Skill execution is distinct from cloud package load and client native route  本轮为本地Skill实际执行；云端包入口连续3次HTTP403后熔断，其余7项未逐项加载，不能称10项均独立失败或云端已跑通；豆包/WorkBuddy/千问原生路由未由本地结果证明。",
       "tested_at": "2026-12-14T09:53:22.488731+08:00",
       "fix": null,
       "artifacts": [
@@ -436,7 +442,9 @@
       ],
       "last_known_status": "pass",
       "last_tested_at": "2026-11-28T15:51:51.544949+08:00",
-      "business_call_executed": true
+      "business_call_executed": true,
+      "cloud_skill_status": "blocked_provider_after_three_403",
+      "local_skill_status": "pass"
     },
     {
       "question_id": "Q002-2",
@@ -493,7 +501,7 @@
       ],
       "call_count": 0,
       "execution_mode": "Codex同名本地Skill业务执行 + 本轮官方OAuth公共MCP",
-      "scope_note": "local Skill execution is distinct from cloud package load and client native route ",
+      "scope_note": "local Skill execution is distinct from cloud package load and client native route  本轮为本地Skill实际执行；云端包入口连续3次HTTP403后熔断，其余7项未逐项加载，不能称10项均独立失败或云端已跑通；豆包/WorkBuddy/千问原生路由未由本地结果证明。",
       "tested_at": "2026-12-14T09:53:22.490155+08:00",
       "fix": null,
       "artifacts": [
@@ -520,7 +528,9 @@
       ],
       "last_known_status": "pass",
       "last_tested_at": "2026-11-28T15:51:51.545456+08:00",
-      "business_call_executed": true
+      "business_call_executed": true,
+      "cloud_skill_status": "blocked_provider_after_three_403",
+      "local_skill_status": "pass"
     },
     {
       "question_id": "Q002-3",
@@ -573,7 +583,7 @@
       ],
       "call_count": 0,
       "execution_mode": "Codex同名本地Skill业务执行 + 本轮官方OAuth公共MCP",
-      "scope_note": "local Skill execution is distinct from cloud package load and client native route ",
+      "scope_note": "local Skill execution is distinct from cloud package load and client native route  本轮为本地Skill实际执行；云端包入口连续3次HTTP403后熔断，其余7项未逐项加载，不能称10项均独立失败或云端已跑通；豆包/WorkBuddy/千问原生路由未由本地结果证明。",
       "tested_at": "2026-12-14T09:53:22.491471+08:00",
       "fix": null,
       "artifacts": [
@@ -600,7 +610,9 @@
       ],
       "last_known_status": "pass",
       "last_tested_at": "2026-11-28T15:51:51.546025+08:00",
-      "business_call_executed": true
+      "business_call_executed": true,
+      "cloud_skill_status": "blocked_provider_after_three_403",
+      "local_skill_status": "pass"
     },
     {
       "question_id": "Q003-1",
@@ -678,7 +690,7 @@
       ],
       "call_count": 5,
       "execution_mode": "Codex同名本地Skill业务执行 + 本轮官方OAuth公共MCP",
-      "scope_note": "local Skill execution is distinct from cloud package load and client native route ",
+      "scope_note": "local Skill execution is distinct from cloud package load and client native route  本轮为本地Skill实际执行；云端包入口连续3次HTTP403后熔断，其余7项未逐项加载，不能称10项均独立失败或云端已跑通；豆包/WorkBuddy/千问原生路由未由本地结果证明。",
       "tested_at": "2026-12-14T09:53:22.494451+08:00",
       "fix": null,
       "artifacts": [
@@ -710,7 +722,9 @@
       ],
       "last_known_status": "pass",
       "last_tested_at": "2026-11-28T16:01:00.614341+08:00",
-      "business_call_executed": true
+      "business_call_executed": true,
+      "cloud_skill_status": "blocked_provider_after_three_403",
+      "local_skill_status": "partial"
     },
     {
       "question_id": "Q003-2",
@@ -767,7 +781,7 @@
       ],
       "call_count": 0,
       "execution_mode": "Codex同名本地Skill业务执行 + 本轮官方OAuth公共MCP",
-      "scope_note": "local Skill execution is distinct from cloud package load and client native route ",
+      "scope_note": "local Skill execution is distinct from cloud package load and client native route  本轮为本地Skill实际执行；云端包入口连续3次HTTP403后熔断，其余7项未逐项加载，不能称10项均独立失败或云端已跑通；豆包/WorkBuddy/千问原生路由未由本地结果证明。",
       "tested_at": "2026-12-14T09:53:22.493211+08:00",
       "fix": null,
       "artifacts": [
@@ -794,7 +808,9 @@
       ],
       "last_known_status": "pass",
       "last_tested_at": "2026-11-28T15:51:51.547633+08:00",
-      "business_call_executed": true
+      "business_call_executed": true,
+      "cloud_skill_status": "blocked_provider_after_three_403",
+      "local_skill_status": "pass"
     },
     {
       "question_id": "Q003-3",
@@ -860,7 +876,7 @@
       ],
       "call_count": 3,
       "execution_mode": "Codex同名本地Skill业务执行 + 本轮官方OAuth公共MCP",
-      "scope_note": "local Skill execution is distinct from cloud package load and client native route ",
+      "scope_note": "local Skill execution is distinct from cloud package load and client native route  本轮为本地Skill实际执行；云端包入口连续3次HTTP403后熔断，其余7项未逐项加载，不能称10项均独立失败或云端已跑通；豆包/WorkBuddy/千问原生路由未由本地结果证明。",
       "tested_at": "2026-12-14T09:53:22.496268+08:00",
       "fix": null,
       "artifacts": [
@@ -890,7 +906,9 @@
       ],
       "last_known_status": "partial",
       "last_tested_at": "2026-11-28T16:01:00.615445+08:00",
-      "business_call_executed": true
+      "business_call_executed": true,
+      "cloud_skill_status": "blocked_provider_after_three_403",
+      "local_skill_status": "partial"
     },
     {
       "question_id": "Q004-1",
@@ -978,7 +996,7 @@
       ],
       "call_count": 3,
       "execution_mode": "Codex同名本地Skill业务执行 + 本轮官方OAuth公共MCP",
-      "scope_note": "local Skill execution is distinct from cloud package load and client native route ",
+      "scope_note": "local Skill execution is distinct from cloud package load and client native route  本轮为本地Skill实际执行；云端包入口连续3次HTTP403后熔断，其余7项未逐项加载，不能称10项均独立失败或云端已跑通；豆包/WorkBuddy/千问原生路由未由本地结果证明。",
       "tested_at": "2026-12-14T09:53:22.498005+08:00",
       "fix": null,
       "artifacts": [
@@ -1008,7 +1026,9 @@
       ],
       "last_known_status": "pass",
       "last_tested_at": "2026-11-28T16:01:00.616866+08:00",
-      "business_call_executed": true
+      "business_call_executed": true,
+      "cloud_skill_status": "blocked_provider_after_three_403",
+      "local_skill_status": "pass"
     },
     {
       "question_id": "Q004-2",
@@ -1061,7 +1081,7 @@
       ],
       "call_count": 0,
       "execution_mode": "Codex同名本地Skill业务执行 + 本轮官方OAuth公共MCP",
-      "scope_note": "local Skill execution is distinct from cloud package load and client native route ",
+      "scope_note": "local Skill execution is distinct from cloud package load and client native route  本轮为本地Skill实际执行；云端包入口连续3次HTTP403后熔断，其余7项未逐项加载，不能称10项均独立失败或云端已跑通；豆包/WorkBuddy/千问原生路由未由本地结果证明。",
       "tested_at": "2026-12-14T09:53:22.644968+08:00",
       "fix": null,
       "artifacts": [
@@ -1088,7 +1108,9 @@
       ],
       "last_known_status": "pass",
       "last_tested_at": "2026-11-28T15:51:51.721506+08:00",
-      "business_call_executed": true
+      "business_call_executed": true,
+      "cloud_skill_status": "blocked_provider_after_three_403",
+      "local_skill_status": "pass"
     },
     {
       "question_id": "Q004-3",
@@ -1159,7 +1181,7 @@
       ],
       "call_count": 1,
       "execution_mode": "Codex同名本地Skill业务执行 + 本轮官方OAuth公共MCP",
-      "scope_note": "local Skill execution is distinct from cloud package load and client native route ",
+      "scope_note": "local Skill execution is distinct from cloud package load and client native route  本轮为本地Skill实际执行；云端包入口连续3次HTTP403后熔断，其余7项未逐项加载，不能称10项均独立失败或云端已跑通；豆包/WorkBuddy/千问原生路由未由本地结果证明。",
       "tested_at": "2026-12-14T09:53:22.646510+08:00",
       "fix": null,
       "artifacts": [
@@ -1187,7 +1209,9 @@
       ],
       "last_known_status": "pass",
       "last_tested_at": "2026-11-28T15:51:51.723659+08:00",
-      "business_call_executed": true
+      "business_call_executed": true,
+      "cloud_skill_status": "blocked_provider_after_three_403",
+      "local_skill_status": "pass"
     },
     {
       "question_id": "Q005-1",
@@ -1283,7 +1307,7 @@
       ],
       "call_count": 8,
       "execution_mode": "Codex同名本地Skill业务执行 + 本轮官方OAuth公共MCP",
-      "scope_note": "local Skill execution is distinct from cloud package load and client native route ",
+      "scope_note": "local Skill execution is distinct from cloud package load and client native route  本轮为本地Skill实际执行；云端包入口连续3次HTTP403后熔断，其余7项未逐项加载，不能称10项均独立失败或云端已跑通；豆包/WorkBuddy/千问原生路由未由本地结果证明。",
       "tested_at": "2026-12-14T09:53:22.648132+08:00",
       "fix": null,
       "artifacts": [
@@ -1318,7 +1342,9 @@
       ],
       "last_known_status": "partial",
       "last_tested_at": "2026-11-28T16:01:00.619096+08:00",
-      "business_call_executed": true
+      "business_call_executed": true,
+      "cloud_skill_status": "blocked_provider_after_three_403",
+      "local_skill_status": "partial"
     },
     {
       "question_id": "Q005-2",
@@ -1396,7 +1422,7 @@
       ],
       "call_count": 5,
       "execution_mode": "Codex同名本地Skill业务执行 + 本轮官方OAuth公共MCP",
-      "scope_note": "local Skill execution is distinct from cloud package load and client native route ",
+      "scope_note": "local Skill execution is distinct from cloud package load and client native route  本轮为本地Skill实际执行；云端包入口连续3次HTTP403后熔断，其余7项未逐项加载，不能称10项均独立失败或云端已跑通；豆包/WorkBuddy/千问原生路由未由本地结果证明。",
       "tested_at": "2026-12-14T09:53:22.649811+08:00",
       "fix": null,
       "artifacts": [
@@ -1428,7 +1454,9 @@
       ],
       "last_known_status": "partial",
       "last_tested_at": "2026-11-28T16:01:00.620255+08:00",
-      "business_call_executed": true
+      "business_call_executed": true,
+      "cloud_skill_status": "blocked_provider_after_three_403",
+      "local_skill_status": "partial"
     },
     {
       "question_id": "Q005-3",
@@ -1494,7 +1522,7 @@
       ],
       "call_count": 3,
       "execution_mode": "Codex同名本地Skill业务执行 + 本轮官方OAuth公共MCP",
-      "scope_note": "local Skill execution is distinct from cloud package load and client native route ",
+      "scope_note": "local Skill execution is distinct from cloud package load and client native route  本轮为本地Skill实际执行；云端包入口连续3次HTTP403后熔断，其余7项未逐项加载，不能称10项均独立失败或云端已跑通；豆包/WorkBuddy/千问原生路由未由本地结果证明。",
       "tested_at": "2026-12-14T09:53:22.651119+08:00",
       "fix": null,
       "artifacts": [
@@ -1524,7 +1552,9 @@
       ],
       "last_known_status": "partial",
       "last_tested_at": "2026-11-28T16:01:00.622025+08:00",
-      "business_call_executed": true
+      "business_call_executed": true,
+      "cloud_skill_status": "blocked_provider_after_three_403",
+      "local_skill_status": "partial"
     },
     {
       "question_id": "Q006-1",
@@ -1584,7 +1614,7 @@
       ],
       "call_count": 2,
       "execution_mode": "Codex同名本地Skill业务执行 + 本轮官方OAuth公共MCP",
-      "scope_note": "local Skill execution is distinct from cloud package load and client native route ",
+      "scope_note": "local Skill execution is distinct from cloud package load and client native route  本轮为本地Skill实际执行；云端包入口连续3次HTTP403后熔断，其余7项未逐项加载，不能称10项均独立失败或云端已跑通；豆包/WorkBuddy/千问原生路由未由本地结果证明。",
       "tested_at": "2026-12-14T09:53:22.652539+08:00",
       "fix": null,
       "artifacts": [
@@ -1613,7 +1643,9 @@
       ],
       "last_known_status": "partial",
       "last_tested_at": "2026-11-28T16:01:00.623141+08:00",
-      "business_call_executed": true
+      "business_call_executed": true,
+      "cloud_skill_status": "blocked_provider_after_three_403",
+      "local_skill_status": "partial"
     },
     {
       "question_id": "Q006-2",
@@ -1673,7 +1705,7 @@
       ],
       "call_count": 2,
       "execution_mode": "Codex同名本地Skill业务执行 + 本轮官方OAuth公共MCP",
-      "scope_note": "local Skill execution is distinct from cloud package load and client native route ",
+      "scope_note": "local Skill execution is distinct from cloud package load and client native route  本轮为本地Skill实际执行；云端包入口连续3次HTTP403后熔断，其余7项未逐项加载，不能称10项均独立失败或云端已跑通；豆包/WorkBuddy/千问原生路由未由本地结果证明。",
       "tested_at": "2026-12-14T09:53:22.654044+08:00",
       "fix": null,
       "artifacts": [
@@ -1702,7 +1734,9 @@
       ],
       "last_known_status": "partial",
       "last_tested_at": "2026-11-28T16:01:00.624451+08:00",
-      "business_call_executed": true
+      "business_call_executed": true,
+      "cloud_skill_status": "blocked_provider_after_three_403",
+      "local_skill_status": "partial"
     },
     {
       "question_id": "Q006-3",
@@ -1757,7 +1791,7 @@
       ],
       "call_count": 2,
       "execution_mode": "Codex同名本地Skill业务执行 + 本轮官方OAuth公共MCP",
-      "scope_note": "local Skill execution is distinct from cloud package load and client native route ",
+      "scope_note": "local Skill execution is distinct from cloud package load and client native route  本轮为本地Skill实际执行；云端包入口连续3次HTTP403后熔断，其余7项未逐项加载，不能称10项均独立失败或云端已跑通；豆包/WorkBuddy/千问原生路由未由本地结果证明。",
       "tested_at": "2026-12-14T09:53:22.655226+08:00",
       "fix": null,
       "artifacts": [
@@ -1786,7 +1820,9 @@
       ],
       "last_known_status": "partial",
       "last_tested_at": "2026-11-28T16:01:00.625441+08:00",
-      "business_call_executed": true
+      "business_call_executed": true,
+      "cloud_skill_status": "blocked_provider_after_three_403",
+      "local_skill_status": "partial"
     },
     {
       "question_id": "Q007-1",
@@ -1869,7 +1905,7 @@
       ],
       "call_count": 4,
       "execution_mode": "Codex同名本地Skill业务执行 + 本轮官方OAuth公共MCP",
-      "scope_note": "local Skill execution is distinct from cloud package load and client native route ",
+      "scope_note": "local Skill execution is distinct from cloud package load and client native route  本轮为本地Skill实际执行；云端包入口连续3次HTTP403后熔断，其余7项未逐项加载，不能称10项均独立失败或云端已跑通；豆包/WorkBuddy/千问原生路由未由本地结果证明。",
       "tested_at": "2026-12-14T09:53:22.656590+08:00",
       "fix": null,
       "artifacts": [
@@ -1901,7 +1937,9 @@
       ],
       "last_known_status": "partial",
       "last_tested_at": "2026-11-28T16:01:00.627090+08:00",
-      "business_call_executed": true
+      "business_call_executed": true,
+      "cloud_skill_status": "blocked_provider_after_three_403",
+      "local_skill_status": "partial"
     },
     {
       "question_id": "Q007-2",
@@ -1971,7 +2009,7 @@
       ],
       "call_count": 3,
       "execution_mode": "Codex同名本地Skill业务执行 + 本轮官方OAuth公共MCP",
-      "scope_note": "local Skill execution is distinct from cloud package load and client native route ",
+      "scope_note": "local Skill execution is distinct from cloud package load and client native route  本轮为本地Skill实际执行；云端包入口连续3次HTTP403后熔断，其余7项未逐项加载，不能称10项均独立失败或云端已跑通；豆包/WorkBuddy/千问原生路由未由本地结果证明。",
       "tested_at": "2026-12-14T09:53:22.658952+08:00",
       "fix": null,
       "artifacts": [
@@ -2001,7 +2039,9 @@
       ],
       "last_known_status": "partial",
       "last_tested_at": "2026-11-28T16:01:00.628658+08:00",
-      "business_call_executed": true
+      "business_call_executed": true,
+      "cloud_skill_status": "blocked_provider_after_three_403",
+      "local_skill_status": "partial"
     },
     {
       "question_id": "Q007-3",
@@ -2066,7 +2106,7 @@
       ],
       "call_count": 2,
       "execution_mode": "Codex同名本地Skill业务执行 + 本轮官方OAuth公共MCP",
-      "scope_note": "local Skill execution is distinct from cloud package load and client native route ",
+      "scope_note": "local Skill execution is distinct from cloud package load and client native route  本轮为本地Skill实际执行；云端包入口连续3次HTTP403后熔断，其余7项未逐项加载，不能称10项均独立失败或云端已跑通；豆包/WorkBuddy/千问原生路由未由本地结果证明。",
       "tested_at": "2026-12-14T09:53:22.660214+08:00",
       "fix": null,
       "artifacts": [
@@ -2095,7 +2135,9 @@
       ],
       "last_known_status": "partial",
       "last_tested_at": "2026-11-28T16:01:00.629582+08:00",
-      "business_call_executed": true
+      "business_call_executed": true,
+      "cloud_skill_status": "blocked_provider_after_three_403",
+      "local_skill_status": "partial"
     },
     {
       "question_id": "Q008-1",
@@ -2144,7 +2186,7 @@
       ],
       "call_count": 1,
       "execution_mode": "Codex同名本地Skill业务执行 + 本轮官方OAuth公共MCP",
-      "scope_note": "local Skill execution is distinct from cloud package load and client native route ",
+      "scope_note": "local Skill execution is distinct from cloud package load and client native route  本轮为本地Skill实际执行；云端包入口连续3次HTTP403后熔断，其余7项未逐项加载，不能称10项均独立失败或云端已跑通；豆包/WorkBuddy/千问原生路由未由本地结果证明。",
       "tested_at": "2026-12-14T09:53:22.661534+08:00",
       "fix": null,
       "artifacts": [
@@ -2172,7 +2214,9 @@
       ],
       "last_known_status": "partial",
       "last_tested_at": "2026-11-28T16:01:00.630623+08:00",
-      "business_call_executed": true
+      "business_call_executed": true,
+      "cloud_skill_status": "blocked_provider_after_three_403",
+      "local_skill_status": "partial"
     },
     {
       "question_id": "Q008-2",
@@ -2251,7 +2295,7 @@
       ],
       "call_count": 6,
       "execution_mode": "Codex同名本地Skill业务执行 + 本轮官方OAuth公共MCP",
-      "scope_note": "local Skill execution is distinct from cloud package load and client native route ",
+      "scope_note": "local Skill execution is distinct from cloud package load and client native route  本轮为本地Skill实际执行；云端包入口连续3次HTTP403后熔断，其余7项未逐项加载，不能称10项均独立失败或云端已跑通；豆包/WorkBuddy/千问原生路由未由本地结果证明。",
       "tested_at": "2026-12-14T09:53:22.662971+08:00",
       "fix": null,
       "artifacts": [
@@ -2284,7 +2328,9 @@
       ],
       "last_known_status": "partial",
       "last_tested_at": "2026-11-28T16:01:00.631977+08:00",
-      "business_call_executed": true
+      "business_call_executed": true,
+      "cloud_skill_status": "blocked_provider_after_three_403",
+      "local_skill_status": "partial"
     },
     {
       "question_id": "Q008-3",
@@ -2351,7 +2397,7 @@
       ],
       "call_count": 4,
       "execution_mode": "Codex同名本地Skill业务执行 + 本轮官方OAuth公共MCP",
-      "scope_note": "local Skill execution is distinct from cloud package load and client native route ",
+      "scope_note": "local Skill execution is distinct from cloud package load and client native route  本轮为本地Skill实际执行；云端包入口连续3次HTTP403后熔断，其余7项未逐项加载，不能称10项均独立失败或云端已跑通；豆包/WorkBuddy/千问原生路由未由本地结果证明。",
       "tested_at": "2026-12-14T09:53:22.664188+08:00",
       "fix": null,
       "artifacts": [
@@ -2382,7 +2428,9 @@
       ],
       "last_known_status": "partial",
       "last_tested_at": "2026-11-28T16:01:00.632913+08:00",
-      "business_call_executed": true
+      "business_call_executed": true,
+      "cloud_skill_status": "blocked_provider_after_three_403",
+      "local_skill_status": "partial"
     },
     {
       "question_id": "Q009-1",
@@ -2444,7 +2492,7 @@
       ],
       "call_count": 0,
       "execution_mode": "Codex同名本地Skill业务执行 + 本轮官方OAuth公共MCP",
-      "scope_note": "local Skill execution is distinct from cloud package load and client native route ",
+      "scope_note": "local Skill execution is distinct from cloud package load and client native route  本轮为本地Skill实际执行；云端包入口连续3次HTTP403后熔断，其余7项未逐项加载，不能称10项均独立失败或云端已跑通；豆包/WorkBuddy/千问原生路由未由本地结果证明。",
       "tested_at": "2026-12-14T09:53:22.669560+08:00",
       "fix": null,
       "artifacts": [
@@ -2471,7 +2519,9 @@
       ],
       "last_known_status": "pass",
       "last_tested_at": "2026-11-28T15:51:51.724453+08:00",
-      "business_call_executed": true
+      "business_call_executed": true,
+      "cloud_skill_status": "blocked_provider_after_three_403",
+      "local_skill_status": "pass"
     },
     {
       "question_id": "Q009-2",
@@ -2536,7 +2586,7 @@
       ],
       "call_count": 2,
       "execution_mode": "Codex同名本地Skill业务执行 + 本轮官方OAuth公共MCP",
-      "scope_note": "local Skill execution is distinct from cloud package load and client native route ",
+      "scope_note": "local Skill execution is distinct from cloud package load and client native route  本轮为本地Skill实际执行；云端包入口连续3次HTTP403后熔断，其余7项未逐项加载，不能称10项均独立失败或云端已跑通；豆包/WorkBuddy/千问原生路由未由本地结果证明。",
       "tested_at": "2026-12-14T09:53:22.671580+08:00",
       "fix": null,
       "artifacts": [
@@ -2565,7 +2615,9 @@
       ],
       "last_known_status": "pass",
       "last_tested_at": "2026-11-28T16:01:00.633585+08:00",
-      "business_call_executed": true
+      "business_call_executed": true,
+      "cloud_skill_status": "blocked_provider_after_three_403",
+      "local_skill_status": "pass"
     },
     {
       "question_id": "Q009-3",
@@ -2618,7 +2670,7 @@
       ],
       "call_count": 0,
       "execution_mode": "Codex同名本地Skill业务执行 + 本轮官方OAuth公共MCP",
-      "scope_note": "local Skill execution is distinct from cloud package load and client native route ",
+      "scope_note": "local Skill execution is distinct from cloud package load and client native route  本轮为本地Skill实际执行；云端包入口连续3次HTTP403后熔断，其余7项未逐项加载，不能称10项均独立失败或云端已跑通；豆包/WorkBuddy/千问原生路由未由本地结果证明。",
       "tested_at": "2026-12-14T09:53:22.673042+08:00",
       "fix": null,
       "artifacts": [
@@ -2645,7 +2697,9 @@
       ],
       "last_known_status": "pass",
       "last_tested_at": "2026-11-28T15:51:51.725302+08:00",
-      "business_call_executed": true
+      "business_call_executed": true,
+      "cloud_skill_status": "blocked_provider_after_three_403",
+      "local_skill_status": "pass"
     },
     {
       "question_id": "Q010-1",
@@ -2711,7 +2765,7 @@
       ],
       "call_count": 3,
       "execution_mode": "Codex同名本地Skill业务执行 + 本轮官方OAuth公共MCP",
-      "scope_note": "local Skill execution is distinct from cloud package load and client native route ",
+      "scope_note": "local Skill execution is distinct from cloud package load and client native route  本轮为本地Skill实际执行；云端包入口连续3次HTTP403后熔断，其余7项未逐项加载，不能称10项均独立失败或云端已跑通；豆包/WorkBuddy/千问原生路由未由本地结果证明。",
       "tested_at": "2026-12-14T09:53:22.674280+08:00",
       "fix": null,
       "artifacts": [
@@ -2741,7 +2795,9 @@
       ],
       "last_known_status": "partial",
       "last_tested_at": "2026-11-28T16:01:00.635200+08:00",
-      "business_call_executed": true
+      "business_call_executed": true,
+      "cloud_skill_status": "blocked_provider_after_three_403",
+      "local_skill_status": "partial"
     },
     {
       "question_id": "Q010-2",
@@ -2819,7 +2875,7 @@
       ],
       "call_count": 5,
       "execution_mode": "Codex同名本地Skill业务执行 + 本轮官方OAuth公共MCP",
-      "scope_note": "local Skill execution is distinct from cloud package load and client native route ",
+      "scope_note": "local Skill execution is distinct from cloud package load and client native route  本轮为本地Skill实际执行；云端包入口连续3次HTTP403后熔断，其余7项未逐项加载，不能称10项均独立失败或云端已跑通；豆包/WorkBuddy/千问原生路由未由本地结果证明。",
       "tested_at": "2026-12-14T09:53:22.675471+08:00",
       "fix": null,
       "artifacts": [
@@ -2851,7 +2907,9 @@
       ],
       "last_known_status": "partial",
       "last_tested_at": "2026-11-28T16:01:00.636548+08:00",
-      "business_call_executed": true
+      "business_call_executed": true,
+      "cloud_skill_status": "blocked_provider_after_three_403",
+      "local_skill_status": "partial"
     },
     {
       "question_id": "Q010-3",
@@ -2917,7 +2975,7 @@
       ],
       "call_count": 3,
       "execution_mode": "Codex同名本地Skill业务执行 + 本轮官方OAuth公共MCP",
-      "scope_note": "local Skill execution is distinct from cloud package load and client native route ",
+      "scope_note": "local Skill execution is distinct from cloud package load and client native route  本轮为本地Skill实际执行；云端包入口连续3次HTTP403后熔断，其余7项未逐项加载，不能称10项均独立失败或云端已跑通；豆包/WorkBuddy/千问原生路由未由本地结果证明。",
       "tested_at": "2026-12-14T09:53:22.676702+08:00",
       "fix": null,
       "artifacts": [
@@ -2947,7 +3005,9 @@
       ],
       "last_known_status": "partial",
       "last_tested_at": "2026-11-28T16:01:00.638342+08:00",
-      "business_call_executed": true
+      "business_call_executed": true,
+      "cloud_skill_status": "blocked_provider_after_three_403",
+      "local_skill_status": "partial"
     },
     {
       "question_id": "Q011-1",
@@ -23923,7 +23983,7 @@
       "validation": "本轮实际生成并下载核验；2026-12-14"
     }
   ],
-  "execution_scope_note": "本轮原题、修订、只读MCP、本地Skill、云端入口和原生Agent分别登记。WorkBuddy登录前置阻塞不视为工具业务失败。",
+  "execution_scope_note": "30条Skills为本地业务执行，云端包入口本轮连续3次HTTP403后熔断，其余7项未逐项加载；AI小顾3题已原生实际执行，2部分/1失败。WorkBuddy15题停在登录前置，另5题因策略简称歧义受阻。",
   "comparison": {
     "previous_test_date": "2026-11-28",
     "changes": [
