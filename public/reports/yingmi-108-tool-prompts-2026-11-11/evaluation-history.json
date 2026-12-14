@@ -14,6 +14,20 @@
       },
       "scope_note": "276题MCP后台实调＋30题本地Skills；18题原生Agent未完成",
       "url": "tests-2026-11-28/"
+    },
+    {
+      "run_id": "2026-12-14T091840",
+      "test_date": "2026-12-14",
+      "executed": 304,
+      "total": 324,
+      "status_counts": {
+        "fail": 15,
+        "partial": 107,
+        "pass": 182,
+        "blocked": 20
+      },
+      "scope_note": "本轮新证据；304条业务执行，阻塞与未测分列；19条状态变化",
+      "url": "evaluation-history/2026-12-14.json"
     }
   ]
 }
