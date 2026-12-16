@@ -13,6 +13,7 @@ const variants=[['a','开放平台','面向首次来访的机构与开发者。�
 const el=s=>document.querySelector(s),each=(s,f)=>document.querySelectorAll(s).forEach(f)
 let active='',phone=false,sel=el('select')
 el('.gallery').innerHTML=variants.map(([v,t,p])=>`<article data-key="${v}"><div class="screen"><iframe tabindex="-1" title="${t}预览"></iframe></div><section><div class="title"><span>${v.toUpperCase()}</span><h2>${t}</h2></div><p>${p}</p><div class="links"><button data-v="${v}">放大预览</button><a target="_blank" rel="noopener">打开官网 ↗</a></div></section></article>`).join('')
+each('article',a=>{const f=a.querySelector('iframe');f.addEventListener('load',()=>{try{const link=()=>{if(active!==a.dataset.key)return;let hash=f.contentWindow.location.hash;if(/^#[a-z-]+(\?.*)?$/.test(hash)){el('.open').href=active+'.html'+hash;let r=hash.slice(1).split('?')[0];if(![...sel.options].some(o=>o.value===r)){let o=document.createElement('option');o.value=r;o.textContent=f.contentDocument.title.split(' | ')[0];sel.add(o)}sel.value=r}};f.contentWindow.addEventListener('hashchange',link);link()}catch{}})})
 function fit(){each('article:not([hidden]) .screen',s=>{const f=s.firstChild,w=s.clientWidth,l=phone?390:active?Math.max(w,1120):1440,r=w/l,h=phone?844:920;f.width=l;f.height=active?Math.round(s.clientHeight/r):h;f.style.transform='scale('+r+')';if(!active)s.style.height=Math.round(r*h)+'px'})}
 function show(){
 document.body.className=(active?'single ':'')+(phone?'phone':'')

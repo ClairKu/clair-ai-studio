@@ -34,6 +34,7 @@ if(k==='build'){$('#prompt').textContent=fields.length?byC(k).prompt+' 指标包
 document.addEventListener('click',e=>{
 let b=e.target.closest('button'),link=e.target.closest('a')
 if(!e.target.closest('header')||link)closeNav()
+if(link&&link.getAttribute('href')==='#main'){e.preventDefault();main.focus();main.scrollIntoView();return}
 if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}
 if(link&&link.hash&&link.getAttribute('href').startsWith('#')&&link.hash===location.hash){e.preventDefault();routeTo()}
 if(!b)return
