@@ -294,6 +294,21 @@ const initialState = {
       "tags": ["且慢", "AI小顾", "AI开放平台", "AI实验室", "YingWork", "AI Market", "顾问工作台", "产品演进", "动画", "HTML"],
     },
     {
+      "id": "qieman-2027-product-team-okr",
+      "groupId": "product-planning",
+      "title": "2027 且慢产品团队 OKR｜把专业服务做成客户关系",
+      "url": "https://clairku.github.io/clair-ai-studio/reports/qieman-2027-product-team-okr/",
+      "preview": "qieman-2027-product-team-okr.svg",
+      "pinned": true,
+      "position": -15,
+      "createdAt": "2026-12-18T09:45:00+08:00",
+      "modifiedAt": "2026-12-18T09:45:00+08:00",
+      "source": "年度 OKR 评审稿：围绕有效服务客户关系设置 5 个目标、20 个关键结果，覆盖 App 与 AI 小顾、AI 顾问工作台、OAP 与 AI 实验室、客户与服务共用底座、AI 原生组织效能；附四季度里程碑、指标口径和 Q1 基线校准清单。除原规划沿用的里程碑外，数值均为建议承诺值，须由业务、数据、财务与合规共同确认。",
+      "access": "production",
+      "workType": "product-planning",
+      "tags": ["且慢", "2027", "年度OKR", "产品规划", "客户关系", "AI小顾", "顾问工作台", "OAP", "AI实验室", "客户360", "财富档案", "组织效能", "HTML"]
+    },
+    {
       "id": "qieman-2027-product-plan",
       "groupId": "product-planning",
       "title": "2027 且慢产品规划（七章整合版）｜把专业服务做成客户关系：三个前台·一套内核·全年四件事",
@@ -5975,6 +5990,7 @@ const initialState = {
 };
 
 const WORK_TYPE_BY_REPORT = {
+  "qieman-2027-product-team-okr": "product-planning",
   "yingmi-2027-three-lines-plan": "product-planning",
   "a2ui-field-guide": "product-planning",
   "yingmi-institutional-ai-pricing": "reporting",
@@ -6185,6 +6201,7 @@ const WORK_TYPE_BY_REPORT = {
 };
 
 const TOPIC_BY_REPORT = {
+  "qieman-2027-product-team-okr": "product-planning",
   "yingmi-2027-three-lines-plan": "product-planning",
   "a2ui-field-guide": "ai-platform",
   "yingmi-institutional-ai-pricing": "ai-platform",

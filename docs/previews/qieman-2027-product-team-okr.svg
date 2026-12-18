@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680" viewBox="0 0 1200 680" role="img" aria-labelledby="title desc" style="font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif">
+  <title id="title">2027 且慢产品团队 OKR</title>
+  <desc id="desc">年度评审稿，五个目标、二十个关键结果、四季度路线和一套共同服务内核。</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#17103A"/><stop offset="1" stop-color="#382477"/></linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFFFFF"/><stop offset="1" stop-color="#F2ECFE"/></linearGradient>
+  </defs>
+  <rect width="1200" height="680" rx="28" fill="url(#bg)"/>
+  <g opacity=".06" stroke="#FFFFFF"><path d="M0 80H1200M0 160H1200M0 240H1200M0 320H1200M0 400H1200M0 480H1200M0 560H1200"/><path d="M100 0V680M200 0V680M300 0V680M400 0V680M500 0V680M600 0V680M700 0V680M800 0V680M900 0V680M1000 0V680M1100 0V680"/></g>
+  <text x="72" y="82" fill="#BFAFF0" font-size="18" font-weight="700" letter-spacing="3">2027 ANNUAL OKR · REVIEW V1.0</text>
+  <text x="72" y="176" fill="#FFFFFF" font-size="62" font-weight="800" letter-spacing="-2">把专业服务做成客户关系</text>
+  <text x="72" y="225" fill="#CFC4E9" font-size="23">且慢产品团队年度 OKR · 从功能交付转向客户结果</text>
+  <g transform="translate(72 292)">
+    <rect width="1056" height="152" rx="22" fill="url(#card)"/>
+    <text x="30" y="45" fill="#7356D8" font-size="15" font-weight="700" letter-spacing="2">ANNUAL NORTH STAR</text>
+    <text x="30" y="100" fill="#242035" font-size="34" font-weight="800">月度有效服务客户数</text>
+    <g transform="translate(520 27)">
+      <rect width="150" height="94" rx="15" fill="#EDE6FC"/><text x="75" y="43" text-anchor="middle" fill="#7356D8" font-size="30" font-weight="800">5</text><text x="75" y="71" text-anchor="middle" fill="#5B5470" font-size="14">年度目标</text>
+      <rect x="166" width="150" height="94" rx="15" fill="#EDE6FC"/><text x="241" y="43" text-anchor="middle" fill="#7356D8" font-size="30" font-weight="800">20</text><text x="241" y="71" text-anchor="middle" fill="#5B5470" font-size="14">关键结果</text>
+      <rect x="332" width="150" height="94" rx="15" fill="#EDE6FC"/><text x="407" y="43" text-anchor="middle" fill="#7356D8" font-size="30" font-weight="800">4</text><text x="407" y="71" text-anchor="middle" fill="#5B5470" font-size="14">季度路线</text>
+    </g>
+  </g>
+  <g transform="translate(72 480)" font-size="18" font-weight="650">
+    <rect width="194" height="58" rx="29" fill="#7356D8"/><text x="97" y="37" text-anchor="middle" fill="#FFFFFF">O1 客户服务</text>
+    <rect x="208" width="194" height="58" rx="29" fill="#178F84"/><text x="305" y="37" text-anchor="middle" fill="#FFFFFF">O2 顾问提效</text>
+    <rect x="416" width="194" height="58" rx="29" fill="#A66A16"/><text x="513" y="37" text-anchor="middle" fill="#FFFFFF">O3 开放生态</text>
+    <rect x="624" width="194" height="58" rx="29" fill="#376FB8"/><text x="721" y="37" text-anchor="middle" fill="#FFFFFF">O4 共用底座</text>
+    <rect x="832" width="224" height="58" rx="29" fill="#B65358"/><text x="944" y="37" text-anchor="middle" fill="#FFFFFF">O5 组织效能</text>
+  </g>
+  <text x="72" y="606" fill="#AFA0D3" font-size="16">客户结果 × 顾问产能 × 经营增长</text>
+  <text x="1128" y="606" text-anchor="end" fill="#AFA0D3" font-size="15">2026-12-18 · 待评审校准</text>
+</svg>
