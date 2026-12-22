@@ -225,6 +225,7 @@ const initialState = {
     },
   ],
   reports: [
+    {"id":"yingmi-mcp-skills-integration","groupId":"ai-platform","title":"盈米 MCP 与 Skills｜机构接入四问","url":"https://clairku.github.io/clair-ai-studio/reports/yingmi-mcp-skills-integration/","preview":"yingmi-mcp-skills-integration.svg","pinned":false,"position":-52,"createdAt":"2026-12-22T06:29:55.403Z","modifiedAt":"2026-12-22T06:29:55.403Z","source":"市场解读的信息来源、顾问客户洞察与持仓数据、私募产品研究、组合偏离与投委会观点。含逐题复制和偏离计算示例。","access":"production","workType":"reporting","tags":["MCP","Skills","机构服务","投委会","私募","资产配置","客户洞察","信息源","合规"]},
     {"id":"yingmi-2027-three-lines-plan","groupId":"product-planning","title":"2027 三线产品规划｜顾问工作台 · 小顾 · 盈米 AI 开放平台：一个内核，三个界面","url":"https://clairku.github.io/clair-ai-studio/reports/yingmi-2027-three-lines-plan/","preview":"yingmi-2027-three-lines-plan.svg","pinned":false,"position":-44,"createdAt":"2026-12-13T10:10:00Z","modifiedAt":"2026-12-13T10:10:00Z","source":"以 2026-12-11 的产品项目进展为事实基线（核对日 12-13），对顾问工作台 Lodestar、AI 小顾、盈米 AI 开放平台三条线做 2027 年度规划：一个客户主线内核（同一份客户事实、同一套服务包、同一套权限与回执）+ 顾问／客户／生态三个界面；九场关键战役每线三场并各附验收指标；Q1 接通—Q2 试点—Q3 放大—Q4 结算的季度路线与四道闸门；客户结果／业务增长／组织效率／风险护栏四层指标；客户事实、交易办理、合规披露、渠道、财务结算、人与组织六类外部依赖；七项需在上半年拍板的决策与五条合规红线。事实标注证据日期，指标为目标方向与管理口径建议，非承诺值。","access":"production","workType":"product-planning","tags":["2027产品规划","顾问工作台","Lodestar","AI小顾","盈米AI开放平台","OAP","一个内核三个界面","季度路线图","指标体系","战略规划"]},
     {"id":"a2ui-field-guide","groupId":"ai-platform","title":"A2UI 动图图解与盈米落地方案","url":"https://clairku.github.io/clair-ai-studio/reports/a2ui-field-guide/","preview":"a2ui-field-guide.svg","pinned":false,"position":-37,"createdAt":"2026-12-08T08:16:00Z","modifiedAt":"2026-12-08T08:16:00Z","source":"16 秒读懂 A2UI，试用账户诊断卡，查看 Lodestar 四周试点方案。","access":"production","workType":"product-planning","tags":["A2UI","生成式界面","账户诊断","Lodestar","AI 小顾"]},
     {"id":"product-hiring-market-2026","groupId":"knowledge","title":"全球产品岗、AI 产品岗与 FDE 招聘研究","url":"https://clairku.github.io/clair-ai-studio/reports/product-hiring-market-2026/","preview":"product-hiring-market-2026.svg","pinned":false,"position":-36,"createdAt":"2026-12-08T07:15:00Z","modifiedAt":"2026-12-08T07:15:00Z","source":"人才市场研究 · 跨行业与金融","access":"production","workType":"data-analysis","tags":["产品管理","招聘与薪酬","金融科技","FDE"]},
@@ -5990,6 +5991,7 @@ const initialState = {
 };
 
 const WORK_TYPE_BY_REPORT = {
+  "yingmi-mcp-skills-integration": "reporting",
   "qieman-2027-product-team-okr": "product-planning",
   "yingmi-2027-three-lines-plan": "product-planning",
   "a2ui-field-guide": "product-planning",
@@ -6201,6 +6203,7 @@ const WORK_TYPE_BY_REPORT = {
 };
 
 const TOPIC_BY_REPORT = {
+  "yingmi-mcp-skills-integration": "ai-platform",
   "qieman-2027-product-team-okr": "product-planning",
   "yingmi-2027-three-lines-plan": "product-planning",
   "a2ui-field-guide": "ai-platform",
