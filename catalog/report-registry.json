@@ -2,6 +2,7 @@
   "schemaVersion": 2,
   "purpose": "Prevent an older or concurrent publisher from silently removing an existing workbench result.",
   "protectedReportIds": [
+    "yingmi-mcp-nav-fields",
     "yingmi-mcp-skills-integration",
     "qieman-2027-product-team-okr",
     "yingmi-2027-three-lines-plan",
@@ -577,6 +578,12 @@
     }
   },
   "hostedApplications": [
+    {
+      "id": "yingmi-mcp-nav-fields",
+      "url": "https://chatgpt.com/library?file_id=libfile_fde3_f-4a6a57b84fcc8191beae58b69e4414b1_53fe03be9fa08191800413876a437a2d&account_id=personal",
+      "access": "owner-private",
+      "purpose": "The report opens with the owner's account. Only its catalog entry, cover and authenticated link are public."
+    },
     {
       "id": "qieman-lodestar-advisor-workbench",
       "url": "https://chatgpt.com/space/page_5e49db8dde6c8191b5770cda62c38a5b",
