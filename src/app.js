@@ -226,6 +226,27 @@ const initialState = {
   ],
   reports: [
     {
+      "id": "intelligent-ui-a2ui",
+      "groupId": "ai-platform",
+      "title": "Intelligent UI × A2UI｜原理、边界与金融产品实践",
+      "url": "https://clairku.github.io/clair-ai-studio/reports/intelligent-ui-a2ui/",
+      "preview": "intelligent-ui-a2ui.svg",
+      "pinned": false,
+      "position": -61,
+      "createdAt": "2026-12-23",
+      "modifiedAt": "2026-12-23",
+      "source": "一手资料核验、概念与协议分工、交互消息演示，以及金融产品的采用边界与实践建议。",
+      "access": "production",
+      "workType": "competitive-research",
+      "tags": [
+        "Intelligent UI",
+        "A2UI",
+        "生成式界面",
+        "金融 AI",
+        "Agent"
+      ]
+    },
+    {
       id: "yingwork-vs-workbuddy-vpc",
       groupId: "ai-platform",
       title: "YINGWORK × WorkBuddy VPC｜机构选型与差异",
@@ -6243,6 +6264,7 @@ const initialState = {
 };
 
 const WORK_TYPE_BY_REPORT = {
+  "intelligent-ui-a2ui": "competitive-research",
   "yingwork-vs-workbuddy-vpc": "competitive-research",
   "product-team-annual-review-2026": "reporting",
   "global-ai-product-design-atlas": "competitive-research",
@@ -6463,6 +6485,7 @@ const WORK_TYPE_BY_REPORT = {
 };
 
 const TOPIC_BY_REPORT = {
+  "intelligent-ui-a2ui": "ai-platform",
   "yingwork-vs-workbuddy-vpc": "ai-platform",
   "product-team-annual-review-2026": "product-planning",
   "global-ai-product-design-atlas": "ai-platform",

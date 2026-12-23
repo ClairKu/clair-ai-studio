@@ -2,6 +2,7 @@
   "schemaVersion": 2,
   "purpose": "Prevent an older or concurrent publisher from silently removing an existing workbench result.",
   "protectedReportIds": [
+    "intelligent-ui-a2ui",
     "yingwork-vs-workbuddy-vpc",
     "yingmi-mcp-nav-fields",
     "yingmi-mcp-skills-integration",
