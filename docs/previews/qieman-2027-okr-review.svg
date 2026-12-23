@@ -1,1 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450"><rect width="800" height="450" fill="#172a62"/><g fill="#f7f9ff" font-family="PingFang SC,Microsoft Yahei,sans-serif"><text x="55" y="74" font-size="24" fill="#bed0fc">且慢产品团队　 /　精简评审版</text><text x="48" y="215" font-family="Georgia,serif" font-size="112">2027 OKR</text><text x="54" y="298" font-size="33">客户服务　顾问体验　开放增长　组织发展</text></g><rect x="54" y="370" width="166" height="12" fill="#769aff"/><rect x="228" y="370" width="166" height="12" fill="#5ddfcf"/><rect x="402" y="370" width="166" height="12" fill="#b69aff"/><rect x="576" y="370" width="166" height="12" fill="#f0b18b"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">且慢产品团队 2027 年度 OKR · 新版规划整合稿</title>
+  <desc id="desc">四项目标与十四项结果的评审框架。完整量化稿在原权限下阅读。</desc>
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f9f6fd"/><stop offset="1" stop-color="#eae0f7"/></linearGradient></defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <rect x="54" y="48" width="33" height="33" rx="10" fill="#7153c8"/>
+  <text x="65" y="73" fill="#fff" font-family="Georgia,serif" font-size="25">C</text>
+  <text x="101" y="71" fill="#746184" font-family="Arial,'PingFang SC',sans-serif" font-size="17">Clair / 工作台</text>
+  <text x="1145" y="71" text-anchor="end" fill="#8a779c" font-family="Arial,sans-serif" font-size="16">2026.12.23</text>
+  <text x="56" y="152" fill="#7153c8" font-family="Arial,'PingFang SC',sans-serif" font-size="16" letter-spacing="3">2027 · 产品年度规划</text>
+  <text x="53" y="229" fill="#30253d" font-family="'Songti SC',STSong,'Noto Serif CJK SC',SimSun,serif" font-size="58" font-weight="600">且慢产品团队</text>
+  <text x="53" y="302" fill="#30253d" font-family="'Songti SC',STSong,'Noto Serif CJK SC',SimSun,serif" font-size="58" font-weight="600">2027 年度 OKR</text>
+  <text x="56" y="350" fill="#7a6b8a" font-family="Arial,'PingFang SC',sans-serif" font-size="20">新版规划整合稿 · 基础建设承诺 + 4 O / 14 KR</text>
+  <g font-family="'Songti SC',STSong,'Noto Serif CJK SC',SimSun,serif">
+    <rect x="56" y="398" width="258" height="115" rx="12" fill="#fff" stroke="#ddd0ed"/>
+    <text x="76" y="429" fill="#9a7fbb" font-family="Arial,sans-serif" font-size="13">O1</text><text x="76" y="465" fill="#463254" font-size="25">机器投顾</text><text x="76" y="491" fill="#8c7a9c" font-family="Arial,'PingFang SC',sans-serif" font-size="13">服务深度 · 持续使用 · 转化</text>
+    <rect x="333" y="398" width="258" height="115" rx="12" fill="#fff" stroke="#ddd0ed"/>
+    <text x="353" y="429" fill="#9a7fbb" font-family="Arial,sans-serif" font-size="13">O2</text><text x="353" y="465" fill="#463254" font-size="25">真人投顾</text><text x="353" y="491" fill="#8c7a9c" font-family="Arial,'PingFang SC',sans-serif" font-size="13">真实作业 · 顾问产能 · 高客</text>
+    <rect x="610" y="398" width="258" height="115" rx="12" fill="#fff" stroke="#ddd0ed"/>
+    <text x="630" y="429" fill="#9a7fbb" font-family="Arial,sans-serif" font-size="13">O3</text><text x="630" y="465" fill="#463254" font-size="25">AI 能力与生态</text><text x="630" y="491" fill="#8c7a9c" font-family="Arial,'PingFang SC',sans-serif" font-size="13">共用 · 复用 · 获客 · 收入</text>
+    <rect x="887" y="398" width="258" height="115" rx="12" fill="#fff" stroke="#ddd0ed"/>
+    <text x="907" y="429" fill="#9a7fbb" font-family="Arial,sans-serif" font-size="13">O4</text><text x="907" y="465" fill="#463254" font-size="25">产研融合</text><text x="907" y="491" fill="#8c7a9c" font-family="Arial,'PingFang SC',sans-serif" font-size="13">交付效率 · 独立复用 · 骨干</text>
+  </g>
+  <line x1="56" y1="555" x2="1145" y2="555" stroke="#d5c5e6"/>
+  <text x="56" y="596" fill="#7f6a92" font-family="Arial,'PingFang SC',sans-serif" font-size="17">评审框架 · 基础业务 · 季度推进 · 版本整合</text>
+  <text x="1145" y="633" text-anchor="end" fill="#7153c8" font-family="Arial,'PingFang SC',sans-serif" font-size="15">完整量化稿在原权限下阅读 ↗</text>
+</svg>
