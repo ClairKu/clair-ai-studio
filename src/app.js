@@ -226,6 +226,21 @@ const initialState = {
   ],
   reports: [
     {
+      id: "yingwork-vs-workbuddy-vpc",
+      groupId: "ai-platform",
+      title: "YINGWORK × WorkBuddy VPC｜机构选型与差异",
+      url: "https://clairku.github.io/clair-ai-studio/reports/yingwork-vs-workbuddy-vpc/",
+      preview: "yingwork-vs-workbuddy-vpc.svg",
+      pinned: false,
+      position: -60,
+      createdAt: "2026-12-23T08:34:08.181Z",
+      modifiedAt: "2026-12-23T08:34:08.181Z",
+      source: "对照公开资料，辨析 VPC 部署、金融场景能力、投顾业务交付与机构选型；附差异矩阵、决策指引和沟通话术。",
+      access: "production",
+      workType: "competitive-research",
+      tags: ["YINGWORK","WorkBuddy","VPC","金融 AI","机构选型"],
+    },
+    {
       id: "yingmi-mcp-nav-fields",
       groupId: "ai-platform",
       title: "盈米 MCP｜基金净值字段核查",
@@ -6228,6 +6243,7 @@ const initialState = {
 };
 
 const WORK_TYPE_BY_REPORT = {
+  "yingwork-vs-workbuddy-vpc": "competitive-research",
   "product-team-annual-review-2026": "reporting",
   "global-ai-product-design-atlas": "competitive-research",
   "yingmi-ai-website-upgrade": "product-planning",
@@ -6447,6 +6463,7 @@ const WORK_TYPE_BY_REPORT = {
 };
 
 const TOPIC_BY_REPORT = {
+  "yingwork-vs-workbuddy-vpc": "ai-platform",
   "product-team-annual-review-2026": "product-planning",
   "global-ai-product-design-atlas": "ai-platform",
   "yingmi-ai-website-upgrade": "ai-platform",
