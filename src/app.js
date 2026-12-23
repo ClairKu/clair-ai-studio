@@ -226,6 +226,25 @@ const initialState = {
   ],
   reports: [
     {
+      "id": "institution-dialogues-2026",
+      "groupId": "ai-platform",
+      "title": "2026 机构交流盘点",
+      "url": "https://clairku.github.io/clair-ai-studio/reports/institution-dialogues-2026/",
+      "preview": "institution-dialogues-2026.svg",
+      "pinned": false,
+      "position": -64,
+      "createdAt": "2026-12-23",
+      "modifiedAt": "2026-12-23",
+      "source": "按机构、交流主题与进度查阅年度记录。内部资料，打开后输入交付消息中的独立口令。",
+      "access": "production",
+      "workType": "reporting",
+      "tags": [
+        "年度复盘",
+        "机构交流",
+        "内部"
+      ]
+    },
+    {
       "id": "markdown-jsx-javascript-mdx",
       "groupId": "ai-platform",
       "title": "看懂页面背后的四个词｜Markdown · JSX · JavaScript · MDX",
@@ -6286,6 +6305,7 @@ const initialState = {
 };
 
 const WORK_TYPE_BY_REPORT = {
+  "institution-dialogues-2026": "reporting",
   "markdown-jsx-javascript-mdx": "competitive-research",
   "intelligent-ui-a2ui": "competitive-research",
   "yingwork-vs-workbuddy-vpc": "competitive-research",
@@ -6508,6 +6528,7 @@ const WORK_TYPE_BY_REPORT = {
 };
 
 const TOPIC_BY_REPORT = {
+  "institution-dialogues-2026": "ai-platform",
   "markdown-jsx-javascript-mdx": "ai-platform",
   "intelligent-ui-a2ui": "ai-platform",
   "yingwork-vs-workbuddy-vpc": "ai-platform",
