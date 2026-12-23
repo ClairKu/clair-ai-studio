@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { mkdtempSync, mkdirSync, readFileSync, writeFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
@@ -36,13 +37,19 @@ function fixture(t, immutable = []) {
 }
 
 test("the standalone-public allowlist contains only explicitly public deliverables", () => {
-  assert.deepEqual(publicConfig.entries, [
+  // Pin the entire approved list, not just its original five members. Any path
+  // change (including another subpage of a public report) requires review.
+  const entries = [...publicConfig.entries].sort();
+  assert.equal(new Set(entries).size, 243);
+  assert.equal(createHash("sha256").update(JSON.stringify(entries)).digest("hex"),
+    "24418ff34307ed6be802b6b9f9894143e0b103869a4684b81c40d2891bb9ef7f");
+  for (const path of [
     publicPath,
     "reports/financial-advisor-100-questions-2026-11-11/index.html",
     "reports/advisor-console-demo-2026-11-11/index.html",
     "reports/yingmi-108-tool-prompts-2026-11-11/index.html",
     "reports/pension-y-a-fund-comparison-2026-11-12/index.html",
-  ]);
+  ]) assert.ok(entries.includes(path), path);
 });
 
 test("the synthetic advisor console is public only at its exact entry", () => {
@@ -106,6 +113,22 @@ test("the build removes only the exact catalog gate and preserves protected neig
   }
   assert(f.read("index.html").includes('data-clair-access-scope="workspace"'));
   assert(f.read(protectedPaths[0]).includes('data-clair-access-scope="report"'));
+});
+
+test("export selectors do not masquerade as the access gate on rebuild", (t) => {
+  const f = fixture(t);
+  const path = "reports/selector-only/index.html";
+  const helper = "<script>document.querySelectorAll('[data-clair-access-gate],[data-clair-access-robots]')</script>";
+  f.write(path, page("Export", helper));
+  for (let i = 0; i < 2; i++) {
+    const result = f.inject();
+    assert.equal(result.status, 0, result.stderr);
+    const html = f.read(path);
+    assert.ok(html.includes(helper));
+    assert.equal(html.match(/<script\b[^>]*\sdata-clair-access-gate\b/g)?.length, 1);
+    assert.match(html, /data-clair-access-entry="reports\/selector-only\/"/);
+    assert.match(html, /<meta name="robots" content="noindex,nofollow,noarchive"/);
+  }
 });
 
 test("the build rejects an immutable/public collision before modifying the protected page", (t) => {

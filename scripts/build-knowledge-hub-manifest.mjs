@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -7,6 +7,15 @@ const root = fileURLToPath(new URL("../", import.meta.url));
 const publicRoot = join(root, "public/reports/knowledge-report-hub");
 const docsRoot = join(root, "docs/reports/knowledge-report-hub");
 const feedGeneratedAt = JSON.parse(readFileSync(join(publicRoot, "data/latest.json"), "utf8")).generatedAt;
+
+// Only curated data and the two readers belong to the incremental release.
+// In particular, never replace the protected HTML shells with unbuilt sources.
+if (process.argv.includes("--hub-only")) {
+  for (const file of ["app.js", "extractor.js", "quotes/app.js", "data/ai-classic-quotes.json",
+    "data/ai-institutions.json", "data/ai-industry-authority.json", "data/latest.json"]) {
+    copyFileSync(join(publicRoot, file), join(docsRoot, file));
+  }
+}
 
 function files(directory) {
   return readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {

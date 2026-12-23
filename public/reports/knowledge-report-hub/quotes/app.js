@@ -99,6 +99,11 @@ export function mountQuoteModule(root, options = {}) {
     content.innerHTML=`<div class="q-dialog-toolbar"><span>原话 · 语境 · 编辑解读</span><button class="q-icon-btn" data-q-close aria-label="关闭语录详情">×</button></div><div class="q-dialog-body"><div class="q-card-top"><div><h2 id="q-dialog-title">${esc(q.speaker)}</h2><p class="q-role">${esc(q.speakerRole)}${q.organization?` · ${esc(q.organization)}`:""}</p></div>${date(q)}</div>${quoteText(q)}<div class="q-tags">${tags(q)}</div><div class="q-context"><div><h3>时间与精度</h3><p>${esc(q.dateLabel||q.date)}</p></div><div><h3>发表场合</h3><p>${esc(q.occasion)}</p></div><div><h3>评价对象</h3><p>${esc(q.target)}</p></div><div><h3>当时的背景</h3><p>${esc(q.context)}</p></div></div><section class="q-analysis"><h3>核心论点 · 编辑提炼</h3><p>${esc(q.thesis)}</p></section><section class="q-analysis"><h3>金句解读 · 编辑分析</h3><p>${esc(q.interpretation)}</p></section><section class="q-analysis q-caveat"><h3>补充说明与边界</h3><p>${esc(q.caveat)}</p></section><section class="q-source-box"><h3>回到原始出处</h3>${sourceLink(q.source)}<p>${esc(q.source?.type||"一手来源")} · ${esc(q.source?.locator)}</p>${sourceExtra?`<p>${sourceExtra}</p>`:""}${q.source?.eventSourceNote?`<p>${esc(q.source.eventSourceNote)}</p>`:""}${q.verifiedAt?`<p>本条核验：${esc(String(q.verifiedAt).slice(0,10))}</p>`:""}</section><section class="q-related-section"><h3>把不同观点放在一起读</h3><p class="q-editorial-label">以下为编辑关联，不表示作者曾直接回应对方。</p><div class="q-related-list">${related.map((r)=>`<button class="q-related-card" data-q-open="${esc(r.quote.id)}"><span class="q-relation-type ${esc(r.type)}">${RELATIONS[r.type]}</span><strong>${esc(r.quote.speaker)} · ${esc(r.quote.thesis)}</strong><span>${esc(r.reason)}</span></button>`).join("")||'<p>尚无充分依据建立关联。</p>'}</div></section><div class="q-detail-actions"><button class="q-btn q-primary" data-q-copy>复制双语与出处</button>${bookmarkButton(q)}<button class="q-btn" data-q-permalink>复制卡片链接</button><button class="q-btn" data-q-print>打印语录卡</button><button class="q-btn" data-q-person="${esc(q.speakerId||q.speaker)}">人物时间线</button></div></div>`;
     const evidenceNotes = [["publishedAt","原页发布日期"],["accessNote","来源访问与核验说明"],["dateEvidence","日期证据"]].filter(([key])=>q.source?.[key]);
     if(evidenceNotes.length)select(".q-source-box").insertAdjacentHTML("beforeend",evidenceNotes.map(([key,label])=>`<p><b>${label}</b> ${esc(q.source[key])}</p>`).join(""));
+    const linkedReports = options.resolveRelatedReports?.(q) || [];
+    if (linkedReports.length) {
+      const links = linkedReports.map(({ id, title }) => `<button class="q-btn" type="button" data-q-report="${esc(id)}">${esc(title)}</button>`).join("");
+      select(".q-source-box").insertAdjacentHTML("beforeend", `<div class="q-detail-actions">${links}</div>`);
+    }
     if(!dialog.open){dialog.showModal();document.body.style.overflow="hidden";}dialog.scrollTop=0;select("[data-q-close]").focus();
     if(updateHash)history.replaceState(null,"",`#${view}?quote=${encodeURIComponent(id)}`);
   }
@@ -112,6 +117,10 @@ export function mountQuoteModule(root, options = {}) {
     const button=event.target.closest("button");if(!button)return;
     if(button.hasAttribute("data-q-open"))openQuote(button.dataset.qOpen);
     if(button.hasAttribute("data-q-close"))closeQuote();
+    if (button.hasAttribute("data-q-report")) {
+      closeQuote();
+      options.onOpenReport?.(button.dataset.qReport);
+    }
     if(button.hasAttribute("data-q-view")){closeQuote(false);options.onNavigate?.(button.dataset.qView);}
     if(button.hasAttribute("data-q-person")){filters.speaker=button.dataset.qPerson;closeQuote();if(view==="comparisons")options.onNavigate?.("quotes");else{select('[data-q-filter="speaker"]').value=filters.speaker;renderResults();root.scrollIntoView({block:"start"});}}
     if(button.hasAttribute("data-q-reset")){Object.assign(filters,defaults);options.onSearch?.("");render();renderCoverage();bindDialog();}

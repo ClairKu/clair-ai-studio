@@ -306,19 +306,23 @@ export function extractKnowledgeCards(report, limit = 7) {
   }));
 }
 
-function similarity(a, b) {
-  const left = new Set(keywordTokens(a));
-  const right = new Set(keywordTokens(b));
+function similarity(left, right) {
   if (!left.size || !right.size) return 0;
-  const intersection = [...left].filter((token) => right.has(token)).length;
+  let intersection = 0;
+  for (const token of left) if (right.has(token)) intersection++;
   return intersection / Math.max(4, Math.min(left.size, right.size));
 }
 
 export function linkKnowledgeGraph(reports, cards) {
+  // Compute keywords once per item, never across refreshes or private browser sessions.
+  const cardTokens = new Map(cards.map(card => [card,
+    new Set(keywordTokens(`${card.title} ${card.summary} ${(card.tags || []).join(" ")}`))]));
+  const reportTokens = new Map(reports.map(report => [report,
+    new Set(keywordTokens(`${report.title} ${report.category} ${(report.tags || []).join(" ")}`))]));
   const linkedCards = cards.map((card) => {
     const related = cards
       .filter((candidate) => candidate.id !== card.id)
-      .map((candidate) => ({ id: candidate.id, score: similarity(`${card.title} ${card.summary} ${(card.tags || []).join(" ")}`, `${candidate.title} ${candidate.summary} ${(candidate.tags || []).join(" ")}`) + (candidate.reportId !== card.reportId ? .08 : 0) }))
+      .map((candidate) => ({ id: candidate.id, score: similarity(cardTokens.get(card), cardTokens.get(candidate)) + (candidate.reportId !== card.reportId ? .08 : 0) }))
       .filter((item) => item.score >= .16)
       .sort((a, b) => b.score - a.score)
       .slice(0, 5)
@@ -328,7 +332,7 @@ export function linkKnowledgeGraph(reports, cards) {
   const linkedReports = reports.map((report) => {
     const related = reports
       .filter((candidate) => candidate.id !== report.id)
-      .map((candidate) => ({ id: candidate.id, score: similarity(`${report.title} ${report.category} ${(report.tags || []).join(" ")}`, `${candidate.title} ${candidate.category} ${(candidate.tags || []).join(" ")}`) }))
+      .map((candidate) => ({ id: candidate.id, score: similarity(reportTokens.get(report), reportTokens.get(candidate)) }))
       .filter((item) => item.score >= .13)
       .sort((a, b) => b.score - a.score)
       .slice(0, 5)

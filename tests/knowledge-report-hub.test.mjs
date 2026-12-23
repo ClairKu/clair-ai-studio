@@ -8,6 +8,17 @@ import {
   linkKnowledgeGraph,
 } from "../public/reports/knowledge-report-hub/extractor.js";
 
+test("graph refresh recomputes edited keywords and preserves stable cross-report ranking", () => {
+  const cards = Array.from({ length: 8 }, (_, i) => ({
+    id: String(i), reportId: i < 2 ? "same" : "other", title: "model training", summary: "",
+  }));
+  const related = () => linkKnowledgeGraph([], cards).cards[0].relatedCardIds;
+  assert.deepEqual(related(), ["2", "3", "4", "5", "6"]);
+  cards[2].title = "chip supply";
+  assert.deepEqual(related(), ["3", "4", "5", "6", "7"]);
+  assert.equal(cards[0].relatedCardIds, undefined);
+});
+
 test("extracts traceable metric, risk and action cards", () => {
   const report = {
     id: "report-a",

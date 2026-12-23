@@ -11,6 +11,8 @@ const outputRoot = resolve(projectRoot, process.argv[2] || "docs");
 const gateAsset = join(outputRoot, "access-gate.js");
 const accessConfigAsset = join(outputRoot, "report-access.json");
 const marker = "data-clair-access-gate";
+// Export helpers also contain this selector as text; only a script tag loads a gate.
+const gateTag = /<script\b[^>]*\sdata-clair-access-gate(?=[\s=>])[^>]*>\s*<\/script>/i;
 const gateRevision = "2026-11-12-fast-login-v11";
 const encryptedGateRevision = "2026-10-14-fast-open-v10";
 
@@ -287,9 +289,9 @@ for (const htmlPath of walkHtml(outputRoot)) {
 
   html = html.replace(/<meta\b[^>]*name=["']robots["'][^>]*>\s*/gi, "");
   const headInsert = `${robotsMeta}\n    ${gateScript}`;
-  if (html.includes(marker)) {
-    html = html.replace(/<script\b[^>]*data-clair-access-gate[^>]*><\/script>/i, gateScript);
-    if (!html.includes("data-clair-access-robots")) {
+  if (gateTag.test(html)) {
+    html = html.replace(gateTag, gateScript);
+    if (!/<meta\b[^>]*\sdata-clair-access-robots\b/i.test(html)) {
       html = /<head\b[^>]*>/i.test(html)
         ? html.replace(/<head\b[^>]*>/i, (head) => `${head}\n    ${robotsMeta}`)
         : `${robotsMeta}\n${html}`;

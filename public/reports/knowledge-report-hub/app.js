@@ -108,12 +108,38 @@ function originalEmbedMarkup(report) {
   const embedUrl = safeUrl(report.embedUrl || report.downloadUrl || report.url);
   if (!embedUrl) return "";
   const embedType = report.embedType || (/\.pdf(?:$|[?#])/i.test(embedUrl) ? "pdf" : "web");
-  const typeLabel = embedType === "pdf" ? "官方 PDF" : "官方网页";
+  const typeLabel = report.embedLabel || (embedType === "pdf" ? "官方 PDF" : "官方网页");
+  const downloadUrl = safeUrl(report.downloadUrl);
+  const downloadLink = downloadUrl && downloadUrl !== embedUrl
+    ? `<a class="soft-button" href="${escapeHtml(downloadUrl)}" target="_blank" rel="noreferrer">${escapeHtml(report.downloadLabel || "完整报告 PDF")} ↗</a>`
+    : "";
+  const directNote = {
+    "publisher-restricted": "发布机构限制其他网站嵌入。请在官方站点阅读原文。",
+    "access-unverified": "当前无法验证站内预览。可从发布机构目录查找原文。",
+  }[report.embedAvailability];
+  if (directNote) {
+    const sourceIndexUrl = safeUrl(report.sourceIndexUrl);
+    return `<section class="drawer-section original-source-section">
+      <div class="section-title-row"><div><h3>官方原文</h3><p>${escapeHtml(directNote)}</p></div><a class="soft-button" href="${escapeHtml(embedUrl)}" target="_blank" rel="noreferrer">打开${typeLabel} ↗</a></div>
+      ${sourceIndexUrl ? `<a href="${escapeHtml(sourceIndexUrl)}" target="_blank" rel="noreferrer">发布机构目录 ↗</a>` : ""}${downloadLink}
+    </section>`;
+  }
   return `<section class="drawer-section original-source-section">
     <div class="section-title-row"><div><h3>嵌入官方原文</h3><p>${escapeHtml(typeLabel)} · 保持发布机构原始内容与口径</p></div><a class="soft-button" href="${escapeHtml(embedUrl)}" target="_blank" rel="noreferrer">在官方站点打开 ↗</a></div>
-    <div class="original-frame-shell"><iframe class="original-embed" src="${escapeHtml(embedUrl)}" title="${escapeHtml(report.title)}官方原文" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+    <div class="original-frame-shell"><iframe class="original-embed" src="${escapeHtml(embedUrl)}" title="${escapeHtml(report.title)}官方原文" loading="lazy" referrerpolicy="no-referrer"></iframe></div>
     <p class="original-frame-note">若发布机构禁止站内加载，或移动端未显示 PDF，请使用右上角按钮打开官方原文。</p>
+    ${downloadLink}
   </section>`;
+}
+
+function reportEvidencePageUrl(report, card) {
+  if (!Number.isInteger(card.sourcePage) || card.sourcePage < 1) return "";
+  const pdf = [report.downloadUrl, report.embedUrl].map(safeUrl)
+    .find((url) => url.startsWith("https://") && /\.pdf(?:$|[?#])/i.test(url));
+  if (!pdf) return "";
+  const url = new URL(pdf);
+  url.hash = `page=${card.sourcePage}`;
+  return url.href;
 }
 
 function formatDate(value, includeTime = false) {
@@ -436,7 +462,9 @@ function parsedMetric(card) {
   if (!match) return null;
   const value = Number(match[0]);
   if (!Number.isFinite(value)) return null;
-  return { raw, value, isPercent: /%|％/.test(raw) };
+  // A range, compound result or signed change cannot be represented by one 0–100 bar.
+  const isPercent = /^(?:约\s*)?\d+(?:\.\d+)?\s*[%％]$/u.test(raw) && value >= 0 && value <= 100;
+  return { raw, value, isPercent };
 }
 
 function sourceLabel(report) {
@@ -682,6 +710,7 @@ function emptyMarkup(title = "没有找到匹配内容") {
 
 function reportDrawerMarkup(report) {
   const linkedReports = (report.relatedReportIds || []).map(reportById).filter(Boolean);
+  const linkedQuotes = quoteFeed.quotes.filter((quote) => quote.relatedReportIds?.includes(report.id));
   const cards = state.cards.filter((card) => card.reportId === report.id);
   const originalButton = report.fileName ? `<button type="button" class="soft-button" data-open-original="${escapeHtml(report.id)}">打开原始档案</button>` : "";
   const sourceButton = safeUrl(report.url) ? `<a class="soft-button" href="${escapeHtml(safeUrl(report.url))}" target="_blank" rel="noreferrer">打开官方原文</a>` : "";
@@ -694,6 +723,7 @@ function reportDrawerMarkup(report) {
       ${report.extractionError ? `<section class="drawer-section"><h3>解析提示</h3><div class="source-quote">${escapeHtml(report.extractionError)}</div></section>` : ""}
       <section class="drawer-section"><h3>关键卡</h3><div class="linked-list">${cards.map((card) => `<button class="linked-item" type="button" data-open-card="${escapeHtml(card.id)}"><span>${escapeHtml(card.title)}</span><small>${escapeHtml(card.label || TYPE_LABELS[card.type])}</small></button>`).join("") || "暂无关键卡"}</div></section>
       <section class="drawer-section"><h3>中文剖析</h3><div class="full-text">${escapeHtml(report.body || "当前没有可读取的中文剖析。请从上方嵌入区回到官方原文核对。")}</div></section>
+      ${linkedQuotes.length ? `<section class="drawer-section"><h3>关联语录</h3><div class="linked-list">${linkedQuotes.map((quote) => `<a class="linked-item" href="#quotes?quote=${encodeURIComponent(quote.id)}"><span>${escapeHtml(quote.quoteZh)}</span><small>${escapeHtml(quote.speaker)}</small></a>`).join("")}</div></section>` : ""}
       <section class="drawer-section"><h3>关联报告</h3><div class="linked-list">${linkedReports.map((item) => `<button class="linked-item" type="button" data-open-report="${escapeHtml(item.id)}"><span>${escapeHtml(item.title)}</span><small>${escapeHtml(item.category)}</small></button>`).join("") || "尚未发现跨报告关联"}</div></section>
       ${reportEditorMarkup(report)}
     </div>
@@ -715,11 +745,13 @@ function cardDrawerMarkup(card) {
   if (!report) return "";
   const relatedCards = (card.relatedCardIds || []).map(cardById).filter(Boolean);
   const relatedReports = [...new Set(relatedCards.map((item) => item.reportId))].map(reportById).filter(Boolean);
+  const pageUrl = reportEvidencePageUrl(report, card);
+  const pageLink = pageUrl ? `<a class="soft-button" href="${escapeHtml(pageUrl)}" target="_blank" rel="noreferrer">官方 PDF 第 ${card.sourcePage} 页 ↗</a>` : "";
   return `<div class="drawer-backdrop" data-close-drawer><aside class="drawer" role="dialog" aria-modal="true" aria-label="关键卡详情">
     <header class="drawer-head"><div><span class="card-type type-${escapeHtml(card.type)}"><span class="type-dot"></span>${escapeHtml(card.label || TYPE_LABELS[card.type])}</span><h2>${escapeHtml(card.title)}</h2></div><button class="drawer-close" type="button" data-close-drawer aria-label="关闭">×</button></header>
     <div class="drawer-body">
-      <section class="drawer-section"><h3>证据片段</h3><div class="source-quote">“${escapeHtml(card.quote || card.summary)}”<div class="source-anchor">${escapeHtml(report.title)} · ${escapeHtml(card.anchor || "原文")}</div></div><div class="editor-actions"><button class="soft-button" type="button" data-open-report="${escapeHtml(report.id)}">查看完整原文</button></div></section>
-      ${card.translation ? `<section class="drawer-section"><h3>中文译文 / 解读</h3><div class="source-quote">${escapeHtml(card.translation)}</div></section>` : ""}
+      <section class="drawer-section"><h3>证据片段</h3><div class="source-quote">“${escapeHtml(card.quote || card.summary)}”<div class="source-anchor">${escapeHtml(report.title)} · ${escapeHtml(card.anchor || "原文")}</div></div><div class="editor-actions"><button class="soft-button" type="button" data-open-report="${escapeHtml(report.id)}">查看完整原文</button>${pageLink}</div></section>
+      ${card.translation ? `<section class="drawer-section"><h3>${card.originalLanguage === "zh" ? "英文译文" : "中文译文 / 解读"}</h3><div class="source-quote">${escapeHtml(card.translation)}</div></section>` : ""}
       ${card.metric ? `<section class="drawer-section"><h3>关键数字</h3><div class="metric-value">${escapeHtml(card.metric)}</div><p class="metric-context">数字保留原报告口径，请回到证据片段核对定义、时间与样本范围。</p></section>` : ""}
       <section class="drawer-section"><h3>关联关键卡</h3><div class="linked-list">${relatedCards.map((item) => `<button class="linked-item" type="button" data-open-card="${escapeHtml(item.id)}"><span>${escapeHtml(item.title)}</span><small>${escapeHtml(reportById(item.reportId)?.title || "")}</small></button>`).join("") || "尚未发现足够强的关联"}</div></section>
       <section class="drawer-section"><h3>关联报告</h3><div class="linked-list">${relatedReports.map((item) => `<button class="linked-item" type="button" data-open-report="${escapeHtml(item.id)}"><span>${escapeHtml(item.title)}</span><small>${escapeHtml(item.category)}</small></button>`).join("") || "暂无跨报告关联"}</div></section>
@@ -786,6 +818,8 @@ function render({ preserveSearchFocus = false } = {}) {
   if (quoteRoot) quoteModule = mountQuoteModule(quoteRoot, {
     data: quoteFeed, view: ui.view, search: ui.query, state: quoteModuleState,
     onNavigate: navigateView,
+    resolveRelatedReports: (quote) => (quote.relatedReportIds || []).map(reportById).filter(Boolean),
+    onOpenReport: (id) => openDrawer("report", id),
     onSearch(value) { ui.query = value; const globalInput = document.getElementById("global-search"); if (globalInput) globalInput.value = value; },
   });
   if (selection) {

@@ -112,6 +112,7 @@ const allowedInlinePasswordPages = new Set([
 // These reports retain a separate content-encryption credential. The shared
 // site gate protects navigation; it cannot decrypt their private contents.
 const independentEncryptedPages = new Set([
+  "reports/qieman-multicard-20261208/index.html",
   "reports/yingmi-ccs-capability-audit-2026-10-28/index.html",
   "reports/hiring-review-2026-10-27/index.html",
   "reports/candidate-evaluator-2026-10-29/index.html",
@@ -166,7 +167,9 @@ let workspacePages = 0;
 for (const htmlPath of htmlPaths) {
   const html = readFileSync(htmlPath, "utf8");
   const outputPath = relative(join(root, "docs"), htmlPath).replaceAll("\\", "/");
-  const gateCount = html.match(/data-clair-access-gate/g)?.length || 0;
+  // An export helper may mention the selector in JS without loading a second gate.
+  const gates = html.match(/<script\b[^>]*\sdata-clair-access-gate(?=[\s=>])[^>]*>/gi) || [];
+  const gateCount = gates.length;
   if (standalonePublicEntries.has(outputPath)) {
     ensure(gateCount === 0, `${outputPath} 是公开成果，不应加载共享访问门`);
     ensure(!/<input\b[^>]*type=["']password["']/i.test(html), `${outputPath} 不应包含密码框`);
@@ -188,11 +191,12 @@ for (const htmlPath of htmlPaths) {
     continue;
   }
   ensure(gateCount === 1, `${outputPath} 必须且只能有一个共享访问门，当前为 ${gateCount}`);
+  ensure(/\ssrc=["'](?:\.\.?\/)*access-gate\.js(?:\?[^"']*)?["']/i.test(gates[0]), `${outputPath} 没有加载共享访问门`);
 
   const reportScope = outputPath.startsWith("reports/") || outputPath.startsWith("apps/");
   const expectedScope = reportScope ? "report" : "workspace";
   ensure(
-    new RegExp(`data-clair-access-scope=["']${expectedScope}["']`).test(html),
+    new RegExp(`data-clair-access-scope=["']${expectedScope}["']`).test(gates[0]),
     `${outputPath} 的访问作用域不是 ${expectedScope}`,
   );
   if (reportScope) reportPages += 1;
@@ -202,6 +206,12 @@ for (const htmlPath of htmlPaths) {
   if (allowedInlinePasswordPages.has(outputPath)) {
     ensure(passwordInputs.length === 1, `${outputPath} 的动作口令框数量异常`);
     ensure(passwordInputs[0].includes('data-gate="action"'), `${outputPath} 的口令框越过了动作边界`);
+  } else if (outputPath === "reports/qieman-multicard-20261208/index.html") {
+    // The separate fragment key is raw, not a password derived with PBKDF2.
+    ensure(passwordInputs.length === 1 && passwordInputs[0].includes('id="key"'), "多卡页必须保留唯一的密钥输入");
+    ensure(["location.hash", "subtle.importKey", "subtle.decrypt", "AES-GCM"].every(s => html.includes(s)),
+      "多卡页缺少独立链接密钥解密");
+    ensure(!html.includes("clair-ai-studio-report-credential"), "链接密钥不得复用报告凭证");
   } else if (independentEncryptedPages.has(outputPath)) {
     ensure(passwordInputs.length === 1, `${outputPath} 的独立解密口令框数量异常`);
     ensure(/<form\b[^>]*data-gate=["']decrypt["']/.test(html), `${outputPath} 缺少独立解密表单标记`);

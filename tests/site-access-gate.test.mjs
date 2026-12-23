@@ -6,9 +6,16 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { gunzipSync } from "node:zlib";
 import publicConfig from "../catalog/standalone-public-entries.json" with { type: "json" };
+import privateConfig from "../catalog/private-html-reports.json" with { type: "json" };
+import snapshots from "../catalog/direct-report-snapshots.json" with { type: "json" };
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const docsRoot = join(root, "docs");
+const standaloneEncryptedPaths = new Set([
+  "reports/qiming-h2-product-review-2026-11-09/index.html", ...privateConfig.entries,
+].map(entry => join(docsRoot, entry)));
+const snapshotFiles = new Map(snapshots.entries.map(({entry, snapshot}) =>
+  [join(docsRoot, entry), join(docsRoot, snapshot)]));
 const gatePath = join(docsRoot, "access-gate.js");
 const accessConfigPath = join(docsRoot, "report-access.json");
 const accessConfig = JSON.parse(readFileSync(accessConfigPath, "utf8"));
@@ -219,7 +226,8 @@ test("publishes policy-aware gate metadata on every HTML entry", () => {
   assert.ok(htmlPaths.length > 1);
   for (const htmlPath of htmlPaths) {
     const html = readFileSync(htmlPath, "utf8");
-    if (htmlPath === join(docsRoot, "reports", "qiming-h2-product-review-2026-11-09", "index.html")) {
+    if (standaloneEncryptedPaths.has(htmlPath)) {
+      assert.ok(!standalonePublicPaths.has(htmlPath));
       assert.match(html, /data-clair-private-envelope="v1"/);
       assert.match(html, /data-gate="decrypt"/);
       assert.match(html, /PBKDF2/);
@@ -234,7 +242,13 @@ test("publishes policy-aware gate metadata on every HTML entry", () => {
     if (standalonePublicPaths.has(htmlPath)) {
       assert.doesNotMatch(html, /data-clair-access-gate/);
       assert.doesNotMatch(html, /<input\b[^>]*type=["']password["']/i);
-      assert.doesNotMatch(html, /data-clair-private-envelope|AES-GCM/);
+      assert.doesNotMatch(html, /data-clair-private-envelope/);
+      if (snapshotFiles.has(htmlPath) && html.includes("AES-GCM")) {
+        assert.ok(statSync(snapshotFiles.get(htmlPath)).size > 0, htmlPath);
+        assert.ok(html.includes(snapshotFiles.get(htmlPath).slice(docsRoot.length + 1)), htmlPath);
+      } else {
+        assert.doesNotMatch(html, /AES-GCM/);
+      }
       continue;
     }
     if (selfProtectedPaths.has(htmlPath)) {

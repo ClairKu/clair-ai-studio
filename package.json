@@ -14,7 +14,7 @@
     "install:qianwen-refresh": "zsh scripts/qianwen-refresh/install-auto-refresh.sh",
     "sync:oap-channels": "node scripts/sync-oap-channel-attribution.mjs",
     "sync:doubao-qieman": "node scripts/sync-doubao-qieman-user-dashboard.mjs",
-    "sync:knowledge-hub": "node scripts/update-knowledge-hub-feed.mjs && node scripts/build-knowledge-hub-manifest.mjs && node scripts/validate-ai-classic-quotes.mjs",
+    "sync:knowledge-hub": "node scripts/update-knowledge-hub-feed.mjs && node scripts/validate-ai-classic-quotes.mjs && node scripts/validate-knowledge-report-hub.mjs && node scripts/build-knowledge-hub-manifest.mjs --hub-only && node scripts/build-search-index.mjs --hub-only",
     "validate:quotes": "node scripts/validate-ai-classic-quotes.mjs",
     "validate:knowledge-hub": "node scripts/validate-knowledge-report-hub.mjs",
     "validate:oap-channels": "node scripts/validate-oap-channel-attribution.mjs",

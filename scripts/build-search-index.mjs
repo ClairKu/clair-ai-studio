@@ -5,6 +5,8 @@ import { fileURLToPath } from "node:url";
 const root = fileURLToPath(new URL("../", import.meta.url));
 const reportsRoot = join(root, "public", "reports");
 const outputPath = join(root, "public", "search-index.json");
+const hubOnly = process.argv.includes("--hub-only");
+const hubId = "knowledge-report-hub";
 
 const decodeEntities = (value) => value
   .replace(/&nbsp;/gi, " ")
@@ -51,6 +53,7 @@ const visibleText = (html) => {
 
 const index = {};
 for (const entry of readdirSync(reportsRoot, { withFileTypes: true })) {
+  if (hubOnly && entry.name !== hubId) continue;
   if (!entry.isDirectory()) continue;
   const path = join(reportsRoot, entry.name, "index.html");
   try {
@@ -61,15 +64,37 @@ for (const entry of readdirSync(reportsRoot, { withFileTypes: true })) {
   }
 }
 
+// Index the public report catalog through its existing workbench entry, not browser uploads.
+try {
+  const authority = JSON.parse(readFileSync(join(reportsRoot, "knowledge-report-hub/data/ai-industry-authority.json"), "utf8"));
+  if (authority.schema !== "clair-ai-industry-authority/v1" || !Array.isArray(authority.reports)) throw new Error("Invalid AI authority catalog");
+  const discoverable = authority.reports.filter((report) => !report.archived)
+    .flatMap(({ title, source, category, tags }) => jsonStrings([title, source, category, tags]));
+  index["knowledge-report-hub"] = `${index["knowledge-report-hub"] || "AI 行业情报站"} ${discoverable.join(" ")}`;
+} catch (error) {
+  if (hubOnly || error.code !== "ENOENT") throw error;
+}
+
 // Keep the public bilingual quote collection discoverable through its existing hub entry.
 try {
   const quotes = JSON.parse(readFileSync(join(reportsRoot, "knowledge-report-hub/data/ai-classic-quotes.json"), "utf8"));
   if (quotes.schema !== "clair-ai-classic-quotes/v1") throw new Error("Invalid AI quotes schema");
   index["knowledge-report-hub"] = `${index["knowledge-report-hub"] || "AI 行业情报站"} AI 经典语录 人物语录 观点对照 相近相反观点 ${jsonStrings(quotes.quotes).join(" ")} ${jsonStrings(quotes.comparisons || []).join(" ")}`;
 } catch (error) {
-  if (error.code !== "ENOENT") throw error;
+  if (hubOnly || error.code !== "ENOENT") throw error;
 }
 
+// A hub-only release must not replace other entries, including docs-only additions.
+if (hubOnly) {
+  const merged = [outputPath, join(root, "docs", "search-index.json")].map(path => {
+    const existing = JSON.parse(readFileSync(path, "utf8"));
+    if (typeof existing[hubId] !== "string" || !index[hubId]) throw new Error("Missing hub search entry");
+    existing[hubId] = index[hubId];
+    return [path, JSON.stringify(existing)];
+  });
+  for (const [path, contents] of merged) writeFileSync(path, contents);
+  console.log("已同步 AI 行业情报站搜索条目，保留两个索引的其他成果。");
+} else {
 // Preserve searchable content for results hosted in their own repositories.
 try {
   const external = JSON.parse(readFileSync(join(root, "catalog", "external-search-content.json"), "utf8"));
@@ -83,3 +108,4 @@ try {
 
 writeFileSync(outputPath, `${JSON.stringify(index)}\n`);
 console.log(`正文搜索索引已生成：${Object.keys(index).length} 份 HTML 成果。`);
+}

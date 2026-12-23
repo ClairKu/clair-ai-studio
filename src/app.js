@@ -225,16 +225,252 @@ const initialState = {
     },
   ],
   reports: [
-    {"id":"yingmi-mcp-nav-fields","groupId":"ai-platform","title":"盈米 MCP｜基金净值字段核查","url":"https://chatgpt.com/library?file_id=libfile_fde3_f-4a6a57b84fcc8191beae58b69e4414b1_53fe03be9fa08191800413876a437a2d&account_id=personal","preview":"yingmi-mcp-nav-fields.svg","pinned":false,"position":-53,"createdAt":"2026-12-22T14:40:28+08:00","modifiedAt":"2026-12-22T14:40:28+08:00","source":"公募基金净值字段、样例与验收清单。按本人账号权限打开。","access":"account","workType":"requirement-review","tags":["MCP","盈米 AI 开放平台","基金净值","接口验收"]},
-    {"id":"yingmi-mcp-skills-integration","groupId":"ai-platform","title":"盈米 MCP 与 Skills｜机构接入四问","url":"https://clairku.github.io/clair-ai-studio/reports/yingmi-mcp-skills-integration/","preview":"yingmi-mcp-skills-integration.svg","pinned":false,"position":-52,"createdAt":"2026-12-22T06:29:55.403Z","modifiedAt":"2026-12-22T06:29:55.403Z","source":"市场解读的信息来源、顾问客户洞察与持仓数据、私募产品研究、组合偏离与投委会观点。含逐题复制和偏离计算示例。","access":"production","workType":"reporting","tags":["MCP","Skills","机构服务","投委会","私募","资产配置","客户洞察","信息源","合规"]},
-    {"id":"yingmi-2027-three-lines-plan","groupId":"product-planning","title":"2027 三线产品规划｜顾问工作台 · 小顾 · 盈米 AI 开放平台：一个内核，三个界面","url":"https://clairku.github.io/clair-ai-studio/reports/yingmi-2027-three-lines-plan/","preview":"yingmi-2027-three-lines-plan.svg","pinned":false,"position":-44,"createdAt":"2026-12-13T10:10:00Z","modifiedAt":"2026-12-13T10:10:00Z","source":"以 2026-12-11 的产品项目进展为事实基线（核对日 12-13），对顾问工作台 Lodestar、AI 小顾、盈米 AI 开放平台三条线做 2027 年度规划：一个客户主线内核（同一份客户事实、同一套服务包、同一套权限与回执）+ 顾问／客户／生态三个界面；九场关键战役每线三场并各附验收指标；Q1 接通—Q2 试点—Q3 放大—Q4 结算的季度路线与四道闸门；客户结果／业务增长／组织效率／风险护栏四层指标；客户事实、交易办理、合规披露、渠道、财务结算、人与组织六类外部依赖；七项需在上半年拍板的决策与五条合规红线。事实标注证据日期，指标为目标方向与管理口径建议，非承诺值。","access":"production","workType":"product-planning","tags":["2027产品规划","顾问工作台","Lodestar","AI小顾","盈米AI开放平台","OAP","一个内核三个界面","季度路线图","指标体系","战略规划"]},
-    {"id":"a2ui-field-guide","groupId":"ai-platform","title":"A2UI 动图图解与盈米落地方案","url":"https://clairku.github.io/clair-ai-studio/reports/a2ui-field-guide/","preview":"a2ui-field-guide.svg","pinned":false,"position":-37,"createdAt":"2026-12-08T08:16:00Z","modifiedAt":"2026-12-08T08:16:00Z","source":"16 秒读懂 A2UI，试用账户诊断卡，查看 Lodestar 四周试点方案。","access":"production","workType":"product-planning","tags":["A2UI","生成式界面","账户诊断","Lodestar","AI 小顾"]},
-    {"id":"product-hiring-market-2026","groupId":"knowledge","title":"全球产品岗、AI 产品岗与 FDE 招聘研究","url":"https://clairku.github.io/clair-ai-studio/reports/product-hiring-market-2026/","preview":"product-hiring-market-2026.svg","pinned":false,"position":-36,"createdAt":"2026-12-08T07:15:00Z","modifiedAt":"2026-12-08T07:15:00Z","source":"人才市场研究 · 跨行业与金融","access":"production","workType":"data-analysis","tags":["产品管理","招聘与薪酬","金融科技","FDE"]},
-    {"id":"product-team-progress","groupId":"ai-workbench","title":"产品团队 · 项目进展看板","url":"https://clairku.github.io/clair-ai-studio/reports/product-team-progress/","preview":"product-team-progress.svg","pinned":true,"position":-34,"createdAt":"2026-12-04T03:24:00Z","modifiedAt":"2026-12-04T03:24:00Z","source":"项目进展、近期节点、待决事项及企微核对日期，每日三次更新。","access":"production","workType":"reporting","tags":["产品管理","项目进展","团队协作"]},
-    {"id":"yingmi-institutional-ai-pricing","groupId":"ai-platform","title":"盈米基金 AI 服务报价表（金融机构版）","url":"https://clairku.github.io/clair-ai-studio/reports/yingmi-institutional-ai-pricing/","preview":"yingmi-institutional-ai-pricing.svg","pinned":false,"position":-33,"createdAt":"2026-12-04T01:58:00Z","modifiedAt":"2026-12-04T01:58:00Z","source":"MCP 与 Skills 机构年包、积分补给包、服务清单及采购预算测算。","access":"production","workType":"reporting","tags":["机构报价","MCP","Skills","盈米开放平台"]},
-    {"id":"qieman-account-advisory-2","groupId":"product-planning","title":"且慢投顾 2.0 · 账户投顾服务方案","url":"https://clairku.github.io/clair-ai-studio/reports/qieman-account-advisory-2/","preview":"qieman-account-advisory-2.jpg","pinned":false,"position":-30,"createdAt":"2026-12-03T08:05:00Z","modifiedAt":"2026-12-03T08:05:00Z","source":"教育金账户的目标完成度、方案偏离度与优化建议。可模拟追加资金，并下载可编辑 PPT。","access":"production","workType":"product-planning","tags":["且慢","账户投顾","目标投顾"]},
     {
-      "id": "yingmi-ai-lab",
+      id: "yingmi-mcp-nav-fields",
+      groupId: "ai-platform",
+      title: "盈米 MCP｜基金净值字段核查",
+      url: "https://chatgpt.com/library?file_id=libfile_fde3_f-4a6a57b84fcc8191beae58b69e4414b1_53fe03be9fa08191800413876a437a2d&account_id=personal",
+      preview: "yingmi-mcp-nav-fields.svg",
+      pinned: false,
+      position: -53,
+      createdAt: "2026-12-22T14:40:28+08:00",
+      modifiedAt: "2026-12-22T14:40:28+08:00",
+      source: "公募基金净值字段、样例与验收清单。按本人账号权限打开。",
+      access: "account",
+      workType: "requirement-review",
+      tags: [
+        "MCP",
+        "盈米 AI 开放平台",
+        "基金净值",
+        "接口验收"
+      ]
+    },
+    {
+      id: "yingmi-mcp-skills-integration",
+      groupId: "ai-platform",
+      title: "盈米 MCP 与 Skills｜机构接入四问",
+      url: "https://clairku.github.io/clair-ai-studio/reports/yingmi-mcp-skills-integration/",
+      preview: "yingmi-mcp-skills-integration.svg",
+      pinned: false,
+      position: -52,
+      createdAt: "2026-12-22T06:29:55.403Z",
+      modifiedAt: "2026-12-22T06:29:55.403Z",
+      source: "市场解读的信息来源、顾问客户洞察与持仓数据、私募产品研究、组合偏离与投委会观点。含逐题复制和偏离计算示例。",
+      access: "production",
+      workType: "reporting",
+      tags: [
+        "MCP",
+        "Skills",
+        "机构服务",
+        "投委会",
+        "私募",
+        "资产配置",
+        "客户洞察",
+        "信息源",
+        "合规"
+      ]
+    },
+    {
+      id: "yingmi-2027-three-lines-plan",
+      groupId: "product-planning",
+      title: "2027 三线产品规划｜顾问工作台 · 小顾 · 盈米 AI 开放平台：一个内核，三个界面",
+      url: "https://clairku.github.io/clair-ai-studio/reports/yingmi-2027-three-lines-plan/",
+      preview: "yingmi-2027-three-lines-plan.svg",
+      pinned: false,
+      position: -44,
+      createdAt: "2026-12-13T10:10:00Z",
+      modifiedAt: "2026-12-13T10:10:00Z",
+      source: "以 2026-12-11 的产品项目进展为事实基线（核对日 12-13），对顾问工作台 Lodestar、AI 小顾、盈米 AI 开放平台三条线做 2027 年度规划：一个客户主线内核（同一份客户事实、同一套服务包、同一套权限与回执）+ 顾问／客户／生态三个界面；九场关键战役每线三场并各附验收指标；Q1 接通—Q2 试点—Q3 放大—Q4 结算的季度路线与四道闸门；客户结果／业务增长／组织效率／风险护栏四层指标；客户事实、交易办理、合规披露、渠道、财务结算、人与组织六类外部依赖；七项需在上半年拍板的决策与五条合规红线。事实标注证据日期，指标为目标方向与管理口径建议，非承诺值。",
+      access: "production",
+      workType: "product-planning",
+      tags: [
+        "2027产品规划",
+        "顾问工作台",
+        "Lodestar",
+        "AI小顾",
+        "盈米AI开放平台",
+        "OAP",
+        "一个内核三个界面",
+        "季度路线图",
+        "指标体系",
+        "战略规划"
+      ]
+    },
+    {
+      id: "a2ui-field-guide",
+      groupId: "ai-platform",
+      title: "A2UI 动图图解与盈米落地方案",
+      url: "https://clairku.github.io/clair-ai-studio/reports/a2ui-field-guide/",
+      preview: "a2ui-field-guide.svg",
+      pinned: false,
+      position: -37,
+      createdAt: "2026-12-08T08:16:00Z",
+      modifiedAt: "2026-12-08T08:16:00Z",
+      source: "16 秒读懂 A2UI，试用账户诊断卡，查看 Lodestar 四周试点方案。",
+      access: "production",
+      workType: "product-planning",
+      tags: [
+        "A2UI",
+        "生成式界面",
+        "账户诊断",
+        "Lodestar",
+        "AI 小顾"
+      ]
+    },
+    {
+      id: "product-hiring-market-2026",
+      groupId: "knowledge",
+      title: "全球产品岗、AI 产品岗与 FDE 招聘研究",
+      url: "https://clairku.github.io/clair-ai-studio/reports/product-hiring-market-2026/",
+      preview: "product-hiring-market-2026.svg",
+      pinned: false,
+      position: -36,
+      createdAt: "2026-12-08T07:15:00Z",
+      modifiedAt: "2026-12-08T07:15:00Z",
+      source: "人才市场研究 · 跨行业与金融",
+      access: "production",
+      workType: "data-analysis",
+      tags: [
+        "产品管理",
+        "招聘与薪酬",
+        "金融科技",
+        "FDE"
+      ]
+    },
+    {
+      id: "product-team-progress",
+      groupId: "ai-workbench",
+      title: "产品团队 · 项目进展看板",
+      url: "https://clairku.github.io/clair-ai-studio/reports/product-team-progress/",
+      preview: "product-team-progress.svg",
+      pinned: true,
+      position: -34,
+      createdAt: "2026-12-04T03:24:00Z",
+      modifiedAt: "2026-12-04T03:24:00Z",
+      source: "项目进展、近期节点、待决事项及企微核对日期，每日三次更新。",
+      access: "production",
+      workType: "reporting",
+      tags: [
+        "产品管理",
+        "项目进展",
+        "团队协作"
+      ]
+    },
+    {
+      id: "yingmi-institutional-ai-pricing",
+      groupId: "ai-platform",
+      title: "盈米基金 AI 服务报价表（金融机构版）",
+      url: "https://clairku.github.io/clair-ai-studio/reports/yingmi-institutional-ai-pricing/",
+      preview: "yingmi-institutional-ai-pricing.svg",
+      pinned: false,
+      position: -33,
+      createdAt: "2026-12-04T01:58:00Z",
+      modifiedAt: "2026-12-04T01:58:00Z",
+      source: "MCP 与 Skills 机构年包、积分补给包、服务清单及采购预算测算。",
+      access: "production",
+      workType: "reporting",
+      tags: [
+        "机构报价",
+        "MCP",
+        "Skills",
+        "盈米开放平台"
+      ]
+    },
+    {
+      id: "qieman-account-advisory-2",
+      groupId: "product-planning",
+      title: "且慢投顾 2.0 · 账户投顾服务方案",
+      url: "https://clairku.github.io/clair-ai-studio/reports/qieman-account-advisory-2/",
+      preview: "qieman-account-advisory-2.jpg",
+      pinned: false,
+      position: -30,
+      createdAt: "2026-12-03T08:05:00Z",
+      modifiedAt: "2026-12-03T08:05:00Z",
+      source: "教育金账户的目标完成度、方案偏离度与优化建议。可模拟追加资金，并下载可编辑 PPT。",
+      access: "production",
+      workType: "product-planning",
+      tags: [
+        "且慢",
+        "账户投顾",
+        "目标投顾"
+      ]
+    },
+    {
+      id: "product-team-annual-review-2026",
+      groupId: "product-planning",
+      title: "且慢产品团队 · 2026 年度复盘",
+      url: "https://clairku.github.io/clair-ai-studio/reports/product-team-annual-review-2026/",
+      preview: "product-team-annual-review-2026.svg",
+      pinned: false,
+      position: -43,
+      createdAt: "2026-12-09T10:35:00Z",
+      modifiedAt: "2026-12-09T10:35:00Z",
+      source: "复盘交易、顾问作业、AI 开放和设计协作，同时提供授权访问的内部完整版。",
+      access: "production",
+      workType: "reporting",
+      tags: [
+        "产品管理",
+        "年度复盘",
+        "组织能力"
+      ]
+    },
+    {
+      id: "global-ai-product-design-atlas",
+      groupId: "ai-platform",
+      title: "全球金融与通用 AI 产品官网视觉盘点",
+      url: "https://clairku.github.io/clair-ai-studio/reports/global-ai-product-design-atlas/",
+      preview: "global-ai-product-design-atlas.svg",
+      pinned: false,
+      position: -39,
+      createdAt: "2026-12-07T10:36:00Z",
+      modifiedAt: "2026-12-08T06:59:00Z",
+      source: "58 个品牌 · 66 份产品档案 · 196 张证据原图 · 45 张完整长图，含 14 家新增海外案例。",
+      access: "production",
+      workType: "competitive-research",
+      tags: [
+        "AI 产品",
+        "金融服务",
+        "官网视觉研究"
+      ]
+    },
+    {
+      id: "yingmi-ai-website-upgrade",
+      groupId: "ai-platform",
+      title: "盈米 AI 官网升级描述文档",
+      url: "https://clairku.github.io/clair-ai-studio/reports/yingmi-ai-website-upgrade/",
+      preview: "yingmi-ai-website-upgrade.svg",
+      pinned: false,
+      position: -38,
+      createdAt: "2026-12-07T09:00:00.000Z",
+      source: "官网升级范围、四类访客路径、首页文案与分期验收",
+      access: "production",
+      workType: "product-planning",
+      tags: [
+        "盈米 AI",
+        "官网",
+        "产品规划"
+      ]
+    },
+    {
+      id: "advisory-exit-review",
+      groupId: "product-planning",
+      title: "投顾解约方案 · 三项确认",
+      url: "https://chatgpt.com/library?file_id=libfile_fde3_f-37f6c0ed497481919020bdcdb43685c7_53fe03be9fa08191800413876a437a2d&account_id=personal",
+      preview: "advisory-exit-review.svg",
+      pinned: false,
+      position: -45,
+      createdAt: "2026-12-14T14:32:00Z",
+      modifiedAt: "2026-12-14T14:32:00Z",
+      source: "产品方案讨论稿，含路径对照、交互示例和群内确认稿。按原件账号权限打开。",
+      access: "account",
+      workType: "requirement-review",
+      tags: [
+        "投顾服务",
+        "产品评审"
+      ]
+    },
+    {
+      id: "yingmi-ai-lab",
       "groupId": "ai-platform",
       "title": "盈米 AI 实验室 · 金融应用创作平台",
       "url": "https://clairku.github.io/clair-ai-studio/reports/yingmi-ai-lab/",
@@ -254,7 +490,7 @@ const initialState = {
       ]
     },
     {
-      "id": "lodestar-launch-keynote-2026-12-01",
+      id: "lodestar-launch-keynote-2026-12-01",
       "groupId": "advisor-workbench",
       "title": "Lodestar｜AI-Native 顾问工作台 · 投顾大会产品发布 Keynote",
       "url": "https://clairku.github.io/clair-ai-studio/reports/lodestar-launch-keynote-2026-12-01/",
@@ -283,7 +519,7 @@ const initialState = {
       ]
     },
     {
-      "id": "yingmi-ai-product-evolution-2026-11-30",
+      id: "yingmi-ai-product-evolution-2026-11-30",
       "groupId": "ai-platform",
       "title": "盈米且慢 AI 产品能力演进历程｜从且慢 App、AI 小顾到开放平台、AI 实验室与顾问工作台",
       "url": "https://clairku.github.io/clair-ai-studio/apps/yingmi-ai-product-evolution-2026-11-30/",
@@ -296,7 +532,7 @@ const initialState = {
       "tags": ["且慢", "AI小顾", "AI开放平台", "AI实验室", "YingWork", "AI Market", "顾问工作台", "产品演进", "动画", "HTML"],
     },
     {
-      "id": "qieman-2027-product-team-okr",
+      id: "qieman-2027-product-team-okr",
       "groupId": "product-planning",
       "title": "2027 且慢产品团队 OKR｜把专业服务做成客户关系",
       "url": "https://clairku.github.io/clair-ai-studio/reports/qieman-2027-product-team-okr/",
@@ -311,7 +547,7 @@ const initialState = {
       "tags": ["且慢", "2027", "年度OKR", "产品规划", "客户关系", "AI小顾", "顾问工作台", "OAP", "AI实验室", "客户360", "财富档案", "组织效能", "HTML"]
     },
     {
-      "id": "qieman-2027-product-plan",
+      id: "qieman-2027-product-plan",
       "groupId": "product-planning",
       "title": "2027 且慢产品规划（七章整合版）｜把专业服务做成客户关系：三个前台·一套内核·全年四件事",
       "url": "https://clairku.github.io/clair-ai-studio/reports/qieman-2027-product-plan/",
@@ -343,7 +579,7 @@ const initialState = {
       ]
     },
     {
-      "id": "yingmi-qieman-2027-ai-plan",
+      id: "yingmi-qieman-2027-ai-plan",
       "groupId": "ai-platform",
       "title": "2027 盈米 AI 规划｜交易、实验室与开放平台",
       "url": "https://clairku.github.io/clair-ai-studio/reports/yingmi-qieman-2027-ai-plan/",
@@ -366,7 +602,7 @@ const initialState = {
       ]
     },
     {
-      "id": "qieman-customer-360-service-plan",
+      id: "qieman-customer-360-service-plan",
       "groupId": "product-planning",
       "title": "客户 360 与连续服务｜且慢产品规划",
       "url": "https://clairku.github.io/clair-ai-studio/reports/qieman-customer-360-service-plan/",
@@ -389,7 +625,7 @@ const initialState = {
       ]
     },
     {
-      "id": "qieman-lodestar-service-story",
+      id: "qieman-lodestar-service-story",
       "groupId": "advisor-workbench",
       "title": "会谈之后，电话之前｜且慢顾问工作台 Lodestar",
       "url": "https://clairku.github.io/clair-ai-studio/reports/qieman-lodestar-service-story/",
@@ -413,7 +649,7 @@ const initialState = {
       ]
     },
     {
-      "id": "qieman-lodestar-advisor-workbench",
+      id: "qieman-lodestar-advisor-workbench",
       "groupId": "advisor-workbench",
       "title": "Lodestar｜且慢顾问工作台",
       "url": "https://chatgpt.com/space/page_5e49db8dde6c8191b5770cda62c38a5b",
@@ -447,7 +683,7 @@ const initialState = {
       ]
     },
     {
-      "id": "mcp-strategy-detail-review",
+      id: "mcp-strategy-detail-review",
       "groupId": "ai-platform",
       "title": "盈米 MCP 策略详情页｜改版样稿",
       "url": "https://clairku.github.io/clair-ai-studio/reports/mcp-strategy-detail-review/",
@@ -469,7 +705,7 @@ const initialState = {
       ]
     },
     {
-      "id": "qieman-advisor-workbench-roadmap-2026-11-27",
+      id: "qieman-advisor-workbench-roadmap-2026-11-27",
       "groupId": "advisor-workbench",
       "title": "且慢投顾工作台 · 产品路线图",
       "url": "https://clairku.github.io/clair-ai-studio/reports/qieman-advisor-workbench-roadmap-2026-11-27/",
@@ -490,7 +726,7 @@ const initialState = {
       ]
     },
     {
-      "id": "qieman-2027-ten-figures-2026-11-27",
+      id: "qieman-2027-ten-figures-2026-11-27",
       "groupId": "product-planning",
       "title": "且慢 2027 产品规划 · 十张战略框架图",
       "url": "https://clairku.github.io/clair-ai-studio/reports/qieman-2027-ten-figures-2026-11-27/",
@@ -512,7 +748,7 @@ const initialState = {
       ]
     },
     {
-      "id": "qieman-advisory-service-framework-2026-11-26",
+      id: "qieman-advisory-service-framework-2026-11-26",
       "groupId": "product-planning",
       "title": "且慢如何规模化交付持续投顾服务｜2027 产品战略框架",
       "url": "https://clairku.github.io/clair-ai-studio/reports/qieman-advisory-service-framework-2026-11-26/",
@@ -535,7 +771,7 @@ const initialState = {
       ]
     },
     {
-      "id": "xiaogu-l3-service-diagrams-2026-11-26",
+      id: "xiaogu-l3-service-diagrams-2026-11-26",
       "groupId": "xiaogu",
       "title": "AI 小顾 L3 主动服务｜业务闭环、教育金规划与账户月报",
       "url": "https://clairku.github.io/clair-ai-studio/reports/xiaogu-l3-service-diagrams-2026-11-26/",
@@ -558,7 +794,7 @@ const initialState = {
       ]
     },
     {
-      "id": "qieman-2027-product-plan-2026-11-26",
+      id: "qieman-2027-product-plan-2026-11-26",
       "groupId": "product-planning",
       "title": "2027 且慢产品规划｜高客与顾问服务 · AI 生态",
       "url": "https://clairku.github.io/clair-ai-studio/reports/qieman-2027-product-plan-2026-11-26/",
@@ -592,32 +828,32 @@ const initialState = {
       workType: "product-demo",
       tags: ["且慢", "投顾工作台", "QAS", "短片脚本", "分镜", "旁白", "产品Demo", "AI-Native", "新客承接", "老客跟进", "客户360", "合规", "HTML", "生产"],
     },
-{
-  "id": "vip-advisor-two-scenarios-2026-11-25",
-  "groupId": "advisor-workbench",
-  "title": "VIP 顾问工作台｜规划交付与主动服务两大场景",
-  "url": "https://clairku.github.io/clair-ai-studio/reports/vip-advisor-two-scenarios-2026-11-25/",
-  "preview": "vip-advisor-two-scenarios-2026-11-25.svg",
-  "pinned": false,
-  "position": -5,
-  "createdAt": "2026-11-25T08:45:07.165848Z",
-  "modifiedAt": "2026-11-25T08:45:07.165848Z",
-  "source": "基于已归档 VIP 流程蓝图与顾问报告培训资料，设计目标变化后的规划交付、事件驱动的主动服务两条作业链；含现状断点、工作台自动化步骤、顾问决定点、交互演示、存量系统映射与试点指标。客户、金额及效果目标为演示或设计假设，生产接入待验收。",
-  "access": "production",
-  "workType": "product-planning",
-  "tags": [
-    "VIP",
-    "顾问工作台",
-    "财务规划",
-    "主动服务",
-    "SOP",
-    "服务闭环",
-    "交互演示",
-    "HTML"
-  ]
-},
     {
-      "id": "global-tamp-business-model-landscape-2026-11-25",
+      id: "vip-advisor-two-scenarios-2026-11-25",
+      groupId: "advisor-workbench",
+      title: "VIP 顾问工作台｜规划交付与主动服务两大场景",
+      url: "https://clairku.github.io/clair-ai-studio/reports/vip-advisor-two-scenarios-2026-11-25/",
+      preview: "vip-advisor-two-scenarios-2026-11-25.svg",
+      pinned: false,
+      position: -5,
+      createdAt: "2026-11-25T08:45:07.165848Z",
+      modifiedAt: "2026-11-25T08:45:07.165848Z",
+      source: "基于已归档 VIP 流程蓝图与顾问报告培训资料，设计目标变化后的规划交付、事件驱动的主动服务两条作业链；含现状断点、工作台自动化步骤、顾问决定点、交互演示、存量系统映射与试点指标。客户、金额及效果目标为演示或设计假设，生产接入待验收。",
+      access: "production",
+      workType: "product-planning",
+      tags: [
+        "VIP",
+        "顾问工作台",
+        "财务规划",
+        "主动服务",
+        "SOP",
+        "服务闭环",
+        "交互演示",
+        "HTML"
+      ]
+    },
+    {
+      id: "global-tamp-business-model-landscape-2026-11-25",
       "groupId": "advisor-workbench",
       "title": "海外 TAMP 全景分析｜商业模式、费率机制与竞争格局（平行研究）",
       "url": "https://clairku.github.io/clair-ai-studio/reports/global-tamp-business-model-landscape-2026-11-25/",
@@ -638,7 +874,7 @@ const initialState = {
       ]
     },
     {
-      "id": "presentation-archive-2026-11-25",
+      id: "presentation-archive-2026-11-25",
       "groupId": "reporting",
       "title": "近年汇报与原始档案｜2020—2026",
       "url": "https://clairku.github.io/clair-ai-studio/reports/presentation-archive-2026-11-25/",
@@ -660,7 +896,7 @@ const initialState = {
       ]
     },
     {
-      "id": "global-tamp-advisor-workspace-2026-11-25",
+      id: "global-tamp-advisor-workspace-2026-11-25",
       "groupId": "advisor-workbench",
       "title": "海外 TAMP 与顾问工作台｜26 个平台全景研究",
       "url": "https://clairku.github.io/clair-ai-studio/reports/global-tamp-advisor-workspace-2026-11-25/",
@@ -681,7 +917,7 @@ const initialState = {
       ]
     },
     {
-      "id": "investment-planning-agent-prd-2026-11-25",
+      id: "investment-planning-agent-prd-2026-11-25",
       "groupId": "advisor-workbench",
       "title": "投资规划 Agent · 产品需求精读版",
       "url": "https://chatgpt.com/library?file_id=libfile_fde3_f-d007424a3e088191b8740f5c5863a553_53fe03be9fa08191800413876a437a2d&account_id=personal",
@@ -701,7 +937,7 @@ const initialState = {
       ]
     },
     {
-      "id": "recent-reports-2026-11-24",
+      id: "recent-reports-2026-11-24",
       "groupId": "reporting",
       "title": "最近报告汇总｜11月17—24日 · 35项材料",
       "url": "https://clairku.github.io/clair-ai-studio/reports/recent-reports-2026-11-24/",
@@ -723,7 +959,7 @@ const initialState = {
       ]
     },
     {
-      "id": "pm-ecology-2026-11-24",
+      id: "pm-ecology-2026-11-24",
       "groupId": "product-planning",
       "title": "产品经理，下一站｜AI生态位与且慢转型",
       "url": "https://clairku.github.io/clair-ai-studio/reports/pm-ecology-2026-11-24/",
@@ -744,7 +980,7 @@ const initialState = {
       ]
     },
     {
-      "id": "qieman-2027-product-strategy-2026-11-23",
+      id: "qieman-2027-product-strategy-2026-11-23",
       "groupId": "product-planning",
       "title": "且慢2027产品规划｜客户、顾问、AI与增长",
       "url": "https://clairku.github.io/clair-ai-studio/reports/qieman-2027-product-strategy-2026-11-23/",
@@ -763,7 +999,7 @@ const initialState = {
       ]
     },
     {
-      "id": "qieman-2027-advisory-ai-plan-2026-11-23",
+      id: "qieman-2027-advisory-ai-plan-2026-11-23",
       "groupId": "product-planning",
       "title": "2027投顾业务与AI产品｜可视化规划",
       "url": "https://clairku.github.io/clair-ai-studio/reports/qieman-2027-advisory-ai-plan-2026-11-23/",
@@ -782,7 +1018,7 @@ const initialState = {
       ]
     },
     {
-      "id": "qieman-wealth-dossier-proposal-2026-11-23",
+      id: "qieman-wealth-dossier-proposal-2026-11-23",
       "groupId": "product-planning",
       "title": "且慢财富档案｜年终礼物与持续服务提案",
       "url": "https://clairku.github.io/clair-ai-studio/reports/qieman-wealth-dossier-proposal-2026-11-23/",
@@ -801,7 +1037,7 @@ const initialState = {
       ]
     },
     {
-      "id": "qieman-2026-code-investment-review-2026-11-23",
+      id: "qieman-2026-code-investment-review-2026-11-23",
       "groupId": "reporting",
       "title": "2026项目与代码投入复盘",
       "url": "https://clairku.github.io/clair-ai-studio/reports/qieman-2026-code-investment-review-2026-11-23/",
@@ -820,7 +1056,7 @@ const initialState = {
       ]
     },
     {
-      "id": "qieman-2026-product-review-2026-11-23",
+      id: "qieman-2026-product-review-2026-11-23",
       "groupId": "reporting",
       "title": "2026产品投入与变化复盘",
       "url": "https://clairku.github.io/clair-ai-studio/reports/qieman-2026-product-review-2026-11-23/",
@@ -839,7 +1075,7 @@ const initialState = {
       ]
     },
     {
-      "id": "qieman-2026-review-2027-development-2026-11-23",
+      id: "qieman-2026-review-2027-development-2026-11-23",
       "groupId": "reporting",
       "title": "产品团队2026复盘与2027发展报告",
       "url": "https://clairku.github.io/clair-ai-studio/reports/qieman-2026-review-2027-development-2026-11-23/",
@@ -858,7 +1094,7 @@ const initialState = {
       ]
     },
     {
-      "id": "qieman-2027-product-execution-plan-2026-11-23",
+      id: "qieman-2027-product-execution-plan-2026-11-23",
       "groupId": "product-planning",
       "title": "产品团队2027规划与执行方案",
       "url": "https://clairku.github.io/clair-ai-studio/reports/qieman-2027-product-execution-plan-2026-11-23/",
@@ -877,7 +1113,7 @@ const initialState = {
       ]
     },
     {
-      "id": "clair-2027-product-team-plan-2026-11-20",
+      id: "clair-2027-product-team-plan-2026-11-20",
       "groupId": "reporting",
       "title": "Clair｜2027产品团队工作计划",
       "url": "https://clairku.github.io/clair-ai-studio/reports/clair-2027-product-team-plan-2026-11-20/",
@@ -896,7 +1132,7 @@ const initialState = {
       ]
     },
     {
-      "id": "qieman-team-capability-memo-2026-11-20",
+      id: "qieman-team-capability-memo-2026-11-20",
       "groupId": "knowledge",
       "title": "2027产品团队组织能力改善备忘",
       "url": "https://clairku.github.io/clair-ai-studio/reports/qieman-team-capability-memo-2026-11-20/",
@@ -915,7 +1151,7 @@ const initialState = {
       ]
     },
     {
-      "id": "qieman-2027-team-work-plan-2026-11-20",
+      id: "qieman-2027-team-work-plan-2026-11-20",
       "groupId": "product-planning",
       "title": "且慢产品团队2027年工作计划｜11月20日版",
       "url": "https://clairku.github.io/clair-ai-studio/reports/qieman-2027-team-work-plan-2026-11-20/",
@@ -934,7 +1170,7 @@ const initialState = {
       ]
     },
     {
-      "id": "yingmi-ai-capability-standalone-2026-11-20",
+      id: "yingmi-ai-capability-standalone-2026-11-20",
       "groupId": "ai-platform",
       "title": "盈米AI能力清单｜独立快照版",
       "url": "https://clairku.github.io/clair-ai-studio/reports/yingmi-ai-capability-standalone-2026-11-20/",
@@ -953,7 +1189,7 @@ const initialState = {
       ]
     },
     {
-      "id": "dong-dezhi-investment-notes-2026-11-19",
+      id: "dong-dezhi-investment-notes-2026-11-19",
       "groupId": "research",
       "title": "董德志投资交易笔记｜可视化阅读",
       "url": "https://clairku.github.io/clair-ai-studio/reports/dong-dezhi-investment-notes-2026-11-19/",
@@ -972,7 +1208,7 @@ const initialState = {
       ]
     },
     {
-      "id": "r9aihub-product-review-2026-11-19",
+      id: "r9aihub-product-review-2026-11-19",
       "groupId": "ai-workbench",
       "title": "R9 AI Hub｜产品研究与功能测评",
       "url": "https://clairku.github.io/clair-ai-studio/reports/r9aihub-product-review-2026-11-19/",
@@ -991,7 +1227,7 @@ const initialState = {
       ]
     },
     {
-      "id": "recent-task-closeout-snapshot-2026-11-19",
+      id: "recent-task-closeout-snapshot-2026-11-19",
       "groupId": "reporting",
       "title": "近期任务收尾清单｜11月19日历史快照",
       "url": "https://clairku.github.io/clair-ai-studio/reports/recent-task-closeout-snapshot-2026-11-19/",
@@ -1010,7 +1246,7 @@ const initialState = {
       ]
     },
     {
-      "id": "yingmi-ai-build-report-2026-11-19",
+      id: "yingmi-ai-build-report-2026-11-19",
       "groupId": "ai-platform",
       "title": "盈米AI建设报告｜规模、深度与业务落地",
       "url": "https://clairku.github.io/clair-ai-studio/reports/yingmi-ai-build-report-2026-11-19/",
@@ -1029,7 +1265,7 @@ const initialState = {
       ]
     },
     {
-      "id": "advisor-qualifications-exams-2026-11-19",
+      id: "advisor-qualifications-exams-2026-11-19",
       "groupId": "advisor-workbench",
       "title": "财富顾问证照与考试全景梳理",
       "url": "https://clairku.github.io/clair-ai-studio/reports/advisor-qualifications-exams-2026-11-19/",
@@ -1048,7 +1284,7 @@ const initialState = {
       ]
     },
     {
-      "id": "qwen-app-deep-research-2026-11-18",
+      id: "qwen-app-deep-research-2026-11-18",
       "groupId": "ai-platform",
       "title": "千问App产品深度剖析与五份外部分析",
       "url": "https://clairku.github.io/clair-ai-studio/reports/qwen-app-deep-research-2026-11-18/",
@@ -1067,7 +1303,7 @@ const initialState = {
       ]
     },
     {
-      "id": "huatai-ai-research-2026-11-17",
+      id: "huatai-ai-research-2026-11-17",
       "groupId": "ai-platform",
       "title": "华泰证券AI能力全景调研",
       "url": "https://clairku.github.io/clair-ai-studio/reports/huatai-ai-research-2026-11-17/",
@@ -1086,7 +1322,7 @@ const initialState = {
       ]
     },
     {
-      "id": "strategy-dossier-2026-11-24",
+      id: "strategy-dossier-2026-11-24",
       "groupId": "research",
       "title": "策略全档案｜模型持仓与全部调仓",
       "url": "https://clairku.github.io/clair-ai-studio/reports/strategy-dossier-2026-11-24/",
@@ -1105,7 +1341,7 @@ const initialState = {
       ]
     },
     {
-      "id": "strategy-api-history-audit-2026-11-18",
+      id: "strategy-api-history-audit-2026-11-18",
       "groupId": "ai-platform",
       "title": "策略接口上线与渠道隔离溯源",
       "url": "https://clairku.github.io/clair-ai-studio/reports/strategy-api-history-audit-2026-11-18/",
@@ -1124,7 +1360,7 @@ const initialState = {
       ]
     },
     {
-      "id": "qwen-first-investor-personas-2026-11-18",
+      id: "qwen-first-investor-personas-2026-11-18",
       "groupId": "growth-insights",
       "title": "千问新投用户三大画像｜深蓝汇报单页",
       "url": "https://clairku.github.io/clair-ai-studio/reports/qwen-first-investor-personas-2026-11-18/",
@@ -1143,7 +1379,7 @@ const initialState = {
       ]
     },
     {
-      "id": "qieman-xiaogu-qwen-a2a-deck-2026-11-18",
+      id: "qieman-xiaogu-qwen-a2a-deck-2026-11-18",
       "groupId": "xiaogu",
       "title": "且慢AI小顾与千问A2A合作｜深蓝版PPT",
       "url": "https://clairku.github.io/clair-ai-studio/reports/qieman-xiaogu-qwen-a2a-deck-2026-11-18/",
@@ -1162,7 +1398,7 @@ const initialState = {
       ]
     },
     {
-      "id": "oap-strategy-groups-audit-2026-11-18",
+      id: "oap-strategy-groups-audit-2026-11-18",
       "groupId": "ai-platform",
       "title": "OAP策略分组授权核查｜网页重制版",
       "url": "https://clairku.github.io/clair-ai-studio/reports/oap-strategy-groups-audit-2026-11-18/",
@@ -1181,7 +1417,7 @@ const initialState = {
       ]
     },
     {
-      "id": "qwen-cooperation-six-questions-2026-11-18",
+      id: "qwen-cooperation-six-questions-2026-11-18",
       "groupId": "growth-insights",
       "title": "千问合作六问｜生产核查答复",
       "url": "https://clairku.github.io/clair-ai-studio/reports/qwen-cooperation-six-questions-2026-11-18/",
@@ -1200,7 +1436,7 @@ const initialState = {
       ]
     },
     {
-      "id": "private-fund-single-page-series-2026-11-17",
+      id: "private-fund-single-page-series-2026-11-17",
       "groupId": "advisor-workbench",
       "title": "私募产品一页通｜财务规划同版系列",
       "url": "https://clairku.github.io/clair-ai-studio/reports/private-fund-single-page-series-2026-11-17/",
@@ -1219,7 +1455,7 @@ const initialState = {
       ]
     },
     {
-      "id": "private-fund-product-pages-2026-11-17",
+      id: "private-fund-product-pages-2026-11-17",
       "groupId": "advisor-workbench",
       "title": "私募产品页面｜九页主页面与完整信息",
       "url": "https://clairku.github.io/clair-ai-studio/reports/private-fund-product-pages-2026-11-17/",
@@ -1238,7 +1474,7 @@ const initialState = {
       ]
     },
     {
-      "id": "pm-ai-transformation-2026-11-24",
+      id: "pm-ai-transformation-2026-11-24",
       "groupId": "product-planning",
       "title": "AI时代产品团队的战略价值｜前沿研究与转型招聘策略",
       "url": "https://clairku.github.io/clair-ai-studio/reports/pm-ai-transformation-2026-11-24/",
@@ -1262,7 +1498,7 @@ const initialState = {
       ]
     },
     {
-      "id": "private-wealth-memory-2026-11-24",
+      id: "private-wealth-memory-2026-11-24",
       "groupId": "product-planning",
       "title": "且慢财富记忆｜真实账户私密版",
       "url": "https://clairku.github.io/clair-ai-studio/reports/private-wealth-memory-2026-11-24/",
@@ -1284,7 +1520,7 @@ const initialState = {
       ]
     },
     {
-      "id": "qieman-companionship-wealth-memory-2026-11-23",
+      id: "qieman-companionship-wealth-memory-2026-11-23",
       "groupId": "product-planning",
       "title": "且慢陪伴写作｜一封信、财富档案与财富记忆",
       "url": "https://clairku.github.io/clair-ai-studio/reports/qieman-companionship-wealth-memory-2026-11-23/",
@@ -1308,7 +1544,7 @@ const initialState = {
       ]
     },
     {
-      "id": "r9-site-study-2026-11-19",
+      id: "r9-site-study-2026-11-19",
       "groupId": "ai-workbench",
       "title": "R9 AI Hub｜全站研读与交互复刻",
       "url": "https://r9-study-clair.clairku.chatgpt.site",
@@ -1332,7 +1568,7 @@ const initialState = {
       ]
     },
     {
-      "id": "r9-full-results-2026-11-19",
+      id: "r9-full-results-2026-11-19",
       "groupId": "advisor-workbench",
       "title": "R9 AI Hub｜全站结果复刻",
       "url": "https://clairku.github.io/clair-ai-studio/reports/r9-full-results-2026-11-19/",
@@ -5992,6 +6228,12 @@ const initialState = {
 };
 
 const WORK_TYPE_BY_REPORT = {
+  "product-team-annual-review-2026": "reporting",
+  "global-ai-product-design-atlas": "competitive-research",
+  "yingmi-ai-website-upgrade": "product-planning",
+  "advisory-exit-review": "requirement-review",
+  "product-hiring-market-2026": "data-analysis",
+  "qieman-account-advisory-2": "product-planning",
   "yingmi-mcp-nav-fields": "requirement-review",
   "yingmi-mcp-skills-integration": "reporting",
   "qieman-2027-product-team-okr": "product-planning",
@@ -6205,6 +6447,12 @@ const WORK_TYPE_BY_REPORT = {
 };
 
 const TOPIC_BY_REPORT = {
+  "product-team-annual-review-2026": "product-planning",
+  "global-ai-product-design-atlas": "ai-platform",
+  "yingmi-ai-website-upgrade": "ai-platform",
+  "advisory-exit-review": "product-planning",
+  "product-hiring-market-2026": "knowledge",
+  "qieman-account-advisory-2": "product-planning",
   "yingmi-mcp-nav-fields": "ai-platform",
   "yingmi-mcp-skills-integration": "ai-platform",
   "qieman-2027-product-team-okr": "product-planning",

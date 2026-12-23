@@ -1,6 +1,6 @@
 {
   "schema": "clair-ai-classic-quotes/v1",
-  "updatedAt": "2026-11-19",
+  "updatedAt": "2026-12-23",
   "editorialNote": "仅收录可追溯的公开一手原话；原文为短摘引，完整语境请回到来源。中文原文配英文编辑译文，英文原文配中文编辑译文。核心论点、解读及关系由编辑整理，不代表原作者背书或双方曾直接辩论。经典/近年以2025年为当前分界，不是价值排名；核验日期不等于发言日期，近年不声称穷尽每人的最新言论。人物按主要归档身份计数，合著保留完整署名；机构与职位均尽量按发言时记录。",
   "quotes": [
     {
@@ -779,6 +779,11 @@
           "targetId": "zuckerberg-open-safer-2024",
           "type": "complement",
           "reason": "同一人物围绕「开源与闭源」的不同切面：一条讨论开源与闭源模型能力差距的方向，另一条讨论开放模型的安全性；需保留各自日期与场合，不能仅凭先后认定立场改变。"
+        },
+        {
+          "targetId": "huang-open-models-innovation-2026",
+          "type": "complement",
+          "reason": "扎克伯格谈开源模型是否追近闭源模型；黄仁勋谈开放模型能否支持创新和审查。能力与开放带来的用途是两个问题。"
         }
       ]
     },
@@ -2280,6 +2285,11 @@
           "targetId": "amodei-human-purpose-2026",
           "type": "complement",
           "reason": "李飞飞提出增强人类能力的设计方向；Amodei讨论经济贡献与自我价值的关系。"
+        },
+        {
+          "targetId": "brynjolfsson-augment-capabilities-2026",
+          "type": "similar",
+          "reason": "两人都以增强人的能力为方向；Brynjolfsson 讨论研究机构的研发取向和收益共享，李飞飞从空间智能谈人的主体性与尊严。"
         }
       ],
       "originalLanguage": "en",
@@ -2321,6 +2331,11 @@
           "targetId": "andrew-ng-software-demand-2026",
           "type": "complement",
           "reason": "同一人物围绕「软件开发」的不同切面：一条讨论AI 辅助开发中的工作方式变化，另一条讨论开发效率提升与软件劳动需求；需保留各自日期与场合，不能仅凭先后认定立场改变。"
+        },
+        {
+          "targetId": "andrew-ng-learning-hints-2026",
+          "type": "complement",
+          "reason": "同一作者讨论两个目标：专业开发可以把执行交给工具，学习练习还需要保留能让学员独立掌握技能的步骤。"
         }
       ],
       "originalLanguage": "en",
@@ -2509,6 +2524,11 @@
           "reason": "Mark Zuckerberg · 马克·扎克伯格强调开放生态与分散权力，Yoshua Bengio要求开发者先向独立专家证明安全。"
         },
         {
+          "targetId": "amodei-explicit-uncertainty-2026",
+          "type": "complement",
+          "reason": "Amodei 坦承不能保证未来结果；Bengio 主张独立专家审查训练和部署的安全证据。一个说明不能预先保证，另一个提出可执行的问责门槛。"
+        },
+        {
           "targetId": "amodei-urgency-2026",
           "type": "complement",
           "reason": "Dario Amodei · 达里奥·阿莫代伊呼吁及时准备风险，Yoshua Bengio提出独立安全举证的制度要求；紧迫感需要落到可检验的行动。"
@@ -2522,6 +2542,16 @@
           "targetId": "bengio-safety-research-incentives-2026",
           "type": "complement",
           "reason": "同一人物围绕「治理」的不同切面：一条讨论前沿 AI 的训练和部署准入，另一条讨论安全研究者所在机构的激励与职业选择；需保留各自日期与场合，不能仅凭先后认定立场改变。"
+        },
+        {
+          "targetId": "amodei-verify-safety-practice-2026",
+          "type": "complement",
+          "reason": "Bengio 要求开发者向独立专家举证；Amodei 讨论独立评估者需有足够访问来验证风险控制是否按声明运行。"
+        },
+        {
+          "targetId": "bleich-independent-access-2026",
+          "type": "complement",
+          "reason": "Bleich 提议评估者在开发机构获得深入访问；Bengio 要求机构向独立专家举证。前者讨论怎么接触证据，后者讨论谁负举证责任。"
         }
       ],
       "originalLanguage": "en",
@@ -3639,6 +3669,11 @@
           "targetId": "hassabis-closed-loop-caution-2026",
           "type": "similar",
           "reason": "Amodei提出放慢前沿能力提升节奏；Hassabis特别警惕缺少人类审查的闭环递归改进。"
+        },
+        {
+          "targetId": "pachocki-perplexity-limits-2026",
+          "type": "complement",
+          "reason": "Amodei提出给安全验证争取时间；Pachocki进一步主张用困惑度及其他测量定义跨实验室共同上限和解锁条件。"
         }
       ],
       "originalLanguage": "en",
@@ -3971,6 +4006,11 @@
           "targetId": "gomez-security-mission-critical-2025",
           "type": "complement",
           "reason": "同一人物围绕「企业AI」的不同切面：一条讨论企业 AI 的安全、隐私与部署要求，另一条讨论主权 AI 与组织技术控制权；需保留各自日期与场合，不能仅凭先后认定立场改变。"
+        },
+        {
+          "targetId": "nadella-model-coupling-2026",
+          "type": "complement",
+          "reason": "Gomez概括组织对技术控制权的要求，Nadella说明数据、应用和模型耦合如何形成实际架构约束。"
         }
       ],
       "originalLanguage": "en",
@@ -4060,6 +4100,1288 @@
       "verifiedAt": "2026-11-19",
       "era": "contemporary",
       "personName": "Aravind Srinivas"
+    },
+    {
+      "id": "pachocki-perplexity-limits-2026",
+      "relatedReportIds": [
+        "authority-openai-perplexity-intelligence-2026"
+      ],
+      "quoteEn": "common limits, based on perplexity and other measurements",
+      "quoteZh": "基于困惑度及其他测量设定共同上限。",
+      "speaker": "Jakub Pachocki",
+      "speakerId": "jakub-pachocki",
+      "speakerRole": "OpenAI 首席科学家；以本人署名文章作者身份发表",
+      "organization": "OpenAI",
+      "organizationId": "openai",
+      "date": "2026-11-22",
+      "dateLabel": "2026 年 11 月 22 日 · 官方文章发表日",
+      "occasion": "OpenAI 署名文章《Perplexity and Intelligence》",
+      "context": "Pachocki 首次公开 OpenAI 自 GPT-3.5 起在固定内部留出集上跟踪的若干 log-perplexity 位置，并提出把可比的底层测量用于行业透明度、共同限速与逐级解锁。",
+      "target": "前沿模型开发的共同测量、透明度与能力推进上限",
+      "thesis": "前沿开发节奏可以尝试绑定到共同测量和明确的监控里程碑，而不只依赖厂商各自声明。",
+      "interpretation": "这把“谨慎推进”推进为可讨论的治理结构：先定义可转移的指标，再规定上限和跨越条件。但困惑度只能作为一组信号之一，不能取代任务评测、外部红队和真实部署监控。",
+      "caveat": "该提案仍未解决跨实验室数据集与训练语料差异；OpenAI 披露的数据来自不公开的内部代码留出集。0.68—0.70 的能力窗口是作者外推，不是已验证阈值。本条是政策主张，不表示行业已同意共同限速。",
+      "topics": [
+        "困惑度",
+        "安全治理",
+        "发展节奏",
+        "透明度"
+      ],
+      "source": {
+        "title": "Perplexity and Intelligence — Jakub Pachocki / OpenAI",
+        "url": "https://openai.com/index/perplexity-and-intelligence/",
+        "locator": "正文第 18 段，I further propose 开头句中的连续短语；页首列明 November 22, 2026 与作者、职务。",
+        "type": "本人署名、所属机构官方发布的完整文章"
+      },
+      "relations": [
+        {
+          "targetId": "amodei-pace-frontier-2026",
+          "type": "complement",
+          "reason": "Amodei提出给安全验证争取时间；Pachocki进一步主张用困惑度及其他测量定义跨实验室共同上限和解锁条件。"
+        },
+        {
+          "targetId": "pachocki-perplexity-task-gap-2026",
+          "type": "complement",
+          "reason": "同一作者一条提出共同测量与限速框架，另一条主动说明困惑度不直接对应有意义任务；指标价值与局限需要一起阅读。"
+        }
+      ],
+      "originalLanguage": "en",
+      "verifiedAt": "2026-11-24",
+      "era": "contemporary",
+      "personName": "Jakub Pachocki"
+    },
+    {
+      "id": "pachocki-perplexity-task-gap-2026",
+      "relatedReportIds": [
+        "authority-openai-perplexity-intelligence-2026"
+      ],
+      "quoteEn": "Perplexity does not directly correspond to a task we care about.",
+      "quoteZh": "困惑度并不直接对应我们关心的某项任务。",
+      "speaker": "Jakub Pachocki",
+      "speakerId": "jakub-pachocki",
+      "speakerRole": "OpenAI 首席科学家；以本人署名文章作者身份发表",
+      "organization": "OpenAI",
+      "organizationId": "openai",
+      "date": "2026-11-22",
+      "dateLabel": "2026 年 11 月 22 日 · 官方文章发表日",
+      "occasion": "OpenAI 署名文章《Perplexity and Intelligence》",
+      "context": "在提出以预训练损失支持跨实验室透明度和共同限速后，作者逐项列出困惑度的缺陷，包括数据集不可比、与可行动任务脱节、遗漏后训练能力和固有下限未知。",
+      "target": "困惑度作为通用能力与安全治理指标的适用边界",
+      "thesis": "底层训练信号可以提供长期趋势，但不能替代任务、行为和部署层评测。",
+      "interpretation": "建立共同门槛时，应把困惑度放进多指标体系：它可能提示能力底座变化，却不能单独告诉决策者模型会完成什么任务、产生什么风险或是否适合发布。",
+      "caveat": "这是作者对自己提案的限制说明，不等于困惑度完全无用；文章也没有给出可直接跨实验室换算的替代指标或公开校准集。",
+      "topics": [
+        "困惑度",
+        "评测边界",
+        "安全治理",
+        "透明度"
+      ],
+      "source": {
+        "title": "Perplexity and Intelligence — Jakub Pachocki / OpenAI",
+        "url": "https://openai.com/index/perplexity-and-intelligence/",
+        "locator": "Perplexity as a shared metric has challenges 列表第二项首句；页首列明 November 22, 2026 与作者、职务。",
+        "type": "本人署名、所属机构官方发布的完整文章"
+      },
+      "relations": [
+        {
+          "targetId": "pachocki-perplexity-limits-2026",
+          "type": "complement",
+          "reason": "同一作者一条提出共同测量与限速框架，另一条主动说明困惑度不直接对应有意义任务；指标价值与局限需要一起阅读。"
+        }
+      ],
+      "originalLanguage": "en",
+      "verifiedAt": "2026-11-24",
+      "era": "contemporary",
+      "personName": "Jakub Pachocki"
+    },
+    {
+      "id": "nadella-model-coupling-2026",
+      "quoteEn": "The fundamental choice is more the architectural choice inside of the customer or the firm on how you want the coupling.",
+      "quoteZh": "根本选择更多在于客户或企业自身的架构，即希望各层之间如何耦合。",
+      "speaker": "Satya Nadella · 萨提亚·纳德拉",
+      "speakerId": "satya-nadella",
+      "personName": "Satya Nadella · 萨提亚·纳德拉",
+      "speakerRole": "Microsoft 董事长兼首席执行官",
+      "organization": "Microsoft",
+      "organizationId": "microsoft-ai",
+      "date": "2026-11-17",
+      "dateLabel": "2026 年 11 月 17 日 · 活动日，官方文字稿页首确认",
+      "occasion": "Microsoft Ignite 投资者问答",
+      "context": "Morgan Stanley 分析师 Adam Wood 询问企业为何要在 Foundry 和 Copilot 中路由多个模型，而不是整套使用一家前沿实验室的产品。Nadella 讨论数据、应用和模型之间的耦合，并承认企业可以有意选择一体化方案。",
+      "target": "企业 AI 应用、模型与数据层的架构绑定",
+      "thesis": "采用全栈方案或多模型路由，是企业对性能、可迁移性和控制权作出的架构选择。",
+      "interpretation": "评估供应商时可分别检验数据能否带走、工作流能否移植、模型能否替换。数据的法定所有权与架构上的可迁移性要分别核验。",
+      "caveat": "这是参与竞争的供应商管理层观点，不构成对任何服务数据权属的法律判断。实际迁移成本和可替换程度仍需以合同、系统设计及测试为准。",
+      "topics": [
+        "企业AI",
+        "多模型路由",
+        "技术控制权",
+        "架构"
+      ],
+      "source": {
+        "title": "Microsoft Ignite: Investor Q&A with Satya Nadella",
+        "url": "https://www.microsoft.com/en-us/investor/events/fy-2027/latest-from-satya",
+        "locator": "Adam Wood（Morgan Stanley）关于 Foundry 和 Copilot 的提问后，SATYA NADELLA 回答开头第二句。",
+        "type": "机构投资者关系网页的官方完整文字稿"
+      },
+      "relations": [
+        {
+          "targetId": "gomez-sovereign-control-2026",
+          "type": "complement",
+          "reason": "Nadella从模型、应用和数据之间的架构绑定讨论企业选择，Gomez从主权 AI 讨论技术栈控制权。两条观点可用于区分供应商选择与系统实际可控性。"
+        },
+        {
+          "targetId": "suleyman-substitutable-models-2026",
+          "type": "tension",
+          "reason": "Nadella 允许企业自主选择耦合程度，Suleyman 更强调模型可替换性带来的韧性；两者是架构取舍而非直接反对。"
+        }
+      ],
+      "originalLanguage": "en",
+      "verifiedAt": "2026-11-25",
+      "era": "contemporary"
+    },
+    {
+      "id": "altman-brockman-openai-human-control-2026",
+      "quoteEn": "We must preserve individual agency, freedom, and humanity’s control over its own future.",
+      "quoteZh": "我们必须保有个人的自主决定权与自由，并让人类掌控自己的未来。",
+      "speaker": "Sam Altman、Greg Brockman 与 OpenAI（共同署名）",
+      "speakerId": "sam-altman",
+      "personName": "Sam Altman · 萨姆·奥尔特曼",
+      "speakerRole": "OpenAI 联合创始人兼 CEO、联合创始人兼总裁，与 OpenAI 共同署名",
+      "organization": "OpenAI",
+      "organizationId": "openai",
+      "date": "2026-11-30",
+      "dateLabel": "2026 年 11 月 30 日 · OpenAI 官方文章发布日期",
+      "occasion": "OpenAI 官方共同署名文章《People must remain in control of the future》",
+      "context": "署名各方讨论竞争环境下如何建立共同的前沿 AI 保障标准。原文保留继续开发的价值，但主张提升到更高能力前要有充分保障。",
+      "target": "前沿 AI 的能力上限、监测与人类对系统的控制",
+      "thesis": "进步不能由能力本身决定；跨过能力阈值前，应能展示相称保障。",
+      "interpretation": "这把人类控制从价值目标具体化为两类假设：能力限制如何演变，以及跨越每一道门槛要拿出什么安全证据。可监测性只是所提第一道门槛的重点，不代表完整认证。",
+      "caveat": "这是共同署名文中的提议，不属于某一个人的独立发言，也不是已达成的行业规范、独立验证或未来模型可控性的证明。",
+      "topics": [
+        "前沿AI",
+        "人类控制",
+        "安全标准",
+        "能力阈值"
+      ],
+      "source": {
+        "title": "People must remain in control of the future — OpenAI",
+        "url": "https://openai.com/index/people-must-remain-in-control-of-the-future/",
+        "locator": "页首日期与 By… 署名；正文第二段最后一句；后文 Two principles 说明共同标准。",
+        "type": "机构官方共同署名文章"
+      },
+      "relations": [
+        {
+          "targetId": "amodei-pacing-pretraining-delay-2026",
+          "type": "complement",
+          "reason": "共同署名文强调跨实验室标准；Amodei 描述单家机构如何先把安全门槛落实在决策时点。两者并非同一指标。"
+        },
+        {
+          "targetId": "suleyman-problem-oriented-hsi-2025",
+          "type": "complement",
+          "reason": "共同文章着眼跨机构的能力与保障阈值，Suleyman 着眼应用目标和领域边界；两者从不同层级讨论人类控制。"
+        },
+        {
+          "targetId": "bleich-sovereign-participation-2026",
+          "type": "complement",
+          "reason": "Bleich 强调各国参与决定应用方式；Altman、Brockman 与 OpenAI 的共同文章强调人的自主与控制。两者分别提出国家和个人层级的参与，不等于同一种政策安排。"
+        }
+      ],
+      "originalLanguage": "en",
+      "verifiedAt": "2026-12-01",
+      "era": "contemporary",
+      "relatedReportIds": [
+        "authority-openai-frontier-risk-lifecycle-2026",
+        "authority-openai-perplexity-intelligence-2026"
+      ]
+    },
+    {
+      "id": "amodei-pacing-pretraining-delay-2026",
+      "quoteEn": "We therefore delayed the pretraining of our next model by at least six weeks",
+      "quoteZh": "因此，我们把下一款模型的预训练推迟了至少六周。",
+      "speaker": "Dario Amodei · 达里奥·阿莫代伊",
+      "speakerId": "dario-amodei",
+      "personName": "Dario Amodei · 达里奥·阿莫代伊",
+      "speakerRole": "Anthropic 联合创始人、CEO；本人署名文章",
+      "organization": "Anthropic",
+      "organizationId": "anthropic",
+      "date": "2026-11",
+      "dateLabel": "2026 年 11 月 · 作者原页只标月份；不以媒体报道日期补作原文日",
+      "occasion": "本人文章《We Must Pace the Frontier, Part 2》",
+      "context": "作者说公司提高了对下一代模型的安全和对齐要求，下一款模型预训练计划由 11 月移到 1 月，若进展未达预期还会延后。",
+      "target": "单个前沿模型启动预训练的安全决策门槛",
+      "thesis": "若安全保障未达到设定标准，可推迟下一代模型的预训练。",
+      "interpretation": "这是一项有时间成本的具体决定，不只是对安全原则表态。应进一步看重启所需的证据和独立问责，不能仅凭延后时间评定安全水平。",
+      "caveat": "作者称是事前主动调整、非事故所致；小规模研发并未全部停下。未来何时重启及安全成效尚不能仅凭自述核实。",
+      "topics": [
+        "前沿AI",
+        "发展节奏",
+        "安全治理",
+        "预训练"
+      ],
+      "source": {
+        "title": "We Must Pace the Frontier, Part 2 — Dario Amodei",
+        "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
+        "locator": "第五项 Pacing the Frontier，首段第二句的前半句；页首日期 November 2026。",
+        "type": "作者本人网站文章"
+      },
+      "relations": [
+        {
+          "targetId": "altman-brockman-openai-human-control-2026",
+          "type": "complement",
+          "reason": "Amodei 提供单家实验室的应用案例；OpenAI 共同署名文将此类取舍放到共同规则与可监测性证据中讨论。"
+        }
+      ],
+      "originalLanguage": "en",
+      "verifiedAt": "2026-12-01",
+      "era": "contemporary",
+      "relatedReportIds": [
+        "authority-openai-frontier-risk-lifecycle-2026",
+        "authority-openai-perplexity-intelligence-2026"
+      ]
+    },
+    {
+      "id": "jassy-trainium-outside-aws-2026",
+      "quoteEn": "With Trainium demand so strong, customers continue encouraging us to make it available outside of AWS.",
+      "quoteZh": "Trainium 的需求很旺，客户持续鼓励我们让它也能在 AWS 之外使用。",
+      "speaker": "Andy Jassy · 安迪·贾西",
+      "speakerId": "andy-jassy",
+      "personName": "Andy Jassy · 安迪·贾西",
+      "speakerRole": "Amazon 总裁兼首席执行官",
+      "organization": "Amazon / AWS",
+      "organizationId": "amazon-aws",
+      "date": "2026-10-29",
+      "dateLabel": "2026 年 10 月 29 日财报电话会；引语由 Amazon 于 10 月 30 日刊载",
+      "occasion": "Amazon 2026 年第三季度财报电话会",
+      "context": "介绍自研芯片需求，谈到客户希望把 Trainium 带到 AWS 之外；下一句给出 2027 年末的意向。",
+      "target": "自研 AI 芯片从自有公有云扩展到外部使用的可能性",
+      "thesis": "客户需求正在推动 Amazon 考虑扩大其自研算力的分销或部署范围。",
+      "interpretation": "这给新产品的算力路线图加上商业渠道一层。评估时要区分现有云服务用量、未来外部部署与独立芯片收入。",
+      "caveat": "这是管理层在财报电话会的前瞻性表述，不是外部芯片现货、已交付或额外确认收入；保留实际发言日期，不作本日新发言。",
+      "topics": [
+        "Trainium",
+        "云基础设施",
+        "算力分销",
+        "商业模式"
+      ],
+      "relatedReportIds": [
+        "authority-amazon-trainium3sr-reinvent-2026",
+        "authority-gartner-global-ai-spend-2026"
+      ],
+      "source": {
+        "title": "Q3 Earnings: Andy Jassy on why demand for Amazon’s custom chips keeps growing",
+        "url": "https://www.aboutamazon.com/news/company-news/amazon-custom-chips-demand-q3-2026-earnings",
+        "locator": "官方引录中 Trainium 的段落，末句 We intend to do so late in 2027 之前。财报 IR 的 Conference Call Information 确认活动日。",
+        "type": "所属机构发布的财报电话会本人直接引语",
+        "dateSourceUrl": "https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Third-Quarter-Results/"
+      },
+      "relations": [
+        {
+          "targetId": "huang-compliance-safeguards-2026",
+          "type": "complement",
+          "reason": "Jassy谈算力供给如何跨出单一平台；Huang谈供应商扩展合规保障。联读可将商业可用性与合规可用性分开。"
+        }
+      ],
+      "originalLanguage": "en",
+      "verifiedAt": "2026-12-02",
+      "era": "contemporary"
+    },
+    {
+      "id": "huang-compliance-safeguards-2026",
+      "quoteEn": "We are expanding our compliance programs and safeguards",
+      "quoteZh": "我们正在扩大合规计划，并加强保障措施。",
+      "speaker": "Jensen Huang · 黄仁勋",
+      "speakerId": "jensen-huang",
+      "personName": "Jensen Huang · 黄仁勋",
+      "speakerRole": "NVIDIA 总裁兼首席执行官",
+      "organization": "NVIDIA",
+      "organizationId": "nvidia",
+      "date": "2026-11-30",
+      "dateLabel": "2026 年 11 月 30 日 · 公司公告发布日期，未单列发言时间",
+      "occasion": "NVIDIA 扩大出口管制合规计划的新闻公告",
+      "context": "公司公告拟强化芯片销售、部署和访问的合规管理，并说明新设合规负责人等组织安排。",
+      "target": "AI 基础设施供应商自身的交付与访问治理",
+      "thesis": "合规要随供应商的销售、部署和访问范围扩展，成为运营职责。",
+      "interpretation": "在评估算力可得性时，应把芯片数量与可合规取得、部署和使用分开。管理层声明适合观察流程承诺，不适合作成果核验。",
+      "caveat": "所引为公司官方声明的短节选，不等于法规解释、新法生效、独立审计或具体交易的合规结论；不是闭门听证实录。",
+      "topics": [
+        "AI芯片",
+        "供应链治理",
+        "出口管制",
+        "公司治理"
+      ],
+      "relatedReportIds": [
+        "authority-amazon-trainium3sr-reinvent-2026",
+        "authority-eu-emr-ai-2026"
+      ],
+      "source": {
+        "title": "NVIDIA Announces Expanded National Security and Export Controls Compliance Programs",
+        "url": "https://nvidianews.nvidia.com/news/nvidia-announces-expanded-national-security-and-export-controls-compliance-programs",
+        "locator": "公告日期下方，Jensen Huang 总裁兼首席执行官署名引语的第二句起首。",
+        "type": "所属机构正式公告中的直接引语"
+      },
+      "relations": [
+        {
+          "targetId": "jassy-trainium-outside-aws-2026",
+          "type": "complement",
+          "reason": "Huang关注供应商可持续合规，Jassy关注客户推动分销扩展；两者是不同机构、不同商业对象的互补视角。"
+        },
+        {
+          "targetId": "huang-export-rule-authority-2026",
+          "type": "complement",
+          "reason": "同一发言人的两种层级：11 月 30 日公司公告谈扩大合规能力，12 月 1 日国会问答谈规则制定与企业服从。两者都不能独立核证实际执行。"
+        }
+      ],
+      "originalLanguage": "en",
+      "verifiedAt": "2026-12-02",
+      "era": "contemporary"
+    },
+    {
+      "id": "suleyman-problem-oriented-hsi-2025",
+      "speaker": "Mustafa Suleyman · 穆斯塔法·苏莱曼",
+      "speakerId": "mustafa-suleyman",
+      "personName": "Mustafa Suleyman · 穆斯塔法·苏莱曼",
+      "speakerRole": "Microsoft AI 首席执行官",
+      "organization": "Microsoft AI",
+      "organizationId": "microsoft-ai",
+      "originalLanguage": "en",
+      "verifiedAt": "2026-12-03",
+      "era": "contemporary",
+      "quoteEn": "We think of it as systems that are problem-oriented and tend towards the domain specific.",
+      "quoteZh": "我们把它理解为面向具体问题、偏向特定领域的系统。",
+      "date": "2025-11-06",
+      "dateLabel": "2025 年 11 月 6 日 · 本人署名文章发布日期",
+      "occasion": "Microsoft AI 官方署名文章《Towards Humanist Superintelligence》",
+      "context": "作者在介绍人本超级智能团队时，把先进能力的目标放在解决具体问题、保持人在控制位置，而不是追求无边界自治。",
+      "target": "人本超级智能的目标边界与实际用途",
+      "thesis": "从人要解决的问题和领域边界出发定义先进 AI，不以一般化自治作为唯一目标。",
+      "interpretation": "在产品评价中，这要求先说清目标、可采取的行动和谁能叫停，再谈是否需要更大能力。边界可以从具体应用出发设计。",
+      "caveat": "这是作者的产品研究愿景，不是系统达到可控性或安全阈值的证明；不据此推断其反对所有通用模型。",
+      "topics": [
+        "人本超级智能",
+        "人类控制",
+        "领域边界",
+        "治理"
+      ],
+      "relatedReportIds": [
+        "authority-openai-frontier-risk-lifecycle-2026",
+        "authority-oecd-government-ai-impact-methods-2026"
+      ],
+      "source": {
+        "title": "Towards Humanist Superintelligence — Mustafa Suleyman",
+        "url": "https://microsoft.ai/news/towards-humanist-superintelligence/",
+        "locator": "A humanist future 小节，定义 HSI 的段落中第二句；页首有作者及发布日。",
+        "type": "本人署名的机构官方文章"
+      },
+      "relations": [
+        {
+          "targetId": "altman-brockman-openai-human-control-2026",
+          "type": "complement",
+          "reason": "Suleyman 从应用目标界定人应控制什么，OpenAI 共同署名文从跨实验室的能力门槛要求讨论怎样证明保障充分。"
+        }
+      ]
+    },
+    {
+      "id": "suleyman-substitutable-models-2026",
+      "speaker": "Mustafa Suleyman · 穆斯塔法·苏莱曼",
+      "speakerId": "mustafa-suleyman",
+      "personName": "Mustafa Suleyman · 穆斯塔法·苏莱曼",
+      "speakerRole": "Microsoft AI 首席执行官",
+      "organization": "Microsoft AI",
+      "organizationId": "microsoft-ai",
+      "originalLanguage": "en",
+      "verifiedAt": "2026-12-03",
+      "era": "contemporary",
+      "quoteEn": "Every model in a product or agentic system should be substitutable",
+      "quoteZh": "产品或智能体系统里的每一个模型都应该可以替换。",
+      "date": "2026-07-29",
+      "dateLabel": "2026 年 7 月 29 日 · 本人署名文章发布日期",
+      "occasion": "Microsoft AI 官方署名文章《Optimizing the frontier performance curve》",
+      "context": "作者在讨论微软的成本与性能路线之后，提出业务必须为某个依赖模型可能无法继续提供服务作准备。",
+      "target": "产品或智能体架构中的模型替换能力",
+      "thesis": "为提升韧性，系统不应从接口、工作上下文到可执行动作都绑定单一模型家族。",
+      "interpretation": "真正可替换不只意味着列表里有第二家：需要在相同任务上实测上下文迁移、工具语义和审批行为是否继续有效。",
+      "caveat": "这是架构主张，不保证切换零成本、性能相同或所有场景都适合多模型；不是 12 月访谈文字稿。",
+      "topics": [
+        "企业AI",
+        "多模型路由",
+        "可替换性",
+        "架构韧性"
+      ],
+      "relatedReportIds": [
+        "authority-aws-anthropic-claude-on-premises-2026",
+        "authority-microsoft-aiei-organization-work-2026"
+      ],
+      "source": {
+        "title": "Optimizing the frontier performance curve — Mustafa Suleyman",
+        "url": "https://microsoft.ai/news/optimizing-the-frontier-performance-curve/",
+        "locator": "正文转入 It’s resilience 后下一段首句的前半句；页首有作者与 7 月 29 日日期。",
+        "type": "本人署名的机构官方文章"
+      },
+      "relations": [
+        {
+          "targetId": "nadella-model-coupling-2026",
+          "type": "tension",
+          "reason": "Suleyman 优先保留替换能力；Nadella 把耦合深度留作企业的架构选择。设计取舍有张力，但不构成互斥结论。"
+        },
+        {
+          "targetId": "nadella-verifiable-outcomes-2026",
+          "type": "complement",
+          "reason": "Nadella 要求实际结果可核验；Suleyman 要求模型可替代。以同一结果的验收标准复测，才知道替换后是否仍能交付。"
+        },
+        {
+          "targetId": "pichai-no-single-model-fits-2026",
+          "type": "complement",
+          "reason": "Pichai 在企业产品公告中主张用不同模型匹配不同任务；Suleyman 给出架构取舍：减轻模型替换时对上下文、记忆和操作接口的依赖。多家可选不同于已可平滑迁移。"
+        }
+      ]
+    },
+    {
+      "id": "huang-open-models-innovation-2026",
+      "speakerId": "jensen-huang",
+      "personName": "Jensen Huang · 黄仁勋",
+      "speaker": "Jensen Huang · 黄仁勋",
+      "speakerRole": "NVIDIA 总裁兼首席执行官",
+      "organizationId": "nvidia",
+      "organization": "NVIDIA",
+      "originalLanguage": "en",
+      "verifiedAt": "2026-12-04",
+      "era": "contemporary",
+      "quoteEn": "open models are important to America’s freedom to innovate.",
+      "quoteZh": "开放模型对美国的创新自由很重要。",
+      "date": "2026-12-03",
+      "dateLabel": "2026-12-03 · 美国参议院委员会公开听证书面证词",
+      "occasion": "Protecting America’s AI Advantage: Oversight of U.S. Export Controls",
+      "context": "在参议院相关委员会公开听证的书面证词中，黄仁勋把开放模型列为支持美国 AI 创新的原则之一，随后提到研究者可以检查和改进模型，包括安全性。",
+      "target": "开放模型在创新、审查与改进中的作用",
+      "thesis": "开放模型的行业价值不只在能力表现，也在于研究者有机会检查并改进系统。",
+      "interpretation": "阅读模型发布时，应分别核对权重、代码、许可证、数据说明与评测材料开放到了哪一层，再判断能否复现或独立审查。",
+      "caveat": "这是供应商负责人在美国出口政策语境中的书面主张，不是现场逐字问答、监管结论，也不证明所有开放模型都更安全。",
+      "topics": [
+        "开源与闭源",
+        "AI治理",
+        "研究复现"
+      ],
+      "relatedReportIds": [
+        "authority-eu-emr-ai-2026"
+      ],
+      "source": {
+        "title": "Statement of Jensen Huang — U.S. Senate Banking Committee",
+        "url": "https://www.banking.senate.gov/imo/media/doc/huang_testimony_12-3-26.pdf#page=1",
+        "type": "委员会公开的本人书面证词",
+        "locator": "第 1 页，列举 AI 领导力三项原则的第三项首句，省去句首 Third,。"
+      },
+      "relations": [
+        {
+          "targetId": "zuckerberg-open-gap-2024",
+          "type": "complement",
+          "reason": "黄仁勋谈开放模型允许研究者做什么；扎克伯格谈开源模型能力是否追近闭源模型。两者互补，不是直接对话。"
+        }
+      ]
+    },
+    {
+      "id": "amodei-verify-safety-practice-2026",
+      "speaker": "Dario Amodei · 达里奥·阿莫代伊",
+      "speakerId": "dario-amodei",
+      "personName": "Dario Amodei · 达里奥·阿莫代伊",
+      "speakerRole": "Anthropic 联合创始人、CEO；本人署名文章",
+      "organization": "Anthropic",
+      "organizationId": "anthropic",
+      "originalLanguage": "en",
+      "verifiedAt": "2026-12-07",
+      "era": "contemporary",
+      "quoteEn": "verify that they operate as described",
+      "quoteZh": "核实这些措施是否确实按所述运行。",
+      "date": "2026-11",
+      "dateLabel": "2026 年 11 月 · 本人原文只标月份",
+      "occasion": "本人署名文章《We Must Pace the Frontier, Part 2》",
+      "context": "作者列出五项前沿 AI 立法原则，第三项主张让独立评估者获得接近员工级别的访问，以便核查安全措施是否落实。英文摘录里的 they 指安全措施和风险控制。",
+      "target": "前沿 AI 公司安全制度的独立可核查性",
+      "thesis": "正式写下做法还不够，外部评估者应能查证实际执行。",
+      "interpretation": "实施时可分别核对评估者的任命与独立性、能接触哪些类型的证据，以及对差异是否有如实报告和后续复查机制。",
+      "caveat": "这是作者的立法主张，不是现行义务，也不是对所有已开展评估的独立性或有效性的证明。",
+      "topics": [
+        "前沿AI",
+        "独立评估",
+        "安全治理"
+      ],
+      "relatedReportIds": [
+        "authority-anthropic-independent-evaluators-2026",
+        "authority-metr-anthropic-rd-acceleration-2026"
+      ],
+      "source": {
+        "title": "We Must Pace the Frontier, Part 2 — Dario Amodei",
+        "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
+        "locator": "Proposed Principles for AI Legislation，第 3 项 Embedded Evaluators with Employee-Like Access，第一句末尾。",
+        "type": "作者本人网站署名文章"
+      },
+      "relations": [
+        {
+          "targetId": "bengio-prove-safety-2026",
+          "type": "complement",
+          "reason": "Bengio 要求开发者向独立专家举证；Amodei 讨论独立评估者需有足够访问来验证风险控制是否按声明运行。"
+        },
+        {
+          "targetId": "osborne-safety-sets-pace-2026",
+          "type": "complement",
+          "reason": "Osborne 说安全应决定推进速度，Amodei 进一步提出让外部评估者有条件核查安全措施；原则目标与执行证据互补。"
+        }
+      ]
+    },
+    {
+      "id": "andrew-ng-learning-hints-2026",
+      "speaker": "Andrew Ng",
+      "speakerId": "andrew-ng",
+      "personName": "Andrew Ng · 吴恩达",
+      "speakerRole": "DeepLearning.AI 创始人、The Batch 署名来信作者",
+      "organization": "DeepLearning.AI",
+      "organizationId": "deeplearning-ai",
+      "originalLanguage": "en",
+      "verifiedAt": "2026-12-07",
+      "era": "contemporary",
+      "quoteEn": "you can ask AI Andrew for a hint or a suggestion",
+      "quoteZh": "你可以向 AI Andrew 要一个提示或一条建议。",
+      "date": "2026-12-04",
+      "dateLabel": "2026 年 12 月 4 日 · DeepLearning.AI 发布本人署名来信",
+      "occasion": "The Batch《Introducing Practice Build》署名来信",
+      "context": "吴恩达介绍实践课里的两种工具：一个协助构建应用，另一个以导师角色在学员卡住时给提示，完成一环再提示下一步。",
+      "target": "用 AI 学软件开发时，导师反馈与编码执行如何分工",
+      "thesis": "辅助建构与指导学习是两种不同职责，可以设计不同的交互。",
+      "interpretation": "教学要检验学员离开指导后能否复做和解释关键决定，不宜只把借助 AI 交出的成果算作技能掌握。",
+      "caveat": "这是课程创建者对自家产品的设计说明，不是教学效果的独立评估；没有报告学员成绩、对照组或长期保持率。",
+      "topics": [
+        "AI教育",
+        "主动学习",
+        "软件开发"
+      ],
+      "relatedReportIds": [
+        "authority-google-ai-education-2026",
+        "authority-wef-future-of-jobs-2027"
+      ],
+      "source": {
+        "title": "Introducing Practice Build — Andrew Ng / The Batch",
+        "url": "https://www.deeplearning.ai/the-batch/introducing-practice-build-our-answer-to-the-shortcomings-of-chatbots-for-learning",
+        "locator": "正文以 Further, an “AI Andrew” avatar 开头的段落；下一句开头 If you’re stuck，摘引其中连续短句。",
+        "type": "本人署名机构通讯",
+        "dateEvidence": "本人官网写作目录和机构通讯的 article:published_time 均指向 2026 年 12 月 4 日。"
+      },
+      "relations": [
+        {
+          "targetId": "andrew-ng-agent-coding-2026",
+          "type": "complement",
+          "reason": "同一作者讨论两个目标：专业开发可以把执行交给工具，学习练习还需要保留能让学员独立掌握技能的步骤。"
+        }
+      ]
+    },
+    {
+      "id": "osborne-local-needs-ai-adoption-2026",
+      "speaker": "George Osborne · 乔治·奥斯本",
+      "speakerId": "george-osborne",
+      "personName": "George Osborne · 乔治·奥斯本",
+      "organization": "OpenAI",
+      "organizationId": "openai",
+      "originalLanguage": "en",
+      "verifiedAt": "2026-12-08",
+      "era": "contemporary",
+      "speakerRole": "OpenAI for Countries 负责人；个人署名文章作者",
+      "quoteEn": "partnerships that reflect local needs, priorities, and capacity",
+      "quoteZh": "反映当地需求、优先事项和能力的合作。",
+      "date": "2026-01-21",
+      "dateLabel": "2026 年 1 月 21 日 · OpenAI 发布本人署名文章",
+      "occasion": "OpenAI《How countries can end the capability overhang》",
+      "context": "在介绍机构面向政府的合作时，作者区分普及访问与深入采用，谈到教育、工作和公共服务中的本地需求。",
+      "target": "国家和公共机构从接触 AI 走向深入采用所需的条件",
+      "thesis": "不同国家使用 AI 的能力差距，需要按各地的需求、基础条件和组织能力处理。",
+      "interpretation": "先核实连通性、技能和本地政策，再用同类工作流的结果检查合作。账号覆盖是起点，不是普及或社会收益。",
+      "caveat": "作者同时负责推广该合作计划，这是机构负责人的署名主张，并非第三方成效评估，也不是今日新发言。",
+      "topics": [
+        "AI采用",
+        "公共服务",
+        "本地化"
+      ],
+      "relatedReportIds": [
+        "authority-oecd-outlook-ai-adoption-2026",
+        "authority-worldbank-africa-ai-readiness-2026"
+      ],
+      "source": {
+        "title": "How countries can end the capability overhang — George Osborne",
+        "url": "https://openai.com/index/how-countries-can-end-the-capability-overhang/",
+        "type": "机构官网本人署名文章",
+        "locator": "正文以 That’s why we launched OpenAI for Countries 开头的段落，末句后半段。"
+      },
+      "relations": [
+        {
+          "targetId": "osborne-safety-sets-pace-2026",
+          "type": "complement",
+          "reason": "同一作者分别讨论国家采用需适应当地条件，以及技术发展速度须受安全与人类控制约束；一个谈如何用起来，一个谈以什么约束推进。"
+        }
+      ]
+    },
+    {
+      "id": "osborne-safety-sets-pace-2026",
+      "speaker": "George Osborne · 乔治·奥斯本",
+      "speakerId": "george-osborne",
+      "personName": "George Osborne · 乔治·奥斯本",
+      "organization": "OpenAI",
+      "organizationId": "openai",
+      "originalLanguage": "en",
+      "verifiedAt": "2026-12-08",
+      "era": "contemporary",
+      "speakerRole": "OpenAI for Countries 董事总经理兼负责人（主办方题注）",
+      "quoteEn": "safety sets the pace of progress and that people are always in control",
+      "quoteZh": "让安全决定进展的速度，并让人始终掌控。",
+      "date": "2026-12-04",
+      "dateLabel": "2026 年 12 月 4 日 · 主办方发布具名声明",
+      "occasion": "Ditchley 基金会发布《邓弗里斯宫 AI 原则》",
+      "context": "基金会发布稿在介绍原则之后引述 Osborne 的话；他提到技术收益，同时强调开发机构要为安全与人类控制负责。",
+      "target": "先进 AI 推进的节奏以及人类控制权",
+      "thesis": "扩大 AI 的社会用途并不免除开发者在安全上把关的责任。",
+      "interpretation": "要让立场可核查，需要问谁能暂停部署、基于哪些证据决策、何时重新审查。语录本身不回答阈值、时长和执法者问题。",
+      "caveat": "这是主办方发布的具名声明，不将其当作现场逐字演讲；也不把他的欢迎声明当成签约或法律承诺。",
+      "topics": [
+        "AI治理",
+        "人类控制",
+        "部署节奏"
+      ],
+      "relatedReportIds": [
+        "authority-ditchley-dumfries-ai-principles-2026",
+        "authority-ey-trust-agentic-ai-2026"
+      ],
+      "source": {
+        "title": "Ditchley launches the Dumfries House Principles on AI",
+        "url": "https://www.ditchley.com/news/ditchley-launches-the-dumfries-house-principles-on-ai",
+        "type": "活动主办方原始公告中的具名发言",
+        "locator": "George Osborne, MD & Head of OpenAI for Countries 段首，其首段引语第二句的后半句。"
+      },
+      "relations": [
+        {
+          "targetId": "osborne-local-needs-ai-adoption-2026",
+          "type": "complement",
+          "reason": "同一作者分别讨论国家采用需适应当地条件，以及技术发展速度须受安全与人类控制约束；一个谈如何用起来，一个谈以什么约束推进。"
+        },
+        {
+          "targetId": "amodei-verify-safety-practice-2026",
+          "type": "complement",
+          "reason": "Osborne 说安全应决定推进速度，Amodei 进一步提出让外部评估者有条件核查安全措施；原则目标与执行证据互补。"
+        }
+      ]
+    },
+    {
+      "id": "huang-export-rule-authority-2026",
+      "speaker": "Jensen Huang · 黄仁勋",
+      "speakerId": "jensen-huang",
+      "personName": "Jensen Huang · 黄仁勋",
+      "speakerRole": "NVIDIA 总裁兼首席执行官",
+      "organization": "NVIDIA",
+      "organizationId": "nvidia",
+      "originalLanguage": "en",
+      "verifiedAt": "2026-12-09",
+      "era": "contemporary",
+      "quoteEn": "The U.S. Government decides on export control laws",
+      "quoteZh": "美国政府决定出口管制法律。",
+      "date": "2026-12-01",
+      "dateLabel": "2026 年 12 月 1 日 · 闭门问答日期；委员会 12 月 4 日发布删节逐字稿",
+      "occasion": "美国众议院外交事务委员会与对华特别委员会闭门问答",
+      "context": "议员追问是政府还是企业有权判断出口管制问题；黄仁勋在回答中区分政府制定规则和公司遵守规则。该处并非 12 月 3 日参议院公开听证。",
+      "target": "政府制定芯片出口管制规则与企业执行合规的职责划分",
+      "thesis": "企业可以提供意见，但规则决定权不在单一公司，供应商仍须遵守适用规则。",
+      "interpretation": "区分公司对责任的表态与独立核实的执行证据。阅读治理公告时，可进一步查具体措施的范围、时间及监督责任。",
+      "caveat": "记录为官方公开的删节文本。摘录是企业负责人在国会的陈述，不是监管者裁定其已经合规，也不是对现行条款内容的法律解读。",
+      "topics": [
+        "芯片产业",
+        "出口管制",
+        "企业治理"
+      ],
+      "relatedReportIds": [
+        "authority-ditchley-dumfries-ai-principles-2026"
+      ],
+      "source": {
+        "title": "House committees: December 1, 2026 Jensen Huang transcribed interview (redacted)",
+        "url": "https://democrats-foreignaffairs.house.gov/wp-content/uploads/2026/12/HFAC-SCC-HUANG-TI-TRANSCRIPT_Redacted.pdf_6029.pdf#page=55",
+        "type": "国会委员会公开的删节逐字问答",
+        "locator": "原 PDF 第 55 页，第 17–18 行，Mr. Huang 回答第 14–16 行提问的起首。",
+        "dateEvidence": "众议院外交事务委员会 12 月 4 日发布稿明确区分问答日和公开日。"
+      },
+      "relations": [
+        {
+          "targetId": "huang-compliance-safeguards-2026",
+          "type": "complement",
+          "reason": "同一发言人的两种层级：11 月 30 日公司公告谈扩大合规能力，12 月 1 日国会问答谈规则制定与企业服从。两者都不能独立核证实际执行。"
+        }
+      ]
+    },
+    {
+      "id": "nadella-verifiable-outcomes-2026",
+      "speaker": "Satya Nadella · 萨提亚·纳德拉",
+      "personName": "Satya Nadella · 萨提亚·纳德拉",
+      "speakerId": "satya-nadella",
+      "speakerRole": "Microsoft 董事长兼首席执行官（发文时）",
+      "organization": "Microsoft",
+      "organizationId": "microsoft-ai",
+      "originalLanguage": "en",
+      "verifiedAt": "2026-12-10",
+      "era": "contemporary",
+      "quoteEn": "Every AI system a firm deploys should deliver a real-world outcome that can be concretely verified.",
+      "quoteZh": "企业部署的每一套 AI 系统，都应该交付一个能具体核验的实际结果。",
+      "date": "2026-12-06",
+      "dateLabel": "2026 年 12 月 6 日 · 本人博客发布日期",
+      "occasion": "sn scratchpad《The Two Frontiers of Intelligence》",
+      "context": "Nadella 区分研发更强模型与用模型完成有经济价值的任务。他在讨论成本和任务价值之后，提出按照可核验的结果设计评测。",
+      "target": "企业 AI 项目的验收目标与单位成果成本",
+      "thesis": "先定义能核验的业务结果，再决定需要什么能力和投入。",
+      "interpretation": "与其比较模型在同一榜单上的名次，不如为单一工作流定义合格完成、人工复核、返工和成本，然后比较每个合格产出的总成本。",
+      "caveat": "这是战略与设计建议，不是对所有场景成本下降的证明；难以量化的质量、长期效果和必要的人类监督不能从验收里删掉。",
+      "topics": [
+        "企业AI",
+        "结果核验",
+        "产出成本"
+      ],
+      "relatedReportIds": [
+        "authority-hpe-agentic-readiness-2026",
+        "authority-microsoft-aiei-organization-work-2026",
+        "authority-anthropic-social-science-rct-2026",
+        "authority-eibis-generative-ai-use-2026"
+      ],
+      "source": {
+        "title": "The Two Frontiers of Intelligence — Satya Nadella / sn scratchpad",
+        "url": "https://snscratchpad.com/posts/two-frontiers-of-intelligence/",
+        "type": "作者本人博客文章",
+        "locator": "以 Economic value comes from 开头的段落，第二句。博客页首日期 Dec 6, 2026。",
+        "dateEvidence": "博客首页列出 12 月 6 日文章并链接作者的公开账号。"
+      },
+      "relations": [
+        {
+          "targetId": "landay-agent-execution-verification-2026",
+          "type": "complement",
+          "reason": "Landay 问单次委托是否执行；Nadella 问业务投入是否产生可核验结果。两种验收不能互相替代。"
+        },
+        {
+          "targetId": "suleyman-substitutable-models-2026",
+          "type": "complement",
+          "reason": "Nadella 要求实际结果可核验；Suleyman 要求模型可替代。以同一结果的验收标准复测，才知道替换后是否仍能交付。"
+        },
+        {
+          "targetId": "brynjolfsson-productivity-jcurve-2026",
+          "type": "complement",
+          "reason": "Brynjolfsson 解释为什么宏观产出可能滞后；Nadella 要求企业先核验具体结果。局部可验证不能替代宏观归因，宏观滞后也不妨碍局部评估。"
+        },
+        {
+          "targetId": "amodei-model-mechanisms-2026",
+          "type": "complement",
+          "reason": "Amodei 指出模型内部机制仍难充分解释；Nadella 要求逐项验收部署结果。任务通过不能替代安全证据，机制难解释也不妨碍设计有效的任务验收。"
+        }
+      ]
+    },
+    {
+      "id": "brynjolfsson-productivity-jcurve-2026",
+      "speaker": "Erik Brynjolfsson · 埃里克·布林约尔松",
+      "personName": "Erik Brynjolfsson · 埃里克·布林约尔松",
+      "speakerId": "erik-brynjolfsson",
+      "speakerRole": "斯坦福数字经济实验室主任、Stanford HAI 高级研究员（受访时）",
+      "organization": "Stanford HAI",
+      "organizationId": "stanford-hai",
+      "originalLanguage": "en",
+      "verifiedAt": "2026-12-13",
+      "era": "contemporary",
+      "quoteEn": "initially you don’t get most of the benefits",
+      "quoteZh": "起初并不能获得大部分收益。",
+      "date": "2026-12-09",
+      "dateLabel": "2026 年 12 月 9 日 · 原节目文字稿发布日期，录制日期未标",
+      "occasion": "The David Frum Show《The Coming AI Jobs Shock》原始逐字稿",
+      "context": "主持人问到他与 Robert Gordon 对美国生产率增长的分歧；他以电力和 AI 为例，说明采用通用技术需要先重组生产过程。",
+      "target": "通用技术扩散初期的宏观生产率测量",
+      "thesis": "技术采用与宏观生产率兑现可以不同步。",
+      "interpretation": "把工作流重组、培训与质量变化分别记录，再判断收益何时显现；不能用单期总量反推每个项目有效或无效。",
+      "caveat": "这段是理论解读和受访者预期，不是对 AI 已贡献多少生产率的因果测量；不能把希望看到的 J 形路径当成必然结果。",
+      "topics": [
+        "生产率",
+        "生产率 J 曲线",
+        "企业AI"
+      ],
+      "relatedReportIds": [
+        "authority-oecd-global-economic-survey-ai-2026",
+        "authority-imf-weo-ai-jcurve-2026"
+      ],
+      "source": {
+        "title": "The Coming AI Jobs Shock — The David Frum Show",
+        "url": "https://www.theatlantic.com/podcasts/2026/12/david-frum-show-erik-brynjolfsson-ai-jobs-shock/689718/",
+        "type": "主办方发布的原始访谈逐字稿",
+        "locator": "受访者在讨论 Robert Gordon 时以 I have this theory called the “productivity J-curve” 开头的段落。",
+        "dateEvidence": "原节目文字稿页首署名 David Frum、日期 December 9, 2026。"
+      },
+      "relations": [
+        {
+          "targetId": "nadella-verifiable-outcomes-2026",
+          "type": "complement",
+          "reason": "Brynjolfsson 解释为什么宏观产出可能滞后；Nadella 要求企业先核验具体结果。局部可验证不能替代宏观归因，宏观滞后也不妨碍局部评估。"
+        },
+        {
+          "targetId": "alfaro-time-savings-versus-value-2026",
+          "type": "complement",
+          "reason": "Alfaro 讲项目省下的工时如何重新分配；Brynjolfsson 解释重组流程后为什么总量收益可能滞后。前者是组织选择，后者是宏观解释。"
+        }
+      ]
+    },
+    {
+      "id": "brynjolfsson-augment-capabilities-2026",
+      "speaker": "Erik Brynjolfsson · 埃里克·布林约尔松",
+      "personName": "Erik Brynjolfsson · 埃里克·布林约尔松",
+      "speakerId": "erik-brynjolfsson",
+      "speakerRole": "斯坦福数字经济实验室主任、Stanford HAI 高级研究员（受访时）",
+      "organization": "Stanford HAI",
+      "organizationId": "stanford-hai",
+      "originalLanguage": "en",
+      "verifiedAt": "2026-12-13",
+      "era": "contemporary",
+      "quoteEn": "using AI to augment and extend our capabilities, not just replace them",
+      "quoteZh": "用 AI 增强并拓展我们的能力，而不只是替代这些能力。",
+      "date": "2026-12-09",
+      "dateLabel": "2026 年 12 月 9 日 · 原节目文字稿发布日期，录制日期未标",
+      "occasion": "The David Frum Show《The Coming AI Jobs Shock》原始逐字稿",
+      "context": "访谈后段讨论劳动市场冲击与应对；他先谈就业政策，再提出希望实验室关注什么研发方向，随后谈广泛共享收益。",
+      "target": "AI 实验室的研发优先级与经济收益分配",
+      "thesis": "研发既可瞄准增强人的能力，也需区分技术创造价值与价值是否广泛共享。",
+      "interpretation": "评价产品时同时检查任务质量、人的选择权与收益分布，不要把减少人工环节直接当作用户受益。",
+      "caveat": "这是价值取向和建议，不是没有岗位被替代的预测，也不证明某个增强工具已经提高总体就业。",
+      "topics": [
+        "人机协作",
+        "人的主体性",
+        "就业"
+      ],
+      "relatedReportIds": [
+        "authority-oecd-global-economic-survey-ai-2026",
+        "authority-anthropic-social-science-rct-2026"
+      ],
+      "source": {
+        "title": "The Coming AI Jobs Shock — The David Frum Show",
+        "url": "https://www.theatlantic.com/podcasts/2026/12/david-frum-show-erik-brynjolfsson-ai-jobs-shock/689718/",
+        "type": "主办方发布的原始访谈逐字稿",
+        "locator": "后段在就业阈值讨论之后，以 On the other side 开头的受访者段落。",
+        "dateEvidence": "原节目文字稿页首署名 David Frum、日期 December 9, 2026。"
+      },
+      "relations": [
+        {
+          "targetId": "landay-early-career-who-gets-hired-2026",
+          "type": "complement",
+          "reason": "Landay 将增强或替代的选择落到初级招聘观察，Brynjolfsson 用增强能力与共享收益审视研发取向，两者可互补阅读。"
+        },
+        {
+          "targetId": "fei-fei-augment-not-replace-2025",
+          "type": "similar",
+          "reason": "两人都以增强人的能力为方向；Brynjolfsson 讨论研究机构的研发取向和收益共享，李飞飞从空间智能谈人的主体性与尊严。"
+        }
+      ]
+    },
+    {
+      "id": "amodei-explicit-uncertainty-2026",
+      "speaker": "Dario Amodei · 达里奥·阿莫代伊",
+      "personName": "Dario Amodei · 达里奥·阿莫代伊",
+      "speakerId": "dario-amodei",
+      "speakerRole": "Anthropic 联合创始人兼首席执行官（受访时）",
+      "organization": "Anthropic",
+      "organizationId": "anthropic",
+      "originalLanguage": "en",
+      "verifiedAt": "2026-12-14",
+      "era": "contemporary",
+      "quoteEn": "I think this is a situation that calls for great and enormous uncertainty.",
+      "quoteZh": "我认为，面对这种局面，必须承认存在极大的不确定性。",
+      "date": "2026-12-10",
+      "dateLabel": "2026 年 12 月 10 日 · 首次刊发该摘引的日期，句子具体录制日期不另定",
+      "occasion": "TIME 2026 Person of the Year 专访报道 · 采访记者的直接引语",
+      "context": "在报道末尾，记者记录他对技术下一步能否安全发展的看法；他区分对结果的乐观和可以对外保证的程度。报道基于多次交谈，这一句所在的单次采访日期不以另一次可确认的采访日推代。",
+      "target": "面向公众沟通前沿 AI 的风险与不确定性",
+      "thesis": "对结果乐观不是对风险已可控的保证；对公众应明确说明尚不知道什么。",
+      "interpretation": "读这段专访时可把三件事分开：对收益的期待、对风险概率的判断、支持安全决策的实证。声明对结果没有把握，并不能替代独立核验。",
+      "caveat": "这是 Anthropic CEO 的公开表述，不是能力测量、事故预测或经过独立核验的安全结论。本条只引用原采访记者直接记下的该句，不录匿名转述，也不声称取得完整文字稿。",
+      "topics": [
+        "前沿 AI",
+        "不确定性",
+        "独立安全评估"
+      ],
+      "relatedReportIds": [
+        "authority-metr-anthropic-rd-acceleration-2026",
+        "authority-anthropic-independent-evaluators-2026"
+      ],
+      "source": {
+        "title": "Dario Amodei Is TIME’s 2026 Person of the Year — Billy Perrigo / TIME",
+        "url": "https://time.com/article/2026/12/10/person-of-the-year-2026-dario-amodei/",
+        "type": "原采访记者报道内可逐字核对的受访者直接引语",
+        "locator": "报道末段，紧接 “That would be arrogant” 后，署明说话者是 Amodei 的末句。",
+        "dateEvidence": "原采访报道页首标为 2026-12-10；同期编辑手记列有 11 月 30 日采访，但未将该句的录音日期单独标明。"
+      },
+      "relations": [
+        {
+          "targetId": "bengio-prove-safety-2026",
+          "type": "complement",
+          "reason": "Amodei 坦承不能保证未来结果；Bengio 主张独立专家审查训练和部署的安全证据。一个说明不能预先保证，另一个提出可执行的问责门槛。"
+        }
+      ]
+    },
+    {
+      "id": "amodei-model-mechanisms-2026",
+      "speaker": "Dario Amodei · 达里奥·阿莫代伊",
+      "personName": "Dario Amodei · 达里奥·阿莫代伊",
+      "speakerId": "dario-amodei",
+      "speakerRole": "Anthropic 联合创始人兼首席执行官（受访时）",
+      "organization": "Anthropic",
+      "organizationId": "anthropic",
+      "originalLanguage": "en",
+      "verifiedAt": "2026-12-15",
+      "era": "contemporary",
+      "quoteEn": "It's a little bit more like growing a plant than it is like designing a bridge.",
+      "quoteZh": "这更像是在培育一株植物，而不是在设计一座桥。",
+      "date": "2026-12-13",
+      "dateLabel": "2026 年 12 月 13 日（美东）· CBS 播出及文字稿发布日期",
+      "occasion": "CBS《60 Minutes》原节目文字稿：Anthropic CEO Dario Amodei on the promises and perils of AI",
+      "context": "在节目开头，Amodei 描述模型从训练数据中学习形成内部结构，用植物与桥梁的类比说明开发者难以像设计工程构件那样事先说明内部行为；随后他把这一局限与安全性质的不确定性相连。",
+      "target": "前沿模型内部机制的可解释性与安全证据",
+      "thesis": "能训练出模型，并不表示开发者已充分理解它的内部机制或能事先保证其行为。",
+      "interpretation": "应区分内部机制解释、外部行为评估和实际部署结果。三类证据可以互补；某个工作流通过验收，不证明模型在所有情境都安全。",
+      "caveat": "这是受访者对模型机制的类比，不是声称训练过程完全未知，也不是在给出任何事故概率或评价所有 AI 模型。",
+      "topics": [
+        "模型解释",
+        "可验证结果",
+        "安全评估"
+      ],
+      "relatedReportIds": [
+        "authority-anthropic-independent-evaluators-2026",
+        "authority-metr-anthropic-rd-acceleration-2026"
+      ],
+      "source": {
+        "title": "60 Minutes Transcript: Anthropic CEO Dario Amodei on the promises and perils of AI — CBS News",
+        "url": "https://www.cbsnews.com/news/anthropic-ceo-dario-amodei-on-promises-and-perils-of-ai-60-minutes-transcript/",
+        "type": "原节目发布的采访文字稿",
+        "locator": "篇首第三段，Dario Amodei 署名回答中，在 We don't know how they work, right? 后的完整一句。",
+        "dateEvidence": "CBS 标注 2026-12-13 7:00 PM EST（北京时间 12 月 14 日 08:00）；文中另说前一周三在 Anthropic 旧金山总部采访，不用录制日替代播出日。"
+      },
+      "relations": [
+        {
+          "targetId": "nadella-verifiable-outcomes-2026",
+          "type": "complement",
+          "reason": "Amodei 指出模型内部机制仍难充分解释；Nadella 要求逐项验收部署结果。任务通过不能替代安全证据，机制难解释也不妨碍设计有效的任务验收。"
+        }
+      ]
+    },
+    {
+      "id": "pichai-no-single-model-fits-2026",
+      "speaker": "Sundar Pichai · 桑达尔·皮查伊",
+      "personName": "Sundar Pichai · 桑达尔·皮查伊",
+      "speakerId": "sundar-pichai",
+      "speakerRole": "Google 与 Alphabet 首席执行官（发文时）",
+      "organization": "Google / Alphabet",
+      "organizationId": "google-alphabet",
+      "originalLanguage": "en",
+      "verifiedAt": "2026-12-16",
+      "era": "contemporary",
+      "quoteEn": "We also know no single model fits every job.",
+      "quoteZh": "我们也知道，没有一个模型适合所有工作。",
+      "date": "2026-12-09",
+      "dateLabel": "2026 年 12 月 9 日 · Google 本人署名博客发布日期",
+      "occasion": "Google 官方署名文章《Bringing the Gemini agent to businesses everywhere》",
+      "context": "Pichai 在宣布企业 Gemini 智能体扩展时，把模型选择列为产品能力。文中把当日可选的第三方模型，与拟随后预览的选项分开。",
+      "target": "企业 Gemini 智能体的模型选择及不同任务适配",
+      "thesis": "企业工作流不必只用同一个模型，应按任务差异选模型。",
+      "interpretation": "工具菜单里有多个模型，不表示上下文、权限或故障处理已经可以跨模型移转。采购时可以分别验收选择范围、切换成本、兼容性和实际可用状态。",
+      "caveat": "这是公司高管的署名产品表述，不是独立测评；12 月 9 日发布稿不能证明预览计划此后已上线，也不能推断各区域、套餐或全部工作流都支持。",
+      "topics": [
+        "企业智能体",
+        "多模型选择",
+        "供应商切换"
+      ],
+      "relatedReportIds": [
+        "authority-google-workspace-ai-ambition-gap-2026",
+        "authority-eu-dma-cloud-designation-2026",
+        "authority-boc-ai-financial-stability-2026"
+      ],
+      "source": {
+        "title": "Bringing the Gemini agent to businesses everywhere — Sundar Pichai / Google",
+        "url": "https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/",
+        "type": "本人在机构官网署名文章",
+        "locator": "正文 We’re giving customers more choice 小节第一句；略过网页前部的自动生成摘要。",
+        "dateEvidence": "页首标明 Dec 09, 2026、作者 Sundar Pichai、Google and Alphabet CEO。"
+      },
+      "relations": [
+        {
+          "targetId": "suleyman-substitutable-models-2026",
+          "type": "complement",
+          "reason": "Pichai 在企业产品公告中主张用不同模型匹配不同任务；Suleyman 给出架构取舍：减轻模型替换时对上下文、记忆和操作接口的依赖。多家可选不同于已可平滑迁移。"
+        }
+      ]
+    },
+    {
+      "id": "bleich-sovereign-participation-2026",
+      "speaker": "Jeff Bleich · 杰夫·布莱希",
+      "personName": "Jeff Bleich · 杰夫·布莱希",
+      "speakerId": "jeff-bleich",
+      "speakerRole": "Anthropic 国际特使（发言时）",
+      "organization": "Anthropic",
+      "organizationId": "anthropic",
+      "originalLanguage": "en",
+      "verifiedAt": "2026-12-17",
+      "era": "contemporary",
+      "date": "2026-12-15",
+      "dateLabel": "2026 年 12 月 15 日 · 纽约（会议及讲稿日期）",
+      "occasion": "联合国大会「Responsible AI: A Transformation That Belongs to All」非正式全体会议；发言者提交稿",
+      "quoteEn": "every country has to have a say in how it's used.",
+      "quoteZh": "每个国家都应能参与决定 AI 怎样使用。",
+      "context": "开篇谈建立公众信任；后段谈各国可以自行确定目标，从而让开发者面向本地需要建设工具。",
+      "target": "各国参与决定 AI 的应用及利益共享",
+      "thesis": "广泛受益不只意味着可获得工具，还意味着各国能参与决定应用方式。",
+      "interpretation": "衡量国际覆盖时，分别看产品是否可用、本地社会能否决定部署目标、受影响群体是否能提出异议。",
+      "caveat": "这是 Anthropic 代表的倡议，不是联合国决议，不代表各国赞同，也没有规定任何具体投票制度。",
+      "topics": [
+        "全球治理",
+        "国家参与",
+        "人类控制"
+      ],
+      "relatedReportIds": [
+        "authority-ditchley-dumfries-ai-principles-2026",
+        "authority-un-panel-ai-children-rights-2026"
+      ],
+      "source": {
+        "title": "Jeff Bleich, UN remarks, Dec 15, 2026 (podium copy)",
+        "url": "https://www.un.org/pga/wp-content/uploads/sites/111/2026/12/Responsible-AI-Panel-Statement-Jeff-Bleich-15-December-2026.pdf",
+        "type": "联合国大会发布的发言者提交讲稿，不是自动转录",
+        "locator": "PDF 第 1 页开场致谢后的第一段，首句第二个分句；第 3 页回到国家选择。",
+        "dateEvidence": "联合国官网会议目录、人物页和讲稿文件相互印证日期与发言时身份；原话按提交稿拼写。"
+      },
+      "relations": [
+        {
+          "targetId": "altman-brockman-openai-human-control-2026",
+          "type": "complement",
+          "reason": "Bleich 强调各国参与决定应用方式；Altman、Brockman 与 OpenAI 的共同文章强调人的自主与控制。两者分别提出国家和个人层级的参与，不等于同一种政策安排。"
+        }
+      ]
+    },
+    {
+      "id": "bleich-independent-access-2026",
+      "speaker": "Jeff Bleich · 杰夫·布莱希",
+      "personName": "Jeff Bleich · 杰夫·布莱希",
+      "speakerId": "jeff-bleich",
+      "speakerRole": "Anthropic 国际特使（发言时）",
+      "organization": "Anthropic",
+      "organizationId": "anthropic",
+      "originalLanguage": "en",
+      "verifiedAt": "2026-12-17",
+      "era": "contemporary",
+      "date": "2026-12-15",
+      "dateLabel": "2026 年 12 月 15 日 · 纽约（会议及讲稿日期）",
+      "occasion": "联合国大会「Responsible AI: A Transformation That Belongs to All」非正式全体会议；发言者提交稿",
+      "quoteEn": "independent evaluators should work inside the companies",
+      "quoteZh": "独立评估者应进入企业内部开展工作。",
+      "context": "他在陈述前沿 AI 立法的五项原则时，第三项主张让独立评估者拥有较深访问以核验所声明的安全流程。",
+      "target": "前沿 AI 开发机构的评估证据访问与独立性",
+      "thesis": "外部评估应能接触产品公告之外的证据，而不是只看开发者的自我陈述。",
+      "interpretation": "能接触资料与能独立判断是两种条件；还应查验评估者的选择、报告权及利益冲突安排。",
+      "caveat": "是政策主张，不代表评估者已获得权限、方法已验证，或所有机构和司法辖区采用同一种安排。",
+      "topics": [
+        "独立评估",
+        "证据访问",
+        "前沿 AI 治理"
+      ],
+      "relatedReportIds": [
+        "authority-anthropic-independent-evaluators-2026",
+        "authority-metr-anthropic-rd-acceleration-2026"
+      ],
+      "source": {
+        "title": "Jeff Bleich, UN remarks, Dec 15, 2026 (podium copy)",
+        "url": "https://www.un.org/pga/wp-content/uploads/sites/111/2026/12/Responsible-AI-Panel-Statement-Jeff-Bleich-15-December-2026.pdf",
+        "type": "联合国大会发布的发言者提交讲稿，不是自动转录",
+        "locator": "PDF 第 2 页第一段，以 ‘Three:’ 开头的第三项。",
+        "dateEvidence": "联合国官网会议目录、人物页和讲稿文件相互印证日期与发言时身份；原话按提交稿拼写。"
+      },
+      "relations": [
+        {
+          "targetId": "bengio-prove-safety-2026",
+          "type": "complement",
+          "reason": "Bleich 提议评估者在开发机构获得深入访问；Bengio 要求机构向独立专家举证。前者讨论怎么接触证据，后者讨论谁负举证责任。"
+        }
+      ]
+    },
+    {
+      "id": "landay-agent-execution-verification-2026",
+      "speaker": "James Landay · 詹姆斯·兰迪",
+      "personName": "James Landay · 詹姆斯·兰迪",
+      "speakerId": "james-landay",
+      "speakerRole": "Stanford HAI 主任及高级研究员、斯坦福大学计算机科学教授（发文时）",
+      "organization": "Stanford HAI",
+      "organizationId": "stanford-hai",
+      "originalLanguage": "en",
+      "verifiedAt": "2026-12-22",
+      "era": "contemporary",
+      "date": "2026-12-18",
+      "dateLabel": "2026 年 12 月 18 日 · 机构网页发布日期",
+      "occasion": "Stanford HAI《2027 年八项 AI 预测》的具名文章段落",
+      "quoteEn": "did what we asked for",
+      "quoteZh": "完成了我们要求它做的事。",
+      "context": "讨论企业与个人智能体时，Landay 分别提出确认智能体背后是谁，以及确认它完成了要求的操作。",
+      "target": "委托给智能体的具体操作怎样验收",
+      "thesis": "高影响任务需要可核实的执行结果和可确认的操作主体。",
+      "interpretation": "验收时分别查看授权范围、操作对象和实际结果；不要把一条‘已完成’的消息当作证明。",
+      "caveat": "这是一项前瞻判断，不表示某个产品已经通过验证，也不是现实采用率。",
+      "topics": [
+        "智能体",
+        "任务验收",
+        "结果核验"
+      ],
+      "relatedReportIds": [
+        "authority-stanford-hai-ai-outlook-2027",
+        "authority-google-atlas-2-2026"
+      ],
+      "source": {
+        "title": "What Will Happen in AI in 2027? Eight Predictions from Stanford HAI Experts",
+        "url": "https://hai.stanford.edu/news/what-will-happen-in-ai-in-2027-eight-predictions-from-stanford-hai-experts",
+        "type": "Stanford HAI 官网公开的具名观点",
+        "locator": "James Landay · Rethinking Agents, Open Models, Safety；以 Second 开头的段落，第三句末尾。",
+        "dateEvidence": "原网页页首标明 December 18, 2026；James Landay 的署名、职务与段落同页列出。"
+      },
+      "relations": [
+        {
+          "targetId": "nadella-verifiable-outcomes-2026",
+          "type": "complement",
+          "reason": "Landay 问单次委托是否执行；Nadella 问业务投入是否产生可核验结果。两种验收不能互相替代。"
+        },
+        {
+          "targetId": "alfaro-checkable-financial-analysis-2026",
+          "type": "complement",
+          "reason": "Alfaro 要求金融分析能核对依据并用于工作；Landay 要求确认智能体主体及是否行动。证据链同时需要核验执行和结论。"
+        }
+      ]
+    },
+    {
+      "id": "landay-early-career-who-gets-hired-2026",
+      "speaker": "James Landay · 詹姆斯·兰迪",
+      "personName": "James Landay · 詹姆斯·兰迪",
+      "speakerId": "james-landay",
+      "speakerRole": "Stanford HAI 主任及高级研究员、斯坦福大学计算机科学教授（发文时）",
+      "organization": "Stanford HAI",
+      "organizationId": "stanford-hai",
+      "originalLanguage": "en",
+      "verifiedAt": "2026-12-22",
+      "era": "contemporary",
+      "date": "2026-12-18",
+      "dateLabel": "2026 年 12 月 18 日 · 机构网页发布日期",
+      "occasion": "Stanford HAI《2027 年八项 AI 预测》的具名文章段落",
+      "quoteEn": "Who is getting hired?",
+      "quoteZh": "谁正在被录用？",
+      "context": "Landay 先提到数字经济实验室对初入职场人群的在研结果，再认为招聘机会将成为公众追问的问题。",
+      "target": "AI 采用后，入门招聘机会怎样变化",
+      "thesis": "应单独观察初级人才招聘，并区别帮助人胜任与替代其工作这两种设计。",
+      "interpretation": "除看总就业外，还应分职业、经验和招聘阶段追踪变化，避免总量掩盖入门岗位的收缩或转移。",
+      "caveat": "文章是 2027 年展望；引用的研究不能外推为所有地方、行业或经验层级的因果效应。",
+      "topics": [
+        "早期职业",
+        "增强与替代",
+        "招聘"
+      ],
+      "relatedReportIds": [
+        "authority-stanford-hai-ai-outlook-2027",
+        "authority-us-dol-ai-workforce-hub-2026"
+      ],
+      "source": {
+        "title": "What Will Happen in AI in 2027? Eight Predictions from Stanford HAI Experts",
+        "url": "https://hai.stanford.edu/news/what-will-happen-in-ai-in-2027-eight-predictions-from-stanford-hai-experts",
+        "type": "Stanford HAI 官网公开的具名观点",
+        "locator": "James Landay · Rethinking Agents, Open Models, Safety；以 In 2027 开头的段落，首句末尾的提问。",
+        "dateEvidence": "原网页页首标明 December 18, 2026；James Landay 的署名、职务与段落同页列出。"
+      },
+      "relations": [
+        {
+          "targetId": "brynjolfsson-augment-capabilities-2026",
+          "type": "complement",
+          "reason": "Landay 将增强或替代的选择落到初级招聘观察，Brynjolfsson 用增强能力与共享收益审视研发取向，两者可互补阅读。"
+        }
+      ]
+    },
+    {
+      "id": "alfaro-checkable-financial-analysis-2026",
+      "speaker": "Elena Alfaro · 埃莱娜·阿尔法罗",
+      "personName": "Elena Alfaro · 埃莱娜·阿尔法罗",
+      "speakerId": "elena-alfaro",
+      "speakerRole": "BBVA 全球 AI 采用负责人（来源所载身份）",
+      "organization": "BBVA",
+      "organizationId": "bbva",
+      "originalLanguage": "en",
+      "verifiedAt": "2026-12-23",
+      "era": "contemporary",
+      "date": "2026-12-22",
+      "dateLabel": "2026 年 12 月 22 日 · 官方具名引语刊载日期",
+      "occasion": "OpenAI 金融服务更新官方英文公告，BBVA 合作方具名声明",
+      "quoteEn": "analysis they can check and use",
+      "quoteZh": "他们可以核验并使用的分析。",
+      "context": "谈金融团队的需求时，她区分增加一个检索入口和将信息转化成团队可查证、可用的分析。",
+      "target": "金融团队如何验收 AI 辅助分析",
+      "thesis": "数据能找到不等于分析能用；团队需要检查每一步的来源与结果。",
+      "interpretation": "可把原始披露、分析计算与业务判断分开审查，避免把有链接当成结论已被验证。",
+      "caveat": "是合作客户在产品公告中的观点，不能证明生产部署、收益提升或独立测得的性能；没有为她补定实际讲话日。",
+      "topics": [
+        "金融 AI",
+        "可追溯性",
+        "结果验收"
+      ],
+      "relatedReportIds": [
+        "authority-openai-financial-services-gpt63-2026",
+        "authority-stanford-hai-ai-outlook-2027"
+      ],
+      "source": {
+        "title": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
+        "url": "https://openai.com/index/chatgpt-financial-services-updates/",
+        "type": "供应商公告中的合作方具名引语",
+        "locator": "Internal investment banking eval 后、Improved financial search 前的 BBVA 引语。",
+        "dateEvidence": "网页页首刊载日期 December 22, 2026，段末标明姓名与 BBVA 职务；仅按官方刊出的英文逐字记录。"
+      },
+      "relations": [
+        {
+          "targetId": "landay-agent-execution-verification-2026",
+          "type": "complement",
+          "reason": "Alfaro 要求金融分析能核对依据并用于工作；Landay 要求确认智能体主体及是否行动。证据链同时需要核验执行和结论。"
+        }
+      ]
+    },
+    {
+      "id": "alfaro-time-savings-versus-value-2026",
+      "speaker": "Elena Alfaro · 埃莱娜·阿尔法罗",
+      "personName": "Elena Alfaro · 埃莱娜·阿尔法罗",
+      "speakerId": "elena-alfaro",
+      "speakerRole": "BBVA 全球 AI 采用负责人（来源所载身份）",
+      "organization": "BBVA",
+      "organizationId": "bbva",
+      "originalLanguage": "en",
+      "verifiedAt": "2026-12-23",
+      "era": "contemporary",
+      "date": "2026-02-10",
+      "dateLabel": "2026 年 2 月 10 日 · BBVA 官网署名文发布日期",
+      "occasion": "BBVA 官网的 Elena Alfaro 署名评论英文发表版",
+      "quoteEn": "time saved does not automatically become value created",
+      "quoteZh": "节省下来的时间不会自动转化为创造的价值。",
+      "context": "她讨论在金融机构规模化应用 AI 后的岗位设计，主张把节省的时间投入质量、服务或创新，而非让工作增加。",
+      "target": "任务提速何时能变成组织价值",
+      "thesis": "提速只是直接产出，能否创造额外价值取决于人把省下的时间用在哪里。",
+      "interpretation": "试点不只记工时，还可在发布前明确质量、回访或返工等结果指标。",
+      "caveat": "是管理实践观点，不是银行乃至行业的回报率研究；历史观点按 2 月原日登记，不记作今天发表。",
+      "topics": [
+        "企业采用",
+        "工作流",
+        "生产率"
+      ],
+      "relatedReportIds": [
+        "authority-openai-financial-services-gpt63-2026",
+        "authority-uk-rand-ai-in-research-survey-2026"
+      ],
+      "source": {
+        "title": "Automating Uncritically With AI: The Mistake Companies Can't Afford",
+        "url": "https://www.bbva.com/en/innovation/automating-uncritically-with-ai-the-mistake-companies-cant-afford/",
+        "type": "BBVA 官方署名评论 · 英文发表版",
+        "locator": "以 Which leads to a point that often gets missed 开头的段落，首句冒号后。",
+        "dateEvidence": "官网标题上方列出 10 February 2026；作者姓名与文同页，职务见官网作者页；摘录为英文发布文本，不宣称英文是初稿语言。"
+      },
+      "relations": [
+        {
+          "targetId": "brynjolfsson-productivity-jcurve-2026",
+          "type": "complement",
+          "reason": "Alfaro 讲项目省下的工时如何重新分配；Brynjolfsson 解释重组流程后为什么总量收益可能滞后。前者是组织选择，后者是宏观解释。"
+        }
+      ]
     }
   ],
   "comparisons": [
@@ -4387,35 +5709,354 @@
       "divide": "2024年强调防止系统追求控制；2026年强调系统应成为人类愿意共处的存在。",
       "readingGuide": "这是关注点的延伸，不仅凭两句短引文断言Hinton改变了整个理论。",
       "caveat": "拟人化措辞不等于系统已经具有意识；2026年访谈也明示专家并无一致判断。"
+    },
+    {
+      "id": "pace-and-measurable-limits",
+      "type": "complement",
+      "title": "放慢前沿节奏之后，怎样定义可执行的共同上限？",
+      "topic": "安全与治理",
+      "leftId": "amodei-pace-frontier-2026",
+      "rightId": "pachocki-perplexity-limits-2026",
+      "commonGround": "两位前沿实验室负责人都认为能力推进速度需要与安全理解、验证和监控能力相匹配。",
+      "divide": "Amodei强调为风险防范争取时间并推进第三方评估与协调；Pachocki提出以困惑度及其他测量定义行业共同上限和跨越条件。",
+      "readingGuide": "先区分政策目标、测量指标和执行机制，再检验门槛能否跨数据集比较、是否覆盖后训练能力，以及由谁审计解锁条件。",
+      "caveat": "这是编辑并列的互补治理方案，不代表两人直接回应或已形成行业协议。困惑度数据来自 OpenAI 内部数据集，当前不能单独承担跨实验室限速标准。"
+    },
+    {
+      "id": "enterprise-coupling-and-sovereignty",
+      "type": "complement",
+      "title": "企业 AI 控制权如何落实到架构选择？",
+      "topic": "企业AI",
+      "leftId": "gomez-sovereign-control-2026",
+      "rightId": "nadella-model-coupling-2026",
+      "commonGround": "两人在 2026 年都讨论组织对 AI 技术栈、数据与部署的控制权。",
+      "divide": "Gomez 在 4 月从主权 AI 和跨国合作阐述需求。Nadella 在 11 月从投资者问答中的企业架构选择说明全栈绑定与多模型路由的取舍。",
+      "readingGuide": "把控制权拆到数据访问与导出、模型替换和部署权限，每项用合同或迁移演练验证。",
+      "caveat": "两条发言分别来自合作公告和投资者问答，体现供应商的商业立场。此处为编辑对照，双方未在这些材料中直接交锋。"
+    },
+    {
+      "id": "frontier-pacing-and-shared-thresholds-2026",
+      "type": "complement",
+      "title": "给前沿 AI 设门槛：一家实验室怎么做，行业怎么协作？",
+      "topic": "前沿 AI 治理",
+      "leftId": "amodei-pacing-pretraining-delay-2026",
+      "rightId": "altman-brockman-openai-human-control-2026",
+      "commonGround": "两份 2026 年 11 月一手材料都提出，推进更强模型应以可接受的保障为条件。",
+      "divide": "Amodei 自述把下一款模型预训练至少推迟六周，描述的是单家实验室的具体安排；Altman、Brockman 与 OpenAI 提议跨机构共有能力门槛和保障标准，描述的是规则设计。",
+      "readingGuide": "分清决策主体和证据层级：先读延期适用于哪个环节，再看行业提案要求在跨阈值前提交哪些保障证据。",
+      "caveat": "相互补充不是当事人直接对话或已达成协议。延期系管理层自陈，共同标准系倡议；都不是独立审计。"
+    },
+    {
+      "id": "compute-distribution-and-compliance-2026",
+      "type": "complement",
+      "title": "算力扩张的两个问题：客户能否买到，能否合规使用？",
+      "topic": "算力产业与治理",
+      "leftId": "jassy-trainium-outside-aws-2026",
+      "rightId": "huang-compliance-safeguards-2026",
+      "commonGround": "两位供应商管理层都在谈 AI 基础设施的实际可达性，而不是单纯比较芯片性能。",
+      "divide": "Jassy 在 10 月财报电话会说客户要求把自研芯片带到平台外；Huang 在 11 月公司公告中说扩展合规计划与保障措施。前者关系供应渠道，后者关系分销与部署边界。",
+      "readingGuide": "把算力可得性拆成已交付数量、能使用的客户和地区、实际部署条件；不要把新供给或合规计划当成已交付。",
+      "caveat": "不是双方互评或争论，也不能用一方的合规声明判断另一方的产品是否允许在某地供应。"
+    },
+    {
+      "id": "humanist-scope-and-shared-safety-thresholds-2026",
+      "type": "complement",
+      "title": "人类控制：从应用边界到跨实验室安全门槛",
+      "topic": "AI 治理",
+      "leftId": "suleyman-problem-oriented-hsi-2025",
+      "rightId": "altman-brockman-openai-human-control-2026",
+      "commonGround": "两份官方署名文章都把人类保持控制当成开发先进 AI 的条件。",
+      "divide": "Suleyman 在 2025 年文章强调具体问题和领域边界；Altman、Brockman 与 OpenAI 在 2026 年 11 月提出能力上限可以调整，但跨过阈值前应证明保障相称。",
+      "readingGuide": "分别检查应用层的范围和授权、前沿研发层的指标和评估；同一个令人放心的产品演示不能回答两个问题。",
+      "caveat": "此处是编辑的跨时点互补对照，不是两方曾直接辩论或已同意共同标准。"
+    },
+    {
+      "id": "model-substitution-and-architecture-coupling-2026",
+      "type": "tension",
+      "title": "可替换模型与全栈耦合：韧性和集成如何权衡？",
+      "topic": "企业 AI 架构",
+      "leftId": "suleyman-substitutable-models-2026",
+      "rightId": "nadella-model-coupling-2026",
+      "commonGround": "两位都把企业 AI 多层架构视作可以做取舍的设计，而不是模型分数本身。",
+      "divide": "Suleyman 在 7 月署名文提出以可替换性提高韧性；Nadella 在 11 月投资者问答强调客户可决定应用、数据与模型之间的耦合深度。",
+      "readingGuide": "用备用模型实际运行关键流程，比较效果、成本、安全审查和切换时间；再决定哪些层需要保留更紧的集成。",
+      "caveat": "一条是产品韧性的规范性建议，一条承认企业选择，没有声明同类项目必须做相反选择，亦不代表内部争论。"
+    },
+    {
+      "id": "open-models-innovation-and-benchmarks-2026",
+      "type": "complement",
+      "title": "开放模型的两种价值：创新自由与能力追赶",
+      "topic": "开源与闭源",
+      "leftId": "huang-open-models-innovation-2026",
+      "rightId": "zuckerberg-open-gap-2024",
+      "commonGround": "两人都主张开放模型值得关注，但关注的是不同结果。",
+      "divide": "黄仁勋 2026 年的书面证词强调研究者能否检查和改进模型；扎克伯格 2024 年的公开信关注开源模型与闭源模型的性能差距。",
+      "readingGuide": "把开放许可、可复现性和同条件基准表现分开核验；一个模型可以容易审查，但未必在所有任务都更强。",
+      "caveat": "不同年份、不同场合的编辑对照，不是当事人之间的辩论；开放模型也不自动满足特定开源定义。"
+    },
+    {
+      "id": "independent-safety-evidence-and-access-2026",
+      "type": "complement",
+      "title": "独立安全审查：谁承担举证责任，评估者能看到什么？",
+      "topic": "前沿 AI 安全治理",
+      "leftId": "bengio-prove-safety-2026",
+      "rightId": "amodei-verify-safety-practice-2026",
+      "commonGround": "两人都主张前沿 AI 的安全不能只由模型开发者自证。",
+      "divide": "Bengio 在 2026 年 9 月发布的演讲稿侧重训练或部署前的举证责任；Amodei 在 2026 年 11 月署名文强调评估者要有足够访问，才能核实制度是否在实际中运作。",
+      "readingGuide": "将两项门槛分开问：是否有义务提交安全证据，以及评估者能否独立查证这些证据。",
+      "caveat": "不同场合的政策观点，属于编辑关联，不是当事人直接辩论、相同制度方案或已通过法律。"
+    },
+    {
+      "id": "learning-hints-and-delegated-coding-2026",
+      "type": "complement",
+      "title": "让 AI 写代码，还是让 AI 提示？要看目标是交付还是学习",
+      "topic": "AI辅助软件开发与学习",
+      "leftId": "andrew-ng-agent-coding-2026",
+      "rightId": "andrew-ng-learning-hints-2026",
+      "commonGround": "吴恩达在两篇来信里都把 AI 当成参与开发的工具。",
+      "divide": "2026 年 2 月的来信描述他本人把部分编写工作交给编码工具；12 月来信介绍如何让学员动手实践，并把提示职责交给单独的 AI 导师。",
+      "readingGuide": "交付场景用测试和审查验收成果；学习场景再加一个不依赖提示的迁移任务，检验能力是否真的留下。",
+      "caveat": "这是同一作者在两种场景下的观点对照，不代表其立场逆转，也不证明产品能提高学习成绩。"
+    },
+    {
+      "id": "osborne-adoption-and-safety-goals-2026",
+      "type": "complement",
+      "title": "国家 AI 采用：本地适配与安全约束是两项不同任务",
+      "topic": "AI 采用与治理",
+      "leftId": "osborne-local-needs-ai-adoption-2026",
+      "rightId": "osborne-safety-sets-pace-2026",
+      "commonGround": "两条都是 Osborne 任职 OpenAI for Countries 时对 AI 社会应用的发言。",
+      "divide": "1 月署名文讨论政府合作怎样匹配本地条件；12 月主办方发布的声明讨论技术推进如何受安全与人类控制约束。",
+      "readingGuide": "同时设一组结果指标和一组治理指标：谁受益、能否持续使用，与谁能暂停或否决、何时要复核。",
+      "caveat": "场合与对象不同，是编辑对照，不代表作者变更立场，也不证明合作达到预期效果。"
+    },
+    {
+      "id": "osborne-amodei-safety-and-evaluation-2026",
+      "type": "complement",
+      "title": "安全决定推进速度，谁来核验安全措施确实运行？",
+      "topic": "前沿 AI 安全与外部评估",
+      "leftId": "osborne-safety-sets-pace-2026",
+      "rightId": "amodei-verify-safety-practice-2026",
+      "commonGround": "两人都反对只凭技术潜力或进度评价开发决策，要求把安全纳入判断。",
+      "divide": "Osborne 在 12 月具名声明中说安全应决定推进节奏；Amodei 在 11 月署名文章中提出独立核验需要足够权限。",
+      "readingGuide": "先判断谁有权暂停开发或部署，再区分开发者自证和外部评估者能核查的证据。",
+      "caveat": "一个是原则表态，一个是制度建议；不同活动，不是双方直接辩论或已共同承诺具体时限。"
+    },
+    {
+      "id": "huang-export-rules-and-company-controls-2026",
+      "type": "complement",
+      "title": "芯片出口治理：谁制定规则，公司如何履责？",
+      "topic": "芯片出口管制与企业责任",
+      "leftId": "huang-export-rule-authority-2026",
+      "rightId": "huang-compliance-safeguards-2026",
+      "commonGround": "黄仁勋把合规视为企业责任。",
+      "divide": "12 月 1 日面向众议院的问答强调规则制定权；11 月 30 日公司公告描述 NVIDIA 扩大自身合规管理。",
+      "readingGuide": "把规则发布者和执行者分开标注，再查企业措施的公开证据；不要从倡议或表态直接推断执行成效。",
+      "caveat": "同一作者在不同场合的两个切面，不是立场逆转；公开逐字稿有删节，公告也不是第三方审计。"
+    },
+    {
+      "id": "verifiable-outcomes-and-model-substitution-2026",
+      "type": "complement",
+      "title": "企业 AI 验收：结果能核验，模型能替换吗？",
+      "topic": "企业 AI 架构与验收",
+      "leftId": "nadella-verifiable-outcomes-2026",
+      "rightId": "suleyman-substitutable-models-2026",
+      "commonGround": "两者都不把单个模型的能力当成企业系统是否有效的唯一证据。",
+      "divide": "Nadella 12 月文章要求现实结果可独立核验；Suleyman 7 月文章侧重替换依赖模型后的产品韧性。一个是验收口径，一个是架构约束。",
+      "readingGuide": "先定义同一批任务的合格结果，再用替代模型复测交付质量、时延、成本和人工复核，判断可替换是否只是接口层的承诺。",
+      "caveat": "两篇不同时间的署名文章并非直接对话，不保证每个模型可以无损替换，也不是对特定产品收益的估计。"
+    },
+    {
+      "id": "productivity-jcurve-and-verifiable-outcomes-2026",
+      "type": "complement",
+      "title": "AI 生产率：宏观数据滞后，企业能先验证什么？",
+      "topic": "AI 价值如何衡量",
+      "leftId": "brynjolfsson-productivity-jcurve-2026",
+      "rightId": "nadella-verifiable-outcomes-2026",
+      "commonGround": "技术变强或使用普及，都不自动证明真实产出提高。",
+      "divide": "Brynjolfsson 的 12 月 9 日访谈解释宏观收益的时间差；Nadella 的 12 月 6 日署名文章提出企业任务层的验收规则。",
+      "readingGuide": "先核验任务质量、单位产出成本和返工，再看跨流程扩散、投入与宏观口径；不直接把项目收益相加当经济整体生产率。",
+      "caveat": "不同层级的互补观点，不是直接对话；短期产出滞后本身也不证明未来一定上升。"
+    },
+    {
+      "id": "augment-capacity-and-human-agency-2026",
+      "type": "similar",
+      "title": "以增强人类能力为目标：经济分配与人的主体性",
+      "topic": "AI 设计的人本取向",
+      "leftId": "brynjolfsson-augment-capabilities-2026",
+      "rightId": "fei-fei-augment-not-replace-2025",
+      "commonGround": "研发可以围绕扩大人能做什么，而不仅是减少人的参与。",
+      "divide": "Brynjolfsson 的 2026 年访谈从劳动和收益共享出发；李飞飞的 2025 年文章从空间智能的产品价值与人的尊严出发。",
+      "readingGuide": "分别验证个体是否更有理解和选择能力，以及组织效率收益是否扩散给更多参与者。",
+      "caveat": "是两段公开材料的编辑归类，不构成直接交流，也不预测岗位净变化。"
+    },
+    {
+      "id": "frontier-uncertainty-and-independent-proof-2026",
+      "type": "complement",
+      "title": "前沿 AI 安全：承认不确定性之后，谁来验收证据？",
+      "topic": "前沿 AI 的风险沟通与独立验收",
+      "leftId": "amodei-explicit-uncertainty-2026",
+      "rightId": "bengio-prove-safety-2026",
+      "commonGround": "不把开发者对未来的信心当成可以安全推进的充分理由。",
+      "divide": "Amodei 的 12 月受访摘引是公开沟通立场，强调未知；Bengio 的 9 月公开演讲稿提出独立专家在训练和部署前查验安全证据。",
+      "readingGuide": "同时检查机构公开列出的已知和未知、外界能看到的证据，以及在证据不足时如何作出准入决定。",
+      "caveat": "这是两种层次的互补，不是两人在同一场合对话，也不等于两人对具体法规或暂停条件完全一致。"
+    },
+    {
+      "id": "internal-mechanisms-and-outcome-verification-2026",
+      "type": "complement",
+      "title": "模型内部难解释，现实结果仍要验收",
+      "topic": "模型理解与上线评估",
+      "leftId": "amodei-model-mechanisms-2026",
+      "rightId": "nadella-verifiable-outcomes-2026",
+      "commonGround": "模型的名义能力不是安全或业务价值的充分证据；须说明用什么证据支持什么判断。",
+      "divide": "Amodei 的 12 月 13 日采访解释机制层面的未知；Nadella 的 12 月 6 日文章要求企业定义可核验的部署结果及单位成本。",
+      "readingGuide": "把业务验收与风险评估设为不同关口，分别记录结果、成本、典型失误和外部条件；不要用单次成功替代可靠性和安全证据。",
+      "caveat": "不同对象、不同场合的互补观点；不能从企业任务通过推断前沿模型内部已可解释，也不是两人直接交锋。"
+    },
+    {
+      "id": "model-choice-and-portable-workflows-2026",
+      "type": "complement",
+      "title": "企业智能体：可选多个模型，是否就能切换？",
+      "topic": "企业智能体的任务适配与供应商韧性",
+      "leftId": "pichai-no-single-model-fits-2026",
+      "rightId": "suleyman-substitutable-models-2026",
+      "commonGround": "没有必要把所有任务都固定到同一种模型。",
+      "divide": "Pichai 12 月发布稿谈企业产品给什么选择；Suleyman 7 月署名文章谈上下文、记忆和工具层怎样解耦才便于替换。",
+      "readingGuide": "用同一组真实任务验证换模型后的数据边界、操作权限、成本、可靠性和恢复时间。先区分产品选项是否开放，再验证有没有后备路径。",
+      "caveat": "两段话不是直接交流；产品菜单也不能证明跨厂商替换无损或避免共同云基础设施故障。"
+    },
+    {
+      "id": "national-participation-and-human-agency-2026",
+      "type": "complement",
+      "title": "谁能决定 AI 怎样使用：国家参与和个人控制",
+      "topic": "AI 治理中的发言权",
+      "leftId": "bleich-sovereign-participation-2026",
+      "rightId": "altman-brockman-openai-human-control-2026",
+      "commonGround": "不能把接触 AI 视作保留对 AI 的控制。",
+      "divide": "Bleich 12 月的联合国讲稿强调各国参与应用；OpenAI 的 11 月共同署名文强调个人自主与人类控制。",
+      "readingGuide": "分别看国家能否设定部署边界，以及个人能否选择、退出或申诉。",
+      "caveat": "两篇原文的层级与对象不同，不构成联合立场或国际规则。"
+    },
+    {
+      "id": "independent-access-and-safety-burden-2026",
+      "type": "complement",
+      "title": "独立评估：能接触证据，与开发者必须举证",
+      "topic": "前沿 AI 独立审视的条件",
+      "leftId": "bleich-independent-access-2026",
+      "rightId": "bengio-prove-safety-2026",
+      "commonGround": "开发机构的自我声明不应是安全判断的唯一依据。",
+      "divide": "Bleich 12 月的讲稿讨论评估者进入企业接触证据；Bengio 9 月演讲稿强调须由开发者在训练和部署前向独立专家证明安全。",
+      "readingGuide": "分别问评估者能看见什么、谁承担证明责任、结论能否独立发表，以及证据不足时如何决策。",
+      "caveat": "不是直接辩论，也不是现行法规；更深访问是否能保持独立性仍需具体制度安排。"
+    },
+    {
+      "id": "agent-actions-and-business-outcomes-2026",
+      "type": "complement",
+      "title": "可核验的 AI：动作完成，不等于业务结果达成",
+      "topic": "AI 部署验收",
+      "leftId": "landay-agent-execution-verification-2026",
+      "rightId": "nadella-verifiable-outcomes-2026",
+      "commonGround": "都认为需要证据，而不是只听工具或机构声称成功。",
+      "divide": "Landay 讨论智能体身份与任务执行；Nadella 讨论如何用具体业务结果约束能力选择与部署投入。",
+      "readingGuide": "分别设计动作证据与业务指标，避免用任务结束代替价值实现。",
+      "caveat": "是两篇不同场合的公开观点；不是双方直接对话，也不能代表产品实测。"
+    },
+    {
+      "id": "early-career-hiring-and-augmentation-2026",
+      "type": "complement",
+      "title": "AI 与初入职场：岗位是否留下，与能力是否增强",
+      "topic": "AI 对人的工作机会与能力的影响",
+      "leftId": "landay-early-career-who-gets-hired-2026",
+      "rightId": "brynjolfsson-augment-capabilities-2026",
+      "commonGround": "技术方向可以是增强人的工作，而不是默认替代。",
+      "divide": "Landay 提出关注谁被录用；Brynjolfsson 更强调研发如何增强人、以及创造出的价值是否被分享。",
+      "readingGuide": "分别跟踪新人获得岗位的机会、在岗能力提升，以及谁得到收益。",
+      "caveat": "不是关于同一就业估计的论战，也不是招聘政策共识。"
+    },
+    {
+      "id": "financial-analysis-and-agent-verification-2026",
+      "topic": "专业智能体如何验收",
+      "title": "核验 AI：确认动作已完成，还要核对分析能不能用",
+      "commonGround": "不能将 AI 主动给出的结果直接当成可信证据。",
+      "divide": "Alfaro 讲金融团队怎样检查分析内容，Landay 讲能否确认谁在操作、被委托的操作是否完成。",
+      "readingGuide": "分别验收权限及动作记录、原始资料与推导逻辑，再判断该分析能否用于业务。",
+      "caveat": "编辑对读；两人未直接对话，原文均不提供部署效果检验。",
+      "type": "complement",
+      "leftId": "alfaro-checkable-financial-analysis-2026",
+      "rightId": "landay-agent-execution-verification-2026"
+    },
+    {
+      "id": "saved-time-and-productivity-lag-2026",
+      "topic": "AI 的效率收益怎样兑现",
+      "title": "工时省下来了，为什么生产率收益未必出现",
+      "commonGround": "技术上线不意味着相应价值立刻体现在结果中。",
+      "divide": "Alfaro 聚焦企业如何重分配节省时间；Brynjolfsson 关注通用技术扩散与宏观生产率的时滞。",
+      "readingGuide": "项目层跟踪被释放的人力去了哪里，宏观层观察质量调整、流程重组和时间差，不相互替代。",
+      "caveat": "阅读关系不是双方直接辩论；任何一方的观点都不能证明特定项目的因果回报。",
+      "type": "complement",
+      "leftId": "alfaro-time-savings-versus-value-2026",
+      "rightId": "brynjolfsson-productivity-jcurve-2026"
     }
   ],
   "coverage": {
-    "checkedAt": "2026-11-19",
+    "checkedAt": "2026-11-24",
+    "latestFocusedReview": {
+      "checkedAt": "2026-12-23",
+      "scope": "核验 OpenAI 与 BBVA 官网两处 Elena Alfaro 具名观点，分别标明近期公告与 2 月署名文，连到 Landay 和 Brynjolfsson 的既有观点；复查主要机构近期研究及发布页。",
+      "gaps": [
+        "Jack Clark 近期采访本轮仅拿到转述或非原发布方文字，不收个人原话；Anthropic 南澳提交件为机构材料，不能代替本人观点。未查到可逐字核验的新记录不等于没有发言。",
+        "Google ATLAS 是集体署名研究，不推断个人原话；Stanford HAI 的就业展望不能代替其所引用的就业研究。除已录别无同轮全面核验的人物，不把前轮缺口标记为此次已复核。",
+        "联合国 12 月 15 日会议的 Jeff Bleich 提交稿已核验；其他代表未逐字复核，不将发言通稿或自动逐字稿当会议共识。",
+        "联邦及国际 AI 机构提案的近期媒体报道未交叉取得 OpenAI 公开提案原稿或 Altman 的完整官方记录，不作为其逐字语录。",
+        "G20 闭门交流未取得与会科技领导人的逐字一手发言，不把媒体所记转述当新增个人语录。",
+        "TIME 已刊原采访文章和视频，所录句子是记者直接采访原话；未取得完整文字稿，不扩充推断其他在场者的观点或给摘引补录音时间。",
+        "未从近期 OpenAI、Google 或 Microsoft 新闻/活动预告中确认有足够日期与语境的新个人逐字发言；不把机构发布归到个人。",
+        "OECD／Google 合办的 12 月 11 日全球 AI 调查发布已核验公告及论文，未取得专家发言的逐字文本；不将论文观点归为嘉宾个人发言。",
+        "Ditchley 活动主办方公告未刊 Demis Hassabis 的逐字发言；王室只发布其官方讲话，不用媒体转引替代。",
+        "12 月 9 日 The David Frum Show 的原始文字稿可证明受访者对其自身观点的陈述，但访谈转述 Hassabis 的私下交流不作为 Hassabis 本人的一手原话。",
+        "On with Kara Swisher 的原节目页确认 12 月 7 日发布 Mustafa Suleyman 访谈，未取得可逐字核验的节目文字稿或已复听音轨。",
+        "a16z 于 12 月 6 日发布 Sam Altman 官方访谈视频，本轮未逐字核实相关时间点的官方音轨或字幕，不用第三方转录入库。",
+        "英国首相府原始公告确认与 Demis Hassabis 通话，但未提供其本人逐字发言；不从会晤说明推断其立场。",
+        "Mustafa Suleyman 延长版访谈的主办方页面已发布，不过原播放器字幕或完整文字稿未能核验；不把节目报道摘要当作逐字访谈。",
+        "12 月 1 日闭门问答已拿到委员会公开的删节逐字记录；删节段落无法核验，不推断其中发言，也不与 12 月 3 日参议院听证混同。",
+        "AWS 的议程与公司新闻稿验证了 re:Invent 新品，但不把公司稿归为 Matt Garman 个人演讲原话。"
+      ]
+    },
     "organizations": [
       {
         "id": "openai",
         "name": "OpenAI",
         "representatives": [
-          "sam-altman"
+          "sam-altman",
+          "jakub-pachocki",
+          "george-osborne"
         ],
         "status": "covered",
-        "note": "已核验 1 位代表人物的 4 条公开观点，含近年资料；不声称穷尽该机构所有观点。",
+        "note": "已核验 Sam Altman 4 条个人观点及 1 条联合署名观点，Jakub Pachocki 2 条、George Osborne 2 条。Osborne 的 1 月署名文章和 12 月主办方具名声明分开标注；联合观点不拆成独立引语。",
         "sourceUrls": [
           "https://ia.samaltman.com/",
-          "https://blog.samaltman.com/three-observations"
+          "https://blog.samaltman.com/three-observations",
+          "https://openai.com/index/perplexity-and-intelligence/",
+          "https://openai.com/index/people-must-remain-in-control-of-the-future/",
+          "https://openai.com/index/how-countries-can-end-the-capability-overhang/",
+          "https://www.ditchley.com/news/ditchley-launches-the-dumfries-house-principles-on-ai"
         ]
       },
       {
         "id": "anthropic",
         "name": "Anthropic",
         "representatives": [
-          "dario-amodei"
+          "dario-amodei",
+          "jeff-bleich"
         ],
         "status": "covered",
-        "note": "已核验 1 位代表人物的 4 条公开观点，含近年资料；不声称穷尽该机构所有观点。",
+        "note": "保留 Dario Amodei 本人文章与访谈；核验国际特使 Jeff Bleich 12 月 15 日在联合国大会提交的发言稿，两条观点来自同场会议。未经完整核验的社媒原帖不补录。",
         "sourceUrls": [
           "https://darioamodei.com/essay/machines-of-loving-grace",
-          "https://darioamodei.com/essay/the-adolescence-of-technology"
+          "https://darioamodei.com/essay/the-adolescence-of-technology",
+          "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
+          "https://www.un.org/pga/wp-content/uploads/sites/111/2026/12/Responsible-AI-Panel-Statement-Jeff-Bleich-15-December-2026.pdf"
         ]
       },
       {
@@ -4462,13 +6103,18 @@
         "id": "microsoft-ai",
         "name": "Microsoft",
         "representatives": [
-          "satya-nadella"
+          "satya-nadella",
+          "mustafa-suleyman"
         ],
         "status": "covered",
-        "note": "已核验 1 位代表人物的 3 条公开观点，含近年资料；不声称穷尽该机构所有观点。",
+        "note": "已核验 Satya Nadella 的 5 条公开观点，包括 12 月 6 日本人博客。Mustafa Suleyman 的 12 月节目原播放器未取得完整字幕，不将二手摘述入库。",
         "sourceUrls": [
           "https://www.microsoft.com/investor/reports/ar23/",
-          "https://www.microsoft.com/investor/reports/ar25/"
+          "https://www.microsoft.com/investor/reports/ar25/",
+          "https://www.microsoft.com/en-us/investor/events/fy-2027/latest-from-satya",
+          "https://microsoft.ai/news/towards-humanist-superintelligence/",
+          "https://microsoft.ai/news/optimizing-the-frontier-performance-curve/",
+          "https://snscratchpad.com/posts/two-frontiers-of-intelligence/"
         ]
       },
       {
@@ -4478,10 +6124,13 @@
           "jensen-huang"
         ],
         "status": "covered",
-        "note": "已核验 1 位代表人物的 3 条公开观点，含近年资料；不声称穷尽该机构所有观点。",
+        "note": "已核验黄仁勋的 6 条公开观点，新增 12 月 1 日众议院问答的公开删节稿，与 12 月 3 日参议院书面证词和 11 月 30 日公司公告分开标注。",
         "sourceUrls": [
           "https://blogs.nvidia.com/blog/computex-2024-jensen-huang/",
-          "https://blogs.nvidia.com/blog/siggraph-2023-special-address/"
+          "https://blogs.nvidia.com/blog/siggraph-2023-special-address/",
+          "https://nvidianews.nvidia.com/news/nvidia-announces-expanded-national-security-and-export-controls-compliance-programs",
+          "https://www.banking.senate.gov/hearings/protecting-americas-ai-advantage-oversight-of-us-export-controls",
+          "https://democrats-foreignaffairs.house.gov/wp-content/uploads/2026/12/HFAC-SCC-HUANG-TI-TRANSCRIPT_Redacted.pdf_6029.pdf#page=55"
         ]
       },
       {
@@ -4504,10 +6153,11 @@
           "andy-jassy"
         ],
         "status": "covered",
-        "note": "已核验 1 位代表人物的 3 条公开观点，含近年资料；不声称穷尽该机构所有观点。",
+        "note": "已核验 Andy Jassy 的 4 条公开观点。新增历史财报电话会原引，活动日为 10 月 29 日；12 月 1 日新品公告另作报告，不署为个人语录。",
         "sourceUrls": [
           "https://www.aboutamazon.com/news/company-news/amazon-ceo-andy-jassy-2023-letter-to-shareholders",
-          "https://www.aboutamazon.com/news/company-news/amazon-ceo-andy-jassy-2025-letter-to-shareholders"
+          "https://www.aboutamazon.com/news/company-news/amazon-ceo-andy-jassy-2025-letter-to-shareholders",
+          "https://www.aboutamazon.com/news/company-news/amazon-custom-chips-demand-q3-2026-earnings"
         ]
       },
       {
@@ -4645,12 +6295,16 @@
         "id": "stanford-hai",
         "name": "Stanford HAI",
         "representatives": [
-          "fei-fei-li"
+          "fei-fei-li",
+          "erik-brynjolfsson",
+          "james-landay"
         ],
         "status": "covered",
-        "note": "李飞飞2023年公开听证材料；后续World Labs本人署名观点单列，人物时间线可连读。",
+        "note": "李飞飞 2023 年公开听证材料；World Labs 署名观点另归档。Erik Brynjolfsson 的 2026 年 12 月原始访谈及 James Landay 在 12 月 18 日 Stanford HAI 展望的两处独立观点均按发文时身份归档。",
         "sourceUrls": [
-          "https://hai.stanford.edu/assets/files/2023-09/Fei-Fei-Li-Senate-Testimony.pdf#page=1"
+          "https://hai.stanford.edu/assets/files/2023-09/Fei-Fei-Li-Senate-Testimony.pdf#page=1",
+          "https://www.theatlantic.com/podcasts/2026/12/david-frum-show-erik-brynjolfsson-ai-jobs-shock/689718/",
+          "https://hai.stanford.edu/news/what-will-happen-in-ai-in-2027-eight-predictions-from-stanford-hai-experts"
         ]
       },
       {
@@ -4673,10 +6327,11 @@
           "andrew-ng"
         ],
         "status": "covered",
-        "note": "已核验 1 位代表人物的 3 条公开观点，含近年资料；不声称穷尽该机构所有观点。",
+        "note": "已核验 1 位代表人物的 4 条公开观点，新增 12 月 4 日本人署名来信，区分个人开发实践、教学设计与效果证据。",
         "sourceUrls": [
           "https://www.deeplearning.ai/the-batch/issue-341/",
-          "https://www.deeplearning.ai/the-batch/open-platforms-beat-power-plays"
+          "https://www.deeplearning.ai/the-batch/open-platforms-beat-power-plays",
+          "https://www.deeplearning.ai/the-batch/introducing-practice-build-our-answer-to-the-shortcomings-of-chatbots-for-learning"
         ]
       },
       {
@@ -4799,13 +6454,26 @@
         "status": "gap",
         "note": "尚未完成两条可逐字追溯、具名的一手观点核验；不以匿名团队文章或二手金句填充，纳入后续每日检查。",
         "sourceUrls": []
+      },
+      {
+        "id": "bbva",
+        "name": "BBVA（金融行业采用方）",
+        "representatives": [
+          "elena-alfaro"
+        ],
+        "status": "covered",
+        "note": "核验 1 位金融机构 AI 采用负责人：12 月合作公告的具名意见和 2 月署名评论分别以原来日期登记，不能将观点当作独立采用数据。",
+        "sourceUrls": [
+          "https://openai.com/index/chatgpt-financial-services-updates/",
+          "https://www.bbva.com/en/innovation/automating-uncritically-with-ai-the-mistake-companies-cant-afford/"
+        ]
       }
     ]
   },
   "dailyUpdate": {
     "status": "active",
     "scheduleLabel": "每日 08:15（北京时间）",
-    "lastVerifiedAt": "2026-11-19",
-    "note": "已纳入现有每日情报更新任务；仅在来源核验和发布检查通过后新增。无新增不代表人物没有新观点，失败不冒充更新成功"
+    "lastVerifiedAt": "2026-11-25",
+    "note": "2026-11-25 检索联合国、Stanford、OECD、Anthropic、OpenAI、Google DeepMind、Microsoft、METR 等一手资料。人物观点重点核查 Nadella、Hassabis、Pichai、Amodei、Altman、Huang 和 Su。Nadella 的官方文字稿已逐字校对。新近二手报道中的其余观点未找到可纳入的一手逐字材料，未查到更新不等于没有新发言。"
   }
 }

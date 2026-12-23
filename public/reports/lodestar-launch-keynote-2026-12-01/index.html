@@ -1,0 +1,1358 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lodestar · AI-Native 顾问工作台｜产品发布</title>
+<meta name="description" content="Lodestar AI-Native 顾问工作台产品发布：让顾问把精力留给客户，其余交给 Lodestar。 Powered by YingWork.">
+<link rel="preconnect" href="https://miaoda.feishu.cn">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@500;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap">
+<style>
+/* ============================================================
+   Lodestar 产品发布 · 设计系统
+   ============================================================ */
+:root{
+  --bg:#060b18;
+  --bg-2:#0a1428;
+  --bg-3:#0f1d3a;
+  --ink:#eaf1ff;
+  --ink-soft:#b9c9e6;
+  --muted:#7f93b8;
+  --faint:#56688f;
+  --line:rgba(140,175,255,.16);
+  --line-strong:rgba(140,175,255,.34);
+  --blue:#5b9dff;
+  --blue-deep:#2f6bd8;
+  --cyan:#6ee7f9;
+  --violet:#9aa7ff;
+  --violet-deep:#6d74e8;
+  --gold:#ecd6a6;
+  --gold-deep:#c9a35f;
+  --amber:#f6b86b;
+  --pink:#ff7d9c;
+  --green:#5fe3b2;
+  --glass:rgba(148,180,255,.055);
+  --glass-2:rgba(148,180,255,.09);
+  --glow-blue:0 0 42px rgba(91,157,255,.35);
+  --glow-gold:0 0 46px rgba(236,214,166,.28);
+  --serif:"Noto Serif SC",Songti SC,STSong,serif;
+  --sans:"Noto Sans SC",-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  --ease:cubic-bezier(.22,.9,.24,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:74px;-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--sans);color:var(--ink);background:var(--bg);line-height:1.75;
+  font-size:15.5px;overflow-x:hidden;-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(1200px 700px at 82% -8%,rgba(70,110,220,.20),transparent 60%),
+                   radial-gradient(900px 600px at 6% 18%,rgba(120,90,220,.12),transparent 55%);
+}
+::selection{background:rgba(110,231,249,.28);color:#fff}
+h1,h2,h3,h4{font-weight:900;line-height:1.28;letter-spacing:.01em}
+p{color:var(--ink-soft)}
+strong{color:#fff;font-weight:700}
+.wrap{max-width:1200px;margin:0 auto;padding:0 36px;position:relative;z-index:2}
+.serif{font-family:var(--serif)}
+
+/* 通用 kicker / 标题 */
+.kicker{font-size:12px;font-weight:700;letter-spacing:.34em;color:var(--cyan);text-transform:uppercase;display:inline-flex;align-items:center;gap:12px}
+.kicker::before{content:"";width:30px;height:1px;background:linear-gradient(90deg,var(--cyan),transparent)}
+.sec{padding:118px 0;position:relative}
+.sec-head{margin-bottom:54px;max-width:900px}
+.sec-head h2{font-size:clamp(28px,3.6vw,44px);margin:18px 0 16px;color:#fff}
+.sec-head h2 em{font-style:normal;background:linear-gradient(100deg,var(--cyan),var(--violet) 55%,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sec-head .lead{font-size:17px;color:var(--muted)}
+.sec-no{position:absolute;right:36px;top:104px;font-family:var(--serif);font-size:128px;font-weight:900;line-height:1;color:rgba(140,175,255,.06);pointer-events:none;user-select:none}
+
+/* ---------- 顶部导航 ---------- */
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--cyan),var(--violet),var(--gold));z-index:200;box-shadow:0 0 12px rgba(110,231,249,.7)}
+.nav{position:sticky;top:0;z-index:150;background:rgba(7,12,26,.72);backdrop-filter:blur(18px) saturate(1.4);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1200px;margin:0 auto;padding:0 36px;height:64px;display:flex;align-items:center;gap:20px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:900;font-size:16px;letter-spacing:.02em;white-space:nowrap}
+.brand .star-mini{width:24px;height:24px;flex:none}
+.brand b{font-family:var(--serif);background:linear-gradient(120deg,#fff,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand small{font-size:10.5px;color:var(--faint);font-weight:500;letter-spacing:.18em;display:block;line-height:1.2}
+.nav-links{margin-left:auto;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-links a{font-size:13px;color:var(--muted);padding:7px 11px;border-radius:9px;white-space:nowrap;font-weight:500;transition:.2s;text-decoration:none}
+.nav-links a:hover{color:#fff;background:var(--glass-2)}
+.nav-links a.active{color:#06101f;background:linear-gradient(120deg,var(--cyan),var(--violet));font-weight:700}
+
+/* ---------- 北极星（CSS 八角星） ---------- */
+.lodestar{position:relative;width:1em;height:1em;display:inline-block;filter:drop-shadow(0 0 10px rgba(110,231,249,.55))}
+.lodestar::before,.lodestar::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,#f4f9ff 0%,#bfe0ff 34%,#76a9ff 62%,#3f5dd8 100%);
+  clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);}
+.lodestar::after{transform:rotate(45deg) scale(.72);background:linear-gradient(180deg,#fff,#cfe6ff 45%,#8fb2ff 75%,#5b6fe0)}
+.lodestar.spin::after{transition:transform .6s var(--ease)}
+@keyframes pulseStar{0%,100%{filter:drop-shadow(0 0 8px rgba(110,231,249,.45))}50%{filter:drop-shadow(0 0 22px rgba(154,167,255,.85))}}
+.star-mini .lodestar,.star-mini{animation:pulseStar 3.4s ease-in-out infinite}
+
+/* ---------- Hero ---------- */
+.hero{min-height:100svh;display:flex;align-items:center;position:relative;overflow:hidden;padding:90px 0 70px}
+#starfield{position:absolute;inset:0;z-index:0}
+.hero-grid{position:absolute;inset:0;z-index:1;opacity:.5;
+  background-image:linear-gradient(rgba(120,160,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(120,160,255,.07) 1px,transparent 1px);
+  background-size:64px 64px;mask-image:radial-gradient(1000px 620px at 72% 42%,#000 0%,transparent 78%)}
+.hero-orbit{position:absolute;right:-14vw;top:50%;transform:translateY(-50%);width:min(62vw,760px);aspect-ratio:1;z-index:1;pointer-events:none}
+.hero-orbit .ring{position:absolute;inset:0;border:1px solid rgba(140,175,255,.18);border-radius:50%}
+.hero-orbit .ring.r2{inset:9%;border-style:dashed;border-color:rgba(140,175,255,.12);animation:spin 60s linear infinite}
+.hero-orbit .ring.r3{inset:20%;border-color:rgba(236,214,166,.14)}
+.hero-orbit .ring::before{content:"";position:absolute;width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 14px var(--cyan);top:10%;left:16%}
+.hero-orbit .ring.r3::before{background:var(--gold);box-shadow:0 0 14px var(--gold);top:auto;bottom:8%;left:12%}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero-star{position:absolute;inset:28%;display:grid;place-items:center;animation:float 7s ease-in-out infinite}
+.hero-star .ls-big{width:min(30vw,340px);height:min(30vw,340px);position:relative;animation:spinSlow 26s linear infinite}
+.ls-big::before,.ls-big::after{content:"";position:absolute;inset:0;clip-path:polygon(50% 0,61.5% 38.5%,100% 50%,61.5% 61.5%,50% 100%,38.5% 61.5%,0 50%,38.5% 38.5%)}
+.ls-big::before{background:linear-gradient(155deg,#fbfdff 0%,#cfe4ff 30%,#7ea6ff 58%,#4a63e0 82%,#2c358f 100%);
+  box-shadow:0 0 80px rgba(110,150,255,.55),inset 0 0 40px rgba(255,255,255,.25)}
+.ls-big::after{transform:rotate(45deg) scale(.66);
+  background:linear-gradient(155deg,#ffffff 0%,#d9ecff 35%,#93b6ff 60%,#6678ee 88%,#3a46b0 100%);
+  box-shadow:0 0 50px rgba(154,167,255,.6)}
+.ls-big .core{position:absolute;inset:42%;border-radius:50%;background:radial-gradient(circle,#fff,#bfe0ff 55%,transparent 72%);filter:blur(2px);z-index:2}
+@keyframes spinSlow{to{transform:rotate(360deg)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+.hero-in{position:relative;z-index:3;max-width:760px}
+.hero-logos{display:flex;align-items:center;gap:14px;font-size:17px;font-weight:700;color:var(--ink-soft);letter-spacing:.06em;margin-bottom:40px;opacity:0;animation:rise .9s .15s var(--ease) forwards}
+.hero-logos .qm{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--ink-soft);display:grid;place-items:center;font-size:13px;color:var(--ink-soft)}
+.hero-logos .sep{width:1px;height:18px;background:var(--line-strong)}
+.hero-word{font-family:var(--serif);font-size:clamp(58px,10vw,128px);font-weight:900;line-height:1;letter-spacing:.01em;
+  background:linear-gradient(120deg,#fff 8%,var(--gold) 46%,#f7ecd2 70%,#b9964f 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:var(--glow-gold);
+  opacity:0;animation:rise 1s .35s var(--ease) forwards}
+.hero-tag{margin-top:18px;font-size:clamp(22px,3.2vw,36px);font-weight:900;color:#fff;letter-spacing:.04em;opacity:0;animation:rise 1s .6s var(--ease) forwards}
+.hero-tag .ai{background:linear-gradient(100deg,var(--cyan),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-slogan{margin-top:22px;font-family:var(--serif);font-size:clamp(19px,2.3vw,27px);color:var(--ink-soft);font-weight:600;opacity:0;animation:rise 1s .82s var(--ease) forwards}
+.hero-slogan b{color:var(--gold);font-weight:700}
+.hero-powered{margin-top:40px;display:inline-flex;align-items:center;gap:10px;font-size:12.5px;letter-spacing:.26em;color:var(--faint);text-transform:uppercase;
+  border:1px solid var(--line);border-radius:999px;padding:9px 20px;background:var(--glass);opacity:0;animation:rise 1s 1s var(--ease) forwards}
+.hero-powered .lodestar{width:14px;height:14px}
+.scroll-hint{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);z-index:3;color:var(--faint);font-size:11px;letter-spacing:.3em;text-align:center;opacity:0;animation:rise 1s 1.3s var(--ease) forwards}
+.scroll-hint .mouse{width:22px;height:34px;border:1.5px solid var(--faint);border-radius:12px;margin:0 auto 9px;position:relative}
+.scroll-hint .mouse::after{content:"";position:absolute;left:50%;top:7px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:var(--cyan);animation:wheel 1.6s ease-in-out infinite}
+@keyframes wheel{0%{transform:translateY(0);opacity:1}70%{transform:translateY(10px);opacity:0}100%{opacity:0}}
+@keyframes rise{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+
+/* ---------- 通用动画 ---------- */
+.reveal{opacity:0;transform:translateY(38px);transition:opacity .85s var(--ease),transform .85s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}.reveal.d4{transition-delay:.32s}.reveal.d5{transition-delay:.4s}
+.glass{background:linear-gradient(160deg,rgba(148,180,255,.09),rgba(148,180,255,.035));border:1px solid var(--line);border-radius:20px;backdrop-filter:blur(10px)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.glow-border{position:relative;transition:transform .35s var(--ease),border-color .35s,box-shadow .35s}
+.glow-border:hover{transform:translateY(-6px);border-color:var(--line-strong);box-shadow:0 26px 60px -28px rgba(70,120,255,.55)}
+.chip{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:500;padding:5px 13px;border-radius:999px;border:1px solid var(--line);color:var(--ink-soft);background:var(--glass)}
+.dash-note{font-size:12.5px;color:var(--faint);margin-top:18px;padding-left:14px;border-left:2px solid var(--line)}
+
+/* ---------- 议程 ---------- */
+.agenda-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:ag}
+.agenda-card{position:relative;padding:30px 26px;border-radius:18px;display:block;text-decoration:none;color:var(--ink);overflow:hidden}
+.agenda-card::before{counter-increment:ag;content:"0" counter(ag);position:absolute;right:18px;top:8px;font-family:var(--serif);font-size:64px;font-weight:900;color:rgba(140,175,255,.1);transition:.35s}
+.agenda-card:hover::before{color:rgba(110,231,249,.28)}
+.agenda-card h3{font-size:19px;margin-bottom:9px;color:#fff}
+.agenda-card p{font-size:13.5px;color:var(--muted)}
+.agenda-card .go{margin-top:16px;font-size:12px;letter-spacing:.18em;color:var(--cyan);font-weight:700;opacity:.7;transition:.3s}
+.agenda-card:hover .go{opacity:1;letter-spacing:.26em}
+
+/* ---------- 01 困局 ---------- */
+.dilemma .pain{padding:34px 28px;position:relative;overflow:hidden}
+.dilemma .pain .ico{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;margin-bottom:20px;font-size:24px;
+  background:rgba(255,125,156,.12);border:1px solid rgba(255,125,156,.3);color:var(--pink)}
+.dilemma .pain:nth-child(2) .ico{background:rgba(246,184,107,.12);border-color:rgba(246,184,107,.3);color:var(--amber)}
+.dilemma .pain:nth-child(3) .ico{background:rgba(154,167,255,.14);border-color:rgba(154,167,255,.32);color:var(--violet)}
+.dilemma .pain h3{font-size:21px;color:#fff;margin-bottom:6px}
+.dilemma .pain .sub{font-size:12.5px;letter-spacing:.14em;color:var(--faint);font-weight:700;margin-bottom:14px}
+.dilemma .pain p{font-size:14px}
+.pain-quote{margin-top:56px;text-align:center}
+.pain-quote .q{font-family:var(--serif);font-size:clamp(24px,3.4vw,40px);font-weight:900;line-height:1.5;max-width:980px;margin:0 auto}
+.pain-quote .q s{text-decoration-color:var(--pink);text-decoration-thickness:3px;color:var(--muted)}
+.pain-quote .q b{background:linear-gradient(100deg,var(--gold),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.typing-cursor{display:inline-block;width:3px;height:1em;background:var(--cyan);margin-left:4px;vertical-align:-.12em;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* ---------- 02 目标 ---------- */
+.pillar{padding:32px 28px;text-align:left;position:relative;overflow:hidden}
+.pillar .pn{font-family:var(--serif);font-size:15px;font-weight:700;letter-spacing:.2em;margin-bottom:14px}
+.pillar:nth-child(1) .pn{color:var(--cyan)} .pillar:nth-child(2) .pn{color:var(--violet)} .pillar:nth-child(3) .pn{color:var(--gold)}
+.pillar h3{font-size:24px;color:#fff;margin-bottom:16px}
+.pillar ul{list-style:none;margin-bottom:20px}
+.pillar li{font-size:13.5px;color:var(--ink-soft);padding:9px 0 9px 26px;position:relative;border-bottom:1px dashed var(--line)}
+.pillar li:last-child{border-bottom:0}
+.pillar li::before{content:"";position:absolute;left:2px;top:16px;width:8px;height:8px;border-radius:2px;transform:rotate(45deg)}
+.pillar:nth-child(1) li::before{background:var(--cyan)} .pillar:nth-child(2) li::before{background:var(--violet)} .pillar:nth-child(3) li::before{background:var(--gold)}
+.pillar .cap{font-size:12.5px;color:var(--muted);background:rgba(0,0,0,.25);border-radius:12px;padding:14px 16px;border:1px solid var(--line)}
+.pillar .cap b{color:var(--cyan)}
+.goal-band{margin-top:26px;padding:30px 36px;border-radius:20px;text-align:center;
+  background:linear-gradient(120deg,rgba(47,107,216,.22),rgba(109,116,232,.16));border:1px solid var(--line-strong)}
+.goal-band .big{font-family:var(--serif);font-size:clamp(21px,2.8vw,32px);font-weight:900;color:#fff}
+.goal-band .big b{color:var(--gold)}
+
+/* ---------- 03 破局：人机分工 ---------- */
+.split-lab{display:grid;grid-template-columns:1fr auto 1fr;gap:0;align-items:stretch;margin-bottom:40px}
+.lab-side{padding:36px 32px;border-radius:22px;position:relative;overflow:hidden}
+.lab-ai{background:linear-gradient(165deg,rgba(47,107,216,.26),rgba(109,116,232,.12));border:1px solid rgba(110,150,255,.35)}
+.lab-human{background:linear-gradient(165deg,rgba(201,163,95,.18),rgba(236,214,166,.06));border:1px solid rgba(236,214,166,.32)}
+.lab-side h3{font-size:25px;margin-bottom:6px}
+.lab-ai h3{color:var(--cyan)} .lab-human h3{color:var(--gold)}
+.lab-side .en{font-size:11px;letter-spacing:.22em;color:var(--faint);font-weight:700;margin-bottom:20px}
+.lab-side ul{list-style:none}
+.lab-side li{padding:12px 0 12px 30px;position:relative;font-size:14.5px;color:var(--ink-soft);border-bottom:1px solid rgba(255,255,255,.06)}
+.lab-side li:last-child{border-bottom:0}
+.lab-ai li::before{content:"";position:absolute;left:0;top:17px;width:14px;height:14px;border-radius:4px;background:linear-gradient(135deg,var(--cyan),var(--violet));clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.lab-human li::before{content:"";position:absolute;left:0;top:15px;width:14px;height:14px;border-radius:50%;border:2px solid var(--gold)}
+.lab-x{display:grid;place-items:center;padding:0 22px}
+.lab-x .badge{width:74px;height:74px;border-radius:50%;display:grid;place-items:center;font-family:var(--serif);font-weight:900;font-size:13px;text-align:center;line-height:1.35;
+  background:radial-gradient(circle at 35% 30%,#1d3358,#0a1428);border:1px solid var(--line-strong);box-shadow:var(--glow-blue);color:#fff}
+.three-drive{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.drive{padding:30px 26px;position:relative}
+.drive .dn{font-family:var(--serif);font-size:13px;font-weight:700;letter-spacing:.2em;color:var(--cyan);margin-bottom:12px}
+.drive h3{font-size:21px;color:#fff;margin-bottom:10px}
+.drive p{font-size:13.5px}
+.drive .flow-mini{margin-top:16px;display:flex;gap:8px;flex-wrap:wrap}
+.manifesto{margin-top:56px;text-align:center}
+.manifesto .line1{font-family:var(--serif);font-size:clamp(26px,4vw,48px);font-weight:900}
+.manifesto .line1 .a{background:linear-gradient(100deg,var(--cyan),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.manifesto .line1 .b{background:linear-gradient(100deg,var(--gold),#fff);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* ---------- 场景通用 ---------- */
+.scene-tag{display:inline-flex;align-items:center;gap:9px;font-size:12px;font-weight:700;letter-spacing:.16em;color:var(--cyan);border:1px solid var(--line-strong);border-radius:999px;padding:7px 16px;background:var(--glass-2);margin-bottom:20px}
+/* 流程时间轴 */
+.flowtl{position:relative;margin-top:20px}
+.flowtl .track{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;position:relative}
+.flowtl .track::before{content:"";position:absolute;top:27px;left:6%;right:6%;height:2px;background:linear-gradient(90deg,var(--cyan),var(--violet),var(--gold));opacity:.55}
+.fnode{text-align:center;position:relative;z-index:2}
+.fnode .dot{width:54px;height:54px;border-radius:50%;margin:0 auto 14px;display:grid;place-items:center;font-family:var(--serif);font-weight:900;font-size:17px;
+  background:radial-gradient(circle at 35% 28%,#274a86,#0b1730);border:1.5px solid var(--line-strong);color:#fff;transition:.35s}
+.fnode.ai .dot{box-shadow:0 0 22px rgba(110,231,249,.35)}
+.fnode.human .dot{border-color:rgba(236,214,166,.6);box-shadow:0 0 22px rgba(236,214,166,.28)}
+.fnode:hover .dot{transform:scale(1.12)}
+.fnode h4{font-size:14px;color:#fff;margin-bottom:5px}
+.fnode p{font-size:11.5px;color:var(--muted);line-height:1.55}
+.fnode .who{display:inline-block;margin-top:7px;font-size:10.5px;font-weight:700;letter-spacing:.1em;padding:2px 9px;border-radius:99px}
+.fnode.ai .who{color:var(--cyan);background:rgba(110,231,249,.12)}
+.fnode.human .who{color:var(--gold);background:rgba(236,214,166,.12)}
+
+/* Skill 五步 */
+.skill-wrap{display:grid;grid-template-columns:300px 1fr;gap:26px;margin-top:40px}
+.step-list{display:flex;flex-direction:column;gap:10px}
+.step-btn{display:flex;align-items:center;gap:14px;text-align:left;padding:16px 18px;border-radius:14px;border:1px solid var(--line);background:var(--glass);color:var(--ink-soft);cursor:pointer;font-family:var(--sans);font-size:14px;font-weight:500;transition:.25s}
+.step-btn .n{font-family:var(--serif);font-size:20px;font-weight:900;color:var(--faint);width:30px;flex:none;transition:.25s}
+.step-btn:hover{border-color:var(--line-strong);color:#fff}
+.step-btn.active{background:linear-gradient(120deg,rgba(91,157,255,.25),rgba(154,167,255,.12));border-color:var(--blue);color:#fff;box-shadow:var(--glow-blue)}
+.step-btn.active .n{color:var(--cyan)}
+.step-panel{padding:34px 36px;border-radius:20px;min-height:280px;position:relative;overflow:hidden}
+.step-panel .sp-en{font-size:11px;letter-spacing:.24em;color:var(--cyan);font-weight:700}
+.step-panel h3{font-size:26px;color:#fff;margin:10px 0 14px}
+.step-panel p{font-size:15px;max-width:620px}
+.step-panel .sp-items{margin-top:20px;display:flex;gap:10px;flex-wrap:wrap}
+.sp-pane{display:none;animation:fadeUp .5s var(--ease)}
+.sp-pane.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.launch-ways{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:26px}
+.way{padding:24px;border-radius:16px;border:1px solid var(--line);background:var(--glass)}
+.way h4{color:var(--cyan);font-size:16px;margin-bottom:8px}
+.way p{font-size:13px}
+
+/* 对话窗口 */
+.chat-demo{margin-top:40px;padding:0;border-radius:22px;overflow:hidden}
+.chat-bar{display:flex;align-items:center;gap:10px;padding:15px 22px;border-bottom:1px solid var(--line);background:rgba(0,0,0,.25)}
+.chat-bar .dots{display:flex;gap:6px}.chat-bar .dots i{width:10px;height:10px;border-radius:50%;background:var(--faint)}
+.chat-bar .dots i:nth-child(1){background:var(--pink)} .chat-bar .dots i:nth-child(2){background:var(--amber)} .chat-bar .dots i:nth-child(3){background:var(--green)}
+.chat-bar .ttl{font-size:13px;font-weight:700;color:var(--ink-soft);margin-left:8px}
+.chat-bar .pro{margin-left:auto;font-size:10.5px;letter-spacing:.14em;color:var(--gold);border:1px solid rgba(236,214,166,.4);padding:3px 10px;border-radius:6px}
+.chat-body{padding:26px 26px 30px;display:flex;flex-direction:column;gap:16px;min-height:330px}
+.msg{max-width:78%;padding:14px 18px;border-radius:16px;font-size:13.5px;line-height:1.7;opacity:0;transform:translateY(12px)}
+.msg.show{opacity:1;transform:none;transition:.55s var(--ease)}
+.msg.ai{align-self:flex-start;background:rgba(91,157,255,.13);border:1px solid rgba(91,157,255,.28);border-top-left-radius:4px}
+.msg.human{align-self:flex-end;background:linear-gradient(120deg,rgba(236,214,166,.2),rgba(201,163,95,.1));border:1px solid rgba(236,214,166,.32);border-top-right-radius:4px;color:#f6ecd6}
+.msg .who{font-size:11px;font-weight:700;letter-spacing:.12em;margin-bottom:6px;opacity:.75}
+.msg.ai .who{color:var(--cyan)} .msg.human .who{color:var(--gold)}
+.chat-replay{margin:0 26px 24px;align-self:flex-start;font-size:12.5px;color:var(--cyan);background:transparent;border:1px solid var(--line-strong);border-radius:999px;padding:8px 18px;cursor:pointer;font-family:var(--sans);transition:.25s}
+.chat-replay:hover{background:var(--glass-2)}
+
+/* Tabs */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:30px}
+.tab-btn{padding:12px 22px;border-radius:999px;border:1px solid var(--line);background:var(--glass);color:var(--muted);cursor:pointer;font-family:var(--sans);font-size:14px;font-weight:700;transition:.25s}
+.tab-btn:hover{color:#fff;border-color:var(--line-strong)}
+.tab-btn.active{color:#06101f;background:linear-gradient(120deg,var(--cyan),var(--violet));border-color:transparent;box-shadow:var(--glow-blue)}
+.tab-pane{display:none}.tab-pane.active{display:block;animation:fadeUp .5s var(--ease)}
+
+/* 大额赎回 A/B */
+.ab-stage{margin-top:10px}
+.ab-switch{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:22px}
+.ab-btn{padding:20px;border-radius:16px;border:1px solid var(--line);background:var(--glass);cursor:pointer;text-align:left;transition:.25s;position:relative;overflow:hidden}
+.ab-btn h4{font-size:17px;color:#fff;margin-bottom:4px}
+.ab-btn p{font-size:12.5px}
+.ab-btn .tagline{font-size:11px;letter-spacing:.12em;color:var(--faint);font-weight:700}
+.ab-btn.active{border-color:var(--blue);box-shadow:var(--glow-blue);background:linear-gradient(140deg,rgba(91,157,255,.2),rgba(109,116,232,.08))}
+.ab-btn.active::after{content:"当前案例";position:absolute;right:14px;top:14px;font-size:10.5px;color:var(--cyan);border:1px solid rgba(110,231,249,.4);padding:2px 8px;border-radius:99px}
+.ab-panel{padding:32px 34px;border-radius:20px;display:grid;grid-template-columns:1.1fr 1fr;gap:30px;align-items:center}
+.ab-event{display:flex;align-items:center;gap:16px;margin-bottom:22px}
+.ab-event .bell{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:rgba(255,125,156,.14);border:1px solid rgba(255,125,156,.36);font-size:22px;flex:none}
+.ab-event h4{font-size:19px;color:#fff}
+.ab-event p{font-size:12.5px;color:var(--faint)}
+.ab-judge{padding:20px 22px;border-radius:16px;background:rgba(0,0,0,.28);border:1px solid var(--line);margin-bottom:14px}
+.ab-judge .lab{font-size:11px;letter-spacing:.16em;font-weight:700;margin-bottom:8px}
+.ab-judge.evi .lab{color:var(--violet)} .ab-judge.act .lab{color:var(--gold)}
+.ab-judge p{font-size:14px;color:var(--ink)}
+.ab-visual{position:relative;height:280px;display:grid;place-items:center}
+.conf-ring{position:relative;width:230px;height:230px}
+.conf-ring svg{transform:rotate(-90deg)}
+.conf-ring .val{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.conf-ring .val b{font-family:var(--serif);font-size:44px;font-weight:900;color:var(--cyan);line-height:1}
+.conf-ring .val span{font-size:11.5px;color:var(--muted);letter-spacing:.12em}
+.rule-note{margin-top:22px;padding:18px 22px;border-radius:14px;background:rgba(255,125,156,.08);border:1px dashed rgba(255,125,156,.4);font-size:13.5px;color:var(--ink-soft)}
+.rule-note b{color:var(--pink)}
+
+/* 360 全景 */
+.panorama{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center;margin-top:20px}
+.radar-box{position:relative;display:grid;place-items:center;min-height:380px}
+.radar-svg{width:100%;max-width:420px}
+.pano-list{display:flex;flex-direction:column;gap:14px}
+.pano-item{padding:22px 24px;border-radius:16px;border:1px solid var(--line);background:var(--glass);transition:.3s}
+.pano-item:hover{border-color:var(--line-strong);transform:translateX(6px)}
+.pano-item h4{font-size:18px;color:#fff;margin-bottom:7px;display:flex;align-items:center;gap:10px}
+.pano-item h4 .en{font-size:10.5px;letter-spacing:.16em;color:var(--faint);font-weight:700}
+.pano-item p{font-size:13px}
+.chain{margin-top:40px;display:flex;align-items:stretch;gap:0;flex-wrap:wrap}
+.chain-node{flex:1;min-width:150px;text-align:center;padding:20px 14px;position:relative;background:var(--glass);border:1px solid var(--line)}
+.chain-node:first-child{border-radius:14px 0 0 14px}.chain-node:last-child{border-radius:0 14px 14px 0}
+.chain-node h5{font-size:14px;color:#fff;margin-bottom:5px}
+.chain-node p{font-size:11.5px;color:var(--muted)}
+.chain-node::after{content:"→";position:absolute;right:-10px;top:50%;transform:translateY(-50%);z-index:2;color:var(--cyan);font-size:18px;font-weight:900}
+.chain-node:last-child::after{display:none}
+
+/* 巡检流水线 */
+.patrol{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:24px}
+.patrol-card{padding:30px 28px;border-radius:20px;position:relative;overflow:hidden}
+.patrol-card h4{font-size:19px;color:#fff;margin-bottom:6px}
+.patrol-card .en{font-size:11px;letter-spacing:.2em;color:var(--faint);font-weight:700;margin-bottom:18px}
+.pipeline{display:flex;flex-direction:column;gap:0;margin-top:10px}
+.pl-step{display:flex;gap:16px;align-items:flex-start;position:relative;padding-bottom:22px}
+.pl-step:last-child{padding-bottom:0}
+.pl-step .pd{width:34px;height:34px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:13px;font-weight:900;font-family:var(--serif);
+  background:radial-gradient(circle at 35% 28%,#274a86,#0b1730);border:1.5px solid var(--line-strong);z-index:2}
+.pl-step:not(:last-child)::before{content:"";position:absolute;left:16.5px;top:34px;bottom:0;width:1.5px;background:linear-gradient(var(--blue),transparent)}
+.pl-step h5{font-size:14.5px;color:#fff;margin-bottom:3px}
+.pl-step p{font-size:12.5px;color:var(--muted)}
+.patrol-ex{margin-top:16px;font-size:12.5px;padding:14px 16px;border-radius:12px;background:rgba(0,0,0,.25);border:1px solid var(--line);color:var(--ink-soft)}
+.patrol-ex b{color:var(--amber)}
+
+/* 服务包 */
+.svc-pack{margin-top:34px;padding:34px 36px;border-radius:22px}
+.svc-pack .head{display:flex;align-items:center;gap:14px;margin-bottom:24px}
+.svc-pack .head .lodestar{width:26px;height:26px}
+.svc-pack .head h3{font-size:22px;color:#fff}
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.svc-cell{padding:22px;border-radius:15px;background:rgba(0,0,0,.25);border:1px solid var(--line)}
+.svc-cell .k{font-size:11.5px;letter-spacing:.14em;font-weight:700;color:var(--cyan);margin-bottom:10px}
+.svc-cell p{font-size:13.5px;color:var(--ink)}
+.svc-cell .conf{margin-top:12px;display:inline-flex;align-items:center;gap:7px;font-size:11.5px;color:var(--gold)}
+.conf-bar{height:5px;border-radius:3px;background:rgba(255,255,255,.08);margin-top:9px;overflow:hidden}
+.conf-bar i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,var(--gold),var(--amber));width:0;transition:width 1.2s var(--ease) .3s}
+
+/* ---------- 05 三层能力 ---------- */
+.pyramid{max-width:880px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.py-layer{border-radius:18px;padding:30px 38px;position:relative;overflow:hidden;transition:.35s}
+.py-layer:hover{transform:scale(1.015)}
+.py-layer .pl-tag{position:absolute;right:28px;top:26px;font-size:11px;letter-spacing:.18em;font-weight:700;padding:5px 13px;border-radius:999px}
+.py-layer.l3{background:linear-gradient(120deg,rgba(236,214,166,.2),rgba(201,163,95,.07));border:1px solid rgba(236,214,166,.4);margin:0 120px}
+.py-layer.l2{background:linear-gradient(120deg,rgba(154,167,255,.18),rgba(109,116,232,.07));border:1px solid rgba(154,167,255,.38);margin:0 60px}
+.py-layer.l1{background:linear-gradient(120deg,rgba(110,231,249,.16),rgba(47,107,216,.08));border:1px solid rgba(110,231,249,.36)}
+.py-layer h3{font-size:22px;color:#fff;margin-bottom:8px}
+.py-layer h3 small{font-family:var(--sans);font-size:12px;color:var(--faint);font-weight:700;letter-spacing:.16em;margin-right:12px}
+.py-layer.l3 .pl-tag{color:var(--gold);background:rgba(236,214,166,.12)}
+.py-layer.l2 .pl-tag{color:var(--violet);background:rgba(154,167,255,.12)}
+.py-layer.l1 .pl-tag{color:var(--cyan);background:rgba(110,231,249,.12)}
+.py-layer p{font-size:13.5px;margin-bottom:8px}
+.py-layer .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.loop-section{margin-top:64px}
+.loop-title{text-align:center;margin-bottom:36px}
+.loop-title h3{font-size:26px;color:#fff}
+.loop-circle{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;position:relative}
+.loop-card{padding:26px 22px;border-radius:18px;text-align:center;position:relative}
+.loop-card .lc-no{font-family:var(--serif);font-size:13px;letter-spacing:.2em;color:var(--cyan);font-weight:700;margin-bottom:12px}
+.loop-card h4{font-size:17px;color:#fff;margin-bottom:9px}
+.loop-card p{font-size:12.5px}
+.loop-card .ic{width:46px;height:46px;margin:0 auto 14px;border-radius:13px;display:grid;place-items:center;font-size:20px;background:var(--glass-2);border:1px solid var(--line-strong)}
+.evolution{margin-top:40px;text-align:center;padding:30px;border-radius:20px;border:1px dashed var(--line-strong);background:var(--glass)}
+.evolution p{font-family:var(--serif);font-size:clamp(18px,2.4vw,26px);font-weight:700;color:#fff}
+.evolution b{color:var(--cyan)}
+
+/* ---------- 06 三道防线 ---------- */
+.defense{display:grid;grid-template-columns:repeat(3,1fr);gap:0;position:relative;margin-top:20px}
+.df-col{padding:34px 28px;position:relative;border-right:1px solid var(--line)}
+.df-col:last-child{border-right:0}
+.df-col .phase{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.16em;padding:6px 15px;border-radius:999px;margin-bottom:20px;
+  color:var(--cyan);background:rgba(110,231,249,.1);border:1px solid rgba(110,231,249,.3)}
+.df-col:nth-child(2) .phase{color:var(--violet);background:rgba(154,167,255,.1);border-color:rgba(154,167,255,.3)}
+.df-col:nth-child(3) .phase{color:var(--gold);background:rgba(236,214,166,.1);border-color:rgba(236,214,166,.3)}
+.df-col h3{font-size:22px;color:#fff;margin-bottom:14px}
+.df-col ul{list-style:none}
+.df-col li{font-size:13.5px;color:var(--ink-soft);padding:10px 0 10px 22px;position:relative;border-bottom:1px dashed var(--line)}
+.df-col li:last-child{border-bottom:0}
+.df-col li::before{content:"";position:absolute;left:2px;top:17px;width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
+.df-col:nth-child(2) li::before{background:var(--violet);box-shadow:0 0 10px var(--violet)}
+.df-col:nth-child(3) li::before{background:var(--gold);box-shadow:0 0 10px var(--gold)}
+.boundary{margin-top:44px;padding:40px 44px;border-radius:24px;background:linear-gradient(140deg,#16294f,#0d1b38);border:1px solid var(--line-strong);position:relative;overflow:hidden}
+.boundary::before{content:"";position:absolute;right:-70px;top:-70px;width:260px;height:260px;border-radius:50%;border:38px solid rgba(236,214,166,.1)}
+.boundary .bt{font-size:12px;letter-spacing:.3em;color:var(--gold);font-weight:700;margin-bottom:12px}
+.boundary h3{font-size:28px;color:#fff;margin-bottom:24px}
+.boundary ol{list-style:none;counter-reset:bd;display:grid;gap:16px}
+.boundary li{counter-increment:bd;padding-left:58px;position:relative;font-size:16px;color:var(--ink)}
+.boundary li::before{content:"0" counter(bd);position:absolute;left:0;top:0;font-family:var(--serif);font-size:30px;font-weight:900;color:var(--gold);line-height:1.2}
+
+/* ---------- 总结 ---------- */
+.finale{min-height:88svh;display:flex;align-items:center;text-align:center;overflow:hidden;position:relative;padding:120px 0}
+.finale .fstar{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:760px;height:760px;opacity:.5;pointer-events:none}
+.finale .fstar .ring{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(140,175,255,.14)}
+.finale .fstar .ring.r2{inset:12%;border-style:dashed;animation:spin 70s linear infinite}
+.finale .fstar .ring.r3{inset:26%;border-color:rgba(236,214,166,.18)}
+.finale .fstar .ls-mid{position:absolute;inset:40%;width:20%;height:20%}
+.finale-inner{position:relative;z-index:2;margin:0 auto;max-width:1000px}
+.finale .fword{font-family:var(--serif);font-size:clamp(40px,6.4vw,84px);font-weight:900;line-height:1.35}
+.finale .fword .ai{background:linear-gradient(100deg,var(--cyan),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.finale .fword .gd{background:linear-gradient(120deg,#fff,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.finale .three{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:56px 0}
+.finale .three .t{padding:26px 20px;border-radius:16px;border:1px solid var(--line);background:var(--glass)}
+.finale .three h4{color:var(--cyan);font-size:16px;margin-bottom:9px}
+.finale .three p{font-size:13px}
+.finale .power{margin-top:30px;font-size:12px;letter-spacing:.3em;color:var(--faint)}
+footer.foot{border-top:1px solid var(--line);padding:38px 0 46px;background:#050913}
+.foot-in{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
+.foot .disc{font-size:12px;color:var(--faint);max-width:720px;line-height:1.7}
+.foot .flogo{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted);font-weight:700}
+.foot .flogo .lodestar{width:18px;height:18px}
+
+/* 章节侧边导航点 */
+.dots-nav{position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:140;display:flex;flex-direction:column;gap:13px}
+.dots-nav a{width:9px;height:9px;border-radius:50%;background:rgba(140,175,255,.3);transition:.25s;position:relative}
+.dots-nav a:hover,.dots-nav a.active{background:var(--cyan);box-shadow:0 0 10px var(--cyan);transform:scale(1.3)}
+.dots-nav a span{position:absolute;right:18px;top:50%;transform:translateY(-50%);font-size:11px;color:var(--ink-soft);white-space:nowrap;opacity:0;pointer-events:none;transition:.25s;background:rgba(7,12,26,.9);padding:3px 9px;border-radius:7px;border:1px solid var(--line)}
+.dots-nav a:hover span{opacity:1}
+
+/* ---------- 响应式 ---------- */
+@media (max-width:1024px){
+  .sec-no{font-size:90px;top:90px}
+  .skill-wrap{grid-template-columns:1fr}
+  .ab-panel{grid-template-columns:1fr}
+  .panorama{grid-template-columns:1fr}
+  .hero-orbit{right:-30vw;opacity:.7}
+  .dots-nav{display:none}
+}
+@media (max-width:860px){
+  .wrap{padding:0 22px}
+  .sec{padding:84px 0}
+  .grid3,.agenda-grid,.three-drive,.svc-grid,.loop-circle,.defense,.finale .three{grid-template-columns:1fr}
+  .grid2,.launch-ways,.patrol,.ab-switch{grid-template-columns:1fr}
+  .split-lab{grid-template-columns:1fr;gap:14px}.lab-x{padding:6px 0}.lab-x .badge{width:60px;height:60px}
+  .flowtl .track{grid-template-columns:1fr;gap:18px}
+  .flowtl .track::before{display:none}
+  .df-col{border-right:0;border-bottom:1px solid var(--line)}
+  .py-layer.l3,.py-layer.l2{margin:0}
+  .chain{flex-direction:column}.chain-node{border-radius:14px!important;margin-bottom:8px}
+  .chain-node::after{content:"↓";right:50%;top:auto;bottom:-16px;transform:translateX(50%)}
+  .sec-no{position:static;display:block;margin-bottom:18px;font-size:64px}
+  .nav-links{display:none}
+  .msg{max-width:92%}
+  .ab-panel{padding:24px 20px}
+  .boundary{padding:30px 24px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}.reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<!-- ===== 顶部导航 ===== -->
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="#top" style="text-decoration:none;color:inherit">
+      <span class="star-mini"><span class="lodestar"></span></span>
+      <span><b>Lodestar</b><small>AI-NATIVE ADVISOR OS</small></span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#dilemma">困局</a>
+      <a href="#goal">目标</a>
+      <a href="#break">破局</a>
+      <a href="#scene1">场景一</a>
+      <a href="#scene2">场景二</a>
+      <a href="#loop">服务闭环</a>
+      <a href="#defense">三道防线</a>
+      <a href="#finale">总结</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ===== 侧边章节点 ===== -->
+<nav class="dots-nav" id="dotsNav" aria-label="章节导航">
+  <a href="#top"><span>封面</span></a>
+  <a href="#dilemma"><span>01 困局</span></a>
+  <a href="#goal"><span>02 目标</span></a>
+  <a href="#break"><span>03 破局</span></a>
+  <a href="#scene1"><span>场景一 · 规划报告</span></a>
+  <a href="#scene2"><span>场景二 · 有备而来</span></a>
+  <a href="#loop"><span>服务闭环</span></a>
+  <a href="#defense"><span>三道防线</span></a>
+  <a href="#finale"><span>总结</span></a>
+</nav>
+
+<!-- ===== Hero 封面 ===== -->
+<section class="hero" id="top">
+  <canvas id="starfield"></canvas>
+  <div class="hero-grid"></div>
+  <div class="hero-orbit">
+    <div class="ring r1"></div>
+    <div class="ring r2"></div>
+    <div class="ring r3"></div>
+    <div class="hero-star">
+      <div class="ls-big"><span class="core"></span></div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="hero-in">
+      <div class="hero-logos">
+        <span>盈米基金</span>
+        <span class="qm">且</span>
+        <span class="sep"></span>
+        <span>且慢</span>
+      </div>
+      <h1 class="hero-word">Lodestar</h1>
+      <div class="hero-tag"><span class="ai">AI-Native</span> 顾问工作台</div>
+      <p class="hero-slogan">让顾问把精力留给客户，其余交给 <b>Lodestar</b></p>
+      <div class="hero-powered"><span class="lodestar"></span>Powered by YingWork</div>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <div class="mouse"></div>
+    SCROLL
+  </div>
+</section>
+
+<!-- ===== 议程 ===== -->
+<section class="sec" id="agenda">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">Agenda</span>
+      <h2>今天，重新定义<em>顾问的工作方式</em></h2>
+      <p class="lead">从一个困局出发，看 Lodestar 如何重构人机分工，并走进两个真实服务场景。</p>
+    </div>
+    <div class="agenda-grid">
+      <a class="agenda-card glass glow-border reveal" href="#dilemma"><h3>困局</h3><p>顾问的时间，正在被事务吞没</p><span class="go">查看 →</span></a>
+      <a class="agenda-card glass glow-border reveal d1" href="#break"><h3>破局</h3><p>从「人找事」到「事找人」，工作台自己动起来</p><span class="go">查看 →</span></a>
+      <a class="agenda-card glass glow-border reveal d2" href="#goal"><h3>目标</h3><p>提效 · 提质 · 顾问成长，让优质服务可复制、可规模</p><span class="go">查看 →</span></a>
+      <a class="agenda-card glass glow-border reveal" href="#scene1"><h3>场景一</h3><p>客户规划报告 · 智能生成</p><span class="go">查看 →</span></a>
+      <a class="agenda-card glass glow-border reveal d1" href="#scene2"><h3>场景二</h3><p>每一次客户服务 · 都有备而来</p><span class="go">查看 →</span></a>
+      <a class="agenda-card glass glow-border reveal d2" href="#finale"><h3>总结</h3><p>事务交给 AI，顾问精力留给客户</p><span class="go">查看 →</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 01 困局 ===== -->
+<section class="sec dilemma" id="dilemma">
+  <span class="sec-no">01</span>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">The Dilemma</span>
+      <h2>顾问的时间，正在被<em>事务吞没</em></h2>
+      <p class="lead">传统作业模式下，顾问最宝贵的专业判断与客户沟通时间，被三类矛盾持续挤占。</p>
+    </div>
+    <div class="grid3">
+      <div class="pain glass glow-border reveal">
+        <div class="ico">⏳</div>
+        <div class="sub">时间矛盾</div>
+        <h3>人被事拖着走</h3>
+        <p>多系统、多工具来回操作，大量工作靠顾问逐一手工处理，专业时间被事务性操作占满。</p>
+      </div>
+      <div class="pain glass glow-border reveal d1">
+        <div class="ico">◈</div>
+        <div class="sub">能力矛盾</div>
+        <h3>依赖个人经验</h3>
+        <p>客户维度数据分散、看不全，无法有效洞察每个客户的变化，服务水平高度依赖顾问个人。</p>
+      </div>
+      <div class="pain glass glow-border reveal d2">
+        <div class="ico">≋</div>
+        <div class="sub">质量矛盾</div>
+        <h3>服务水平不一</h3>
+        <p>交付质量浮动、过程复盘监控难，好经验无法沉淀复用；新人难上手、成长慢。</p>
+      </div>
+    </div>
+    <div class="pain-quote reveal">
+      <p class="q"><s>判断和沟通</s>才是顾问的专业，<br>在旧模式里却被排到了<b>最后</b><span class="typing-cursor"></span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 02 目标 ===== -->
+<section class="sec" id="goal" style="background:linear-gradient(180deg,rgba(15,29,58,.5),transparent)">
+  <span class="sec-no">02</span>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">The Goal</span>
+      <h2>提高产能与客户经营质量，<br>让优质顾问服务能力<em>可复制、可规模</em></h2>
+    </div>
+    <div class="grid3">
+      <div class="pillar glass glow-border reveal">
+        <div class="pn">提效 · EFFICIENCY</div>
+        <h3>把操作时间还给客户</h3>
+        <ul>
+          <li>降低系统与 AI 工具使用门槛，拉高顾问最低水平</li>
+          <li>解决顾问的「第一步」与「下一步」</li>
+          <li>省下操作时间，留给顾问更多时间服务客户</li>
+        </ul>
+        <div class="cap"><b>Lodestar 能力：</b>主动洞察与提醒 · 自动化任务 · 材料自动生成 · 对话式操作</div>
+      </div>
+      <div class="pillar glass glow-border reveal d1">
+        <div class="pn">提质 · QUALITY</div>
+        <h3>每次服务都有准备</h3>
+        <ul>
+          <li>多维客户全景，每个客户与事件都有人盯</li>
+          <li>每回客户服务有引导、有依据、有准备、有反馈</li>
+        </ul>
+        <div class="cap"><b>Lodestar 能力：</b>标准分析框架 · 结论附依据 · 事实与判断分开输出 · 全程质检</div>
+      </div>
+      <div class="pillar glass glow-border reveal d2">
+        <div class="pn">成长 · GROWTH</div>
+        <h3>组织能力持续进化</h3>
+        <ul>
+          <li>组织能力体系标准化 ＋ 个性化</li>
+          <li>为顾问留出发揮、经验沉淀与成长空间</li>
+        </ul>
+        <div class="cap"><b>Lodestar 能力：</b>组织体系 / 团队能力 / 个体经验三层叠加 · 服务复盘质检 · 定向培训</div>
+      </div>
+    </div>
+    <div class="goal-band reveal">
+      <p class="big">经验驱动的手工作业 → <b>方法驱动的规模化服务</b></p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 03 破局：人机分工 ===== -->
+<section class="sec" id="break">
+  <span class="sec-no">03</span>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">Redefine the Division of Labor</span>
+      <h2>破局：重新定义<em>人机分工</em></h2>
+      <p class="lead">Lodestar 与顾问一起，找到最佳的人机协同分工——AI 管好「客户」与「任务」，人专注判断、决策与客户触达。</p>
+    </div>
+
+    <div class="split-lab reveal">
+      <div class="lab-side lab-ai">
+        <h3>AI 管好「客户 × 任务」</h3>
+        <div class="en">AI MANAGES CLIENTS &amp; TASKS</div>
+        <ul>
+          <li>管理客户 360 全景，实时监控、分析客户需求</li>
+          <li>按约定规则或洞察结果触发任务，给定优先级</li>
+          <li>自动生成跟进指引、话术、服务材料与方案报告</li>
+          <li>主动提醒：顾问始终知道发生了什么、该跟进什么</li>
+          <li>随时待命，响应顾问即时发起的咨询与任务</li>
+        </ul>
+      </div>
+      <div class="lab-x"><div class="badge">人机<br>协同</div></div>
+      <div class="lab-side lab-human">
+        <h3>顾问专注「判断 × 信任」</h3>
+        <div class="en">ADVISOR OWNS JUDGEMENT &amp; TRUST</div>
+        <ul>
+          <li>确认客户真实意图与目标，做出专业判断与决策</li>
+          <li>客户触达、沟通陪伴，建立长期信任关系</li>
+          <li>核对报告与合规表达，做出投资建议与对客承诺</li>
+          <li>把人机服务经验持续沉淀回系统</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 style="font-size:22px;color:#fff;margin-bottom:22px" class="reveal">三类主动能力，让工作台自己动起来</h3>
+    <div class="three-drive">
+      <div class="drive glass glow-border reveal">
+        <div class="dn">DRIVE · 驱动</div>
+        <h3>AI 自主洞察</h3>
+        <p>盯住所有客户，对照目标与预期，自主挖掘商机与潜在风险，让「事」主动浮出水面。</p>
+        <div class="flow-mini"><span class="chip">全量客户</span><span class="chip">商机挖掘</span><span class="chip">风险识别</span></div>
+      </div>
+      <div class="drive glass glow-border reveal d1">
+        <div class="dn">EXECUTE · 执行</div>
+        <h3>AI 执行事务</h3>
+        <p>自动生成跟进指引、话术准备、服务材料、方案报告并主动提醒，事务性工作自动跑完。</p>
+        <div class="flow-mini"><span class="chip">材料生成</span><span class="chip">自动任务</span><span class="chip">主动提醒</span></div>
+      </div>
+      <div class="drive glass glow-border reveal d2">
+        <div class="dn">GUIDE · 引导</div>
+        <h3>AI 主动引导</h3>
+        <p>预判式给出下一步建议，让顾问永远知道下一步该做什么，新人也能带着导航上岗。</p>
+        <div class="flow-mini"><span class="chip">下一步</span><span class="chip">预判建议</span><span class="chip">上下文联动</span></div>
+      </div>
+    </div>
+
+    <div class="manifesto reveal">
+      <p class="line1"><span class="a">AI 管执行</span><span style="color:var(--faint);margin:0 .25em">，</span><span class="b">顾问管判断</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 04 场景一：规划报告智能生成 ===== -->
+<section class="sec" id="scene1" style="background:linear-gradient(180deg,rgba(15,29,58,.5),transparent)">
+  <span class="sec-no">04</span>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="scene-tag"><span class="lodestar" style="width:13px;height:13px"></span>SCENE 01</span>
+      <h2>客户规划报告 · <em>智能生成</em></h2>
+      <p class="lead">降低顾问服务客户、准备报告的门槛，让顾问专注在决策、触达与陪伴。下面沿着完整服务流程，看哪些由 AI 完成、哪些交由顾问。</p>
+    </div>
+
+    <!-- 服务流程：AI / 顾问分工 -->
+    <h3 style="font-size:19px;color:#fff;margin-bottom:8px" class="reveal">一条服务流程，清晰的人机分工</h3>
+    <div class="flowtl reveal">
+      <div class="track">
+        <div class="fnode human"><div class="dot">1</div><h4>对客沟通指引</h4><p>破冰话术、推送风险问卷与 KYC</p><span class="who">顾问主导 · AI 备弹</span></div>
+        <div class="fnode ai"><div class="dot">2</div><h4>挖出关键信息</h4><p>行为、咨询、企微、电话、持仓全维汇总分析</p><span class="who">AI 完成</span></div>
+        <div class="fnode ai"><div class="dot">3</div><h4>内嵌组织方法论</h4><p>统一分析框架、服务方法、流程工具与优秀经验</p><span class="who">AI 完成</span></div>
+        <div class="fnode ai"><div class="dot">4</div><h4>自动生成报告</h4><p>调用财务规划 Skill，按标准流程产出报告初稿</p><span class="who">AI 完成</span></div>
+        <div class="fnode human"><div class="dot">5</div><h4>沟通确认补全</h4><p>引导客户沟通、确认、补全信息、约定会议</p><span class="who">顾问主导</span></div>
+        <div class="fnode human"><div class="dot">6</div><h4>口述灵活修订</h4><p>顾问口述调整，报告高效灵活修订</p><span class="who">顾问决策 · AI 执行</span></div>
+        <div class="fnode ai"><div class="dot">7</div><h4>沉淀自进化</h4><p>客户需求与顾问经验沉淀，系统持续进化</p><span class="who">AI 闭环</span></div>
+      </div>
+    </div>
+
+    <!-- 财务规划 Skill 五步 -->
+    <h3 style="font-size:19px;color:#fff;margin:48px 0 4px" class="reveal">财务规划 Skill：把分析框架写成标准流程</h3>
+    <p class="reveal" style="font-size:13.5px;color:var(--muted);margin-bottom:6px">两种发起方式：顾问一句话发起（查询、分析、起草、批量处理）；或 AI 定时执行 / 事件触发（按频率，或客户、市场变化时自动启动）。</p>
+    <div class="skill-wrap reveal">
+      <div class="step-list" id="stepList">
+        <button class="step-btn active" data-step="0"><span class="n">01</span>理解目标，规划步骤</button>
+        <button class="step-btn" data-step="1"><span class="n">02</span>按设定方法分析判断</button>
+        <button class="step-btn" data-step="2"><span class="n">03</span>调用数据与工具</button>
+        <button class="step-btn" data-step="3"><span class="n">04</span>自检校验，标出待确认项</button>
+        <button class="step-btn" data-step="4"><span class="n">05</span>产出报告、待办、话术</button>
+      </div>
+      <div class="step-panel glass">
+        <div class="sp-pane active" data-pane="0">
+          <div class="sp-en">STEP 01 · PLAN</div>
+          <h3>理解目标，规划步骤</h3>
+          <p>接到「为陈女士生成财务规划报告」的任务后，Agent 先拆解目标、规划执行路径，明确需要哪些数据、调用哪些工具、按什么顺序完成，而不是自由发挥。</p>
+          <div class="sp-items"><span class="chip">任务理解</span><span class="chip">步骤规划</span><span class="chip">工具选型</span></div>
+        </div>
+        <div class="sp-pane" data-pane="1">
+          <div class="sp-en">STEP 02 · REASON</div>
+          <h3>按设定的方法分析判断</h3>
+          <p>严格按组织内嵌的统一分析框架与服务方法论执行：现金流、目标缺口、资产配置、风险匹配……看什么、怎么判断、做到哪一步，都事先定义。</p>
+          <div class="sp-items"><span class="chip">标准框架</span><span class="chip">方法驱动</span><span class="chip">约束边界</span></div>
+        </div>
+        <div class="sp-pane" data-pane="2">
+          <div class="sp-en">STEP 03 · COMPUTE</div>
+          <h3>调用数据与工具，取数和计算</h3>
+          <p>通过 MCP 工具连接客户数据、市场行情、投研、资产配置、测算工具，数字一律由工具计算，保证口径一致、来源可查。</p>
+          <div class="sp-items"><span class="chip">MCP 工具</span><span class="chip">自动取数</span><span class="chip">工具计算</span></div>
+        </div>
+        <div class="sp-pane" data-pane="3">
+          <div class="sp-en">STEP 04 · VERIFY</div>
+          <h3>自检校验，标出待确认项</h3>
+          <p>交付前自动校验数据与逻辑，把事实、AI 判断、待客户确认内容分开呈现；拿不准的结论明确标注并转人工处理。</p>
+          <div class="sp-items"><span class="chip">自动校验</span><span class="chip">事实 / 判断分离</span><span class="chip">待确认标注</span></div>
+        </div>
+        <div class="sp-pane" data-pane="4">
+          <div class="sp-en">STEP 05 · DELIVER</div>
+          <h3>产出报告、待办、话术或提醒</h3>
+          <p>一次性产出规划报告初稿、后续待办、沟通话术与提醒，顾问核实后即可与客户沟通，报告周期大幅缩短。</p>
+          <div class="sp-items"><span class="chip">报告初稿</span><span class="chip">待办清单</span><span class="chip">沟通话术</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="launch-ways reveal">
+      <div class="way"><h4>💬 顾问一句话发起</h4><p>对话中直接提出查询、分析、起草或批量处理，Agent 即时响应。</p></div>
+      <div class="way"><h4>⏰ 定时 / 事件触发</h4><p>按频率自动执行，或在客户、市场发生变化时自动启动，无需顾问盯着。</p></div>
+    </div>
+
+    <!-- 模拟对话 -->
+    <div class="chat-demo glass reveal" id="chatDemo">
+      <div class="chat-bar">
+        <span class="dots"><i></i><i></i><i></i></span>
+        <span class="ttl">顾问 × Lodestar AI 助手 · 报告修订</span>
+        <span class="pro">PRO</span>
+      </div>
+      <div class="chat-body" id="chatBody">
+        <div class="msg ai"><div class="who">LODESTAR AI</div>陈女士的财务规划报告初稿已生成：教育金目标缺口 42 万，建议补足现金缓冲后再提升配置，详见待确认项 3 条。</div>
+        <div class="msg human"><div class="who">顾问</div>她上周提到奖金下个月到账，把这笔 15 万加进现金流预测，保守口径。</div>
+        <div class="msg ai"><div class="who">LODESTAR AI</div>已加入。按保守口径重算后，教育金年投入压力下降 12%，报告第 3 章现金流表与结论已同步修订，待确认项更新为 2 条。</div>
+        <div class="msg human"><div class="who">顾问</div>语气再温和一点，给客户看的版本少用专业术语。</div>
+        <div class="msg ai"><div class="who">LODESTAR AI</div>已生成客户版：术语替换为生活化表达，关键结论保留数据依据。两个版本均已存档，可随时预览发送。</div>
+      </div>
+      <button class="chat-replay" id="chatReplay">↻ 重新播放对话</button>
+    </div>
+    <p class="dash-note reveal">效果：提效——报告周期显著缩短；提质——交付质量不再依赖个人能力。界面与数字均为产品概念演示数据，非客户实证。</p>
+  </div>
+</section>
+
+<!-- ===== 05 场景二：有备而来 ===== -->
+<section class="sec" id="scene2">
+  <span class="sec-no">05</span>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="scene-tag"><span class="lodestar" style="width:13px;height:13px"></span>SCENE 02</span>
+      <h2>客户经营更及时精准 · <em>每次服务有备而来</em></h2>
+      <p class="lead">知道谁最需要服务、每个客户备妥跟进服务包、顾问永远知道下一步。</p>
+    </div>
+
+    <div class="tabs reveal" id="sceneTabs">
+      <button class="tab-btn active" data-tab="0">① 主动引导 · 每天有领航员</button>
+      <button class="tab-btn" data-tab="1">② 抓住重点 · 排出优先级</button>
+      <button class="tab-btn" data-tab="2">③ 事件触发 · 判断与下一步</button>
+    </div>
+
+    <!-- Tab 1 主动引导 -->
+    <div class="tab-pane active" data-tabpane="0">
+      <div class="grid3">
+        <div class="glass glow-border reveal" style="padding:28px">
+          <h3 style="color:#fff;font-size:18px;margin-bottom:10px">☀️ 主动晨报</h3>
+          <p style="font-size:13.5px">最新业绩、数据与通知主动汇报；自动化任务运行结果同步，打开工作台，AI 已完成第一轮工作。</p>
+        </div>
+        <div class="glass glow-border reveal d1" style="padding:28px">
+          <h3 style="color:#fff;font-size:18px;margin-bottom:10px">🧭 预判式建议</h3>
+          <p style="font-size:13.5px">随时给出推荐服务与下一步指引，按顾问使用习惯预判，无需从零想「今天做什么」。</p>
+        </div>
+        <div class="glass glow-border reveal d2" style="padding:28px">
+          <h3 style="color:#fff;font-size:18px;margin-bottom:10px">🔗 读懂界面上下文</h3>
+          <p style="font-size:13.5px">AI 可读顾问当前界面与操作上下文，支持指定客户、指定技能场景，助手与界面联动服务。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab 2 抓住重点 -->
+    <div class="tab-pane" data-tabpane="1">
+      <div class="grid3">
+        <div class="glass glow-border" style="padding:28px">
+          <h3 style="color:#fff;font-size:18px;margin-bottom:10px">⚙️ 后台执行，做完即同步</h3>
+          <p style="font-size:13.5px">Agent 在后台持续执行任务，完成后推送结果和待办，不占用顾问工作时段。</p>
+        </div>
+        <div class="glass glow-border d1" style="padding:28px">
+          <h3 style="color:#fff;font-size:18px;margin-bottom:10px">📇 客户洞察而非死规则</h3>
+          <p style="font-size:13.5px">规则只有事实、没有上下文；Agent 结合上下文推理潜在需求与风险，写出规则写不全的判断。</p>
+        </div>
+        <div class="glass glow-border d2" style="padding:28px">
+          <h3 style="color:#fff;font-size:18px;margin-bottom:10px">🗂️ 生成式卡片</h3>
+          <p style="font-size:13.5px">定时触发（如每天 8:30 晨间早报），结果按时间轴成卡片排列，每张可直接预览、发送、查看。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab 3 事件触发：大额赎回 A/B -->
+    <div class="tab-pane" data-tabpane="2">
+      <div class="ab-stage">
+        <div class="ab-switch">
+          <button class="ab-btn active" data-client="A">
+            <span class="tagline">CLIENT A</span>
+            <h4>客户 A · 购房计划</h4>
+            <p>近期沟通中刚提到购房用钱计划</p>
+          </button>
+          <button class="ab-btn" data-client="B">
+            <span class="tagline">CLIENT B</span>
+            <h4>客户 B · 亏损焦虑</h4>
+            <p>连续数周表达对亏损的担忧</p>
+          </button>
+        </div>
+        <div class="ab-panel glass" id="abPanel">
+          <div>
+            <div class="ab-event">
+              <div class="bell">🔔</div>
+              <div>
+                <h4 id="abTitle">客户 A 发起一笔大额赎回</h4>
+                <p>同一事件，规则只能给出两条一模一样的提醒</p>
+              </div>
+            </div>
+            <div class="ab-judge evi">
+              <div class="lab">依据与判断 · EVIDENCE</div>
+              <p id="abEvidence">依据刚提到的购房计划，判断大概率为<span style="color:var(--violet)">计划内用钱</span>，而非情绪性赎回。</p>
+            </div>
+            <div class="ab-judge act">
+              <div class="lab">下一步建议 · NEXT ACTION</div>
+              <p id="abAction">确认用款时间与到账安排即可，<span style="color:var(--gold)">不挽留</span>，顺手做好后续资金规划衔接。</p>
+            </div>
+          </div>
+          <div class="ab-visual">
+            <div class="conf-ring">
+              <svg width="230" height="230" viewBox="0 0 230 230">
+                <circle cx="115" cy="115" r="98" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="12"/>
+                <circle id="confArc" cx="115" cy="115" r="98" fill="none" stroke="url(#gradConf)" stroke-width="12" stroke-linecap="round" stroke-dasharray="615.8" stroke-dashoffset="615.8"/>
+                <defs><linearGradient id="gradConf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6ee7f9"/><stop offset="1" stop-color="#9aa7ff"/></linearGradient></defs>
+              </svg>
+              <div class="val"><div><b id="confNum">0</b><span>% 置信度</span><div style="font-size:11px;color:var(--faint);margin-top:6px" id="confLabel">计划内用钱</div></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="rule-note">
+          <b>规则提醒的局限：</b>客户 A、B 均触发「大额赎回」，两条提醒完全一样，哪位该跟、怎么跟全靠顾问自己判断。客户经营 Agent 给出的不是一条提醒，而是<span style="color:#fff">判断、依据和下一步</span>。
+        </div>
+      </div>
+    </div>
+
+    <!-- 360 全景 -->
+    <h3 style="font-size:23px;color:#fff;margin:70px 0 8px" class="reveal">360 客户全景 · AI 洞察，识别问题自动跟进</h3>
+    <div class="panorama reveal">
+      <div class="radar-box">
+        <svg class="radar-svg" viewBox="0 0 400 400" id="radarSvg">
+          <defs>
+            <radialGradient id="radarGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0" stop-color="rgba(110,231,249,.35)"/><stop offset="1" stop-color="rgba(110,231,249,0)"/>
+            </radialGradient>
+          </defs>
+          <circle cx="200" cy="200" r="180" fill="url(#radarGlow)"/>
+          <g fill="none" stroke="rgba(140,175,255,.18)">
+            <circle cx="200" cy="200" r="180"/><circle cx="200" cy="200" r="135"/><circle cx="200" cy="200" r="90"/><circle cx="200" cy="200" r="45"/>
+            <line x1="200" y1="20" x2="200" y2="380"/><line x1="20" y1="200" x2="380" y2="200"/>
+            <line x1="73" y1="73" x2="327" y2="327"/><line x1="327" y1="73" x2="73" y2="327"/>
+          </g>
+          <polygon points="200,52 321,140 286,318 112,318 72,142" fill="rgba(110,231,249,.14)" stroke="#6ee7f9" stroke-width="2" id="radarPoly"/>
+          <g fill="#6ee7f9">
+            <circle cx="200" cy="52" r="5"/><circle cx="321" cy="140" r="5"/><circle cx="286" cy="318" r="5"/><circle cx="112" cy="318" r="5"/><circle cx="72" cy="142" r="5"/>
+          </g>
+          <g font-family="Noto Sans SC,sans-serif" font-size="13" fill="#b9c9e6" font-weight="700" text-anchor="middle">
+            <text x="200" y="38">账户持仓交易</text><text x="352" y="138">App 行为</text><text x="322" y="340">企微沟通</text><text x="76" y="340">会议记录</text><text x="48" y="138">问卷反馈 · 市场产品</text>
+          </g>
+          <line x1="200" y1="200" x2="200" y2="40" stroke="rgba(110,231,249,.7)" stroke-width="2" id="radarSweep">
+            <animateTransform attributeName="transform" type="rotate" from="0 200 200" to="360 200 200" dur="5s" repeatCount="indefinite"/>
+          </line>
+          <circle cx="200" cy="200" r="6" fill="#fff"/>
+        </svg>
+      </div>
+      <div class="pano-list">
+        <div class="pano-item reveal">
+          <h4>广度 · 看得全 <span class="en">COVERAGE</span></h4>
+          <p>多源数据打通，覆盖名下全部客户而非少数重点：账户、持仓、交易、App 行为、企微沟通、会议记录、问卷反馈、市场与产品。</p>
+        </div>
+        <div class="pano-item reveal d1">
+          <h4>深度 · 看得透 <span class="en">DEPTH</span></h4>
+          <p>不只看发生了什么，更推理为什么、接下来可能怎样：结合上下文判断真实意图，识别情绪与潜在需求，每个结论附依据与置信度。</p>
+        </div>
+        <div class="pano-item reveal d2">
+          <h4>及时 · 看得早 <span class="en">TIMELINESS</span></h4>
+          <p>客户或市场一有变化立即识别、分析并推送，变化即处理；画像随每次沟通反馈更新，用得越多判断越准。</p>
+        </div>
+      </div>
+    </div>
+    <div class="chain reveal">
+      <div class="chain-node"><h5>多源数据</h5><p>全域打通</p></div>
+      <div class="chain-node"><h5>立体画像</h5><p>360 全景</p></div>
+      <div class="chain-node"><h5>洞察判断</h5><p>推理与置信度</p></div>
+      <div class="chain-node"><h5>待办与建议</h5><p>结论依据话术</p></div>
+      <div class="chain-node"><h5>顾问跟进</h5><p>反馈再回写</p></div>
+    </div>
+
+    <!-- AI 巡检 -->
+    <h3 style="font-size:23px;color:#fff;margin:70px 0 8px" class="reveal">AI 主动巡检，发现变化</h3>
+    <div class="patrol">
+      <div class="patrol-card glass glow-border reveal">
+        <h4>方式一 · 定时执行</h4>
+        <div class="en">SCHEDULED INSPECTION</div>
+        <div class="pipeline">
+          <div class="pl-step"><div class="pd">1</div><div><h5>到点启动</h5><p>按设定频率运行，适合例行服务</p></div></div>
+          <div class="pl-step"><div class="pd">2</div><div><h5>按任务执行</h5><p>调用标准流程与工具自动完成分析</p></div></div>
+          <div class="pl-step"><div class="pd">3</div><div><h5>生成结果</h5><p>形成报告、卡片或待办事项</p></div></div>
+          <div class="pl-step"><div class="pd">4</div><div><h5>推送顾问</h5><p>顾问确认后即可发送客户</p></div></div>
+        </div>
+        <div class="patrol-ex">常见任务：<b>晨间早报（每天 8:30）</b>、客户流失预警、投后陪伴、每月账户分析报告。</div>
+      </div>
+      <div class="patrol-card glass glow-border reveal d1">
+        <h4>方式二 · AI 主动发现变化</h4>
+        <div class="en">EVENT-DRIVEN DETECTION</div>
+        <div class="pipeline">
+          <div class="pl-step"><div class="pd">1</div><div><h5>感知变化</h5><p>持续关注客户与市场信号</p></div></div>
+          <div class="pl-step"><div class="pd">2</div><div><h5>分析原因</h5><p>结合上下文推理背后意图</p></div></div>
+          <div class="pl-step"><div class="pd">3</div><div><h5>判断优先级</h5><p>要紧的事先排到任务中心前列</p></div></div>
+          <div class="pl-step"><div class="pd">4</div><div><h5>推送顾问</h5><p>附判断、依据与下一步</p></div></div>
+        </div>
+        <div class="patrol-ex">例：市场下跌后，AI 识别出 <b>3 位客户有明显焦虑情绪</b>，分析原因后推送安抚建议。可发现大额赎回、情绪变化、长期未联系、持仓偏离目标。</div>
+      </div>
+    </div>
+    <p class="dash-note reveal">配置一次，持续运行：任务简介、频率、提示词设好后 Agent 持续运行，不需要顾问盯着。即时提醒 + 任务中心优先级排序，真正实现「事找人」。</p>
+
+    <!-- 服务包 -->
+    <div class="svc-pack glass reveal" id="svcPack">
+      <div class="head"><span class="lodestar"></span><h3>每一次客户服务，都有引导、材料、方案、话术</h3></div>
+      <div class="svc-grid">
+        <div class="svc-cell">
+          <div class="k">NEXT · 下一步</div>
+          <p>结论、跟进动作与沟通话术齐备，顾问拿来就能用。</p>
+        </div>
+        <div class="svc-cell">
+          <div class="k">WHY · 为什么</div>
+          <p>事实与依据完整呈现，区分 AI 判断与待确认项。</p>
+          <div class="conf">📊 结论置信度<div class="conf-bar"><i data-w="88%"></i></div></div>
+        </div>
+        <div class="svc-cell">
+          <div class="k">KIT · 服务包</div>
+          <p>报告草稿、解释口径、话术卡片随单配齐，一键预览发送。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 06 服务闭环：三层能力 ===== -->
+<section class="sec" id="loop" style="background:linear-gradient(180deg,rgba(15,29,58,.5),transparent)">
+  <span class="sec-no">06</span>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">A Living Capability System</span>
+      <h2>服务闭环：构建<em>可共生进化的三层能力</em></h2>
+      <p class="lead">Lodestar 集成组织标准化能力，团队与个体经验可沉淀、可共享、可叠加——组织提供下限，上限留给顾问。</p>
+    </div>
+
+    <div class="pyramid">
+      <div class="py-layer l3 reveal">
+        <small style="font-size:11px;letter-spacing:.2em;color:var(--gold);font-weight:700">LAYER 03</small>
+        <span class="pl-tag">私人能力</span>
+        <h3><small>顾问经验叠加</small>即建即用的私人 Skill</h3>
+        <p>顾问的经验、偏好与工作方法可叠加使用，也可沉淀为自己的长期能力；根据个性化需求，把想法变成一个可被执行的任务。</p>
+      </div>
+      <div class="py-layer l2 reveal d1">
+        <small style="font-size:11px;letter-spacing:.2em;color:var(--violet);font-weight:700">LAYER 02</small>
+        <span class="pl-tag">团队共享</span>
+        <h3><small>团队快速迭代</small>好方法沉淀一次，持续复用</h3>
+        <p>团队统一的服务流程与要求随需快速更新；特色工具与服务方法经验可被生产、共享、按需选用，优秀经验复制进标准流程，越用越好用。</p>
+      </div>
+      <div class="py-layer l1 reveal d2">
+        <small style="font-size:11px;letter-spacing:.2em;color:var(--cyan);font-weight:700">LAYER 01</small>
+        <span class="pl-tag">开箱即用</span>
+        <h3><small>组织标准能力内嵌</small>盈米投顾服务标准与专业方法</h3>
+        <p>组织能力体系沉淀为 MCP、Skill、Agent 与应用服务，可配置、可扩展、可约束：定义启动条件、适用客户、可用数据、判断规则、交付方式与执行权限。看什么、怎么判断、做到哪一步都事先定义，AI 按方法执行，不自由发挥。</p>
+        <div class="chips">
+          <span class="chip">标准 Agent：自主规划 · 调用工具 · 执行校验</span>
+          <span class="chip">MCP：客户数据</span><span class="chip">市场行情</span><span class="chip">投研服务</span><span class="chip">资产配置</span><span class="chip">私募研究</span><span class="chip">测算工具</span><span class="chip">知识库</span><span class="chip">合规审查</span><span class="chip">消息触达</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="loop-section">
+      <div class="loop-title reveal">
+        <h3 style="margin-bottom:10px">已授权的自动处理，反馈让下一次更准</h3>
+        <p style="font-size:14px;color:var(--muted)">任务中心让每一项工作有归属、有闭环</p>
+      </div>
+      <div class="loop-circle">
+        <div class="loop-card glass glow-border reveal">
+          <div class="ic">📋</div>
+          <div class="lc-no">01 OVERVIEW</div>
+          <h4>任务中心概览</h4>
+          <p>需亲自处理的数量、今日建议联系的客户，全部按优先级排好。</p>
+        </div>
+        <div class="loop-card glass glow-border reveal d1">
+          <div class="ic">✋</div>
+          <div class="lc-no">02 ADVISOR</div>
+          <h4>需要判断 · 顾问亲自处理</h4>
+          <p>生成待办并附结论、建议和话术，顾问决定后再沟通。</p>
+        </div>
+        <div class="loop-card glass glow-border reveal d2">
+          <div class="ic">⚡</div>
+          <div class="lc-no">03 AUTOPILOT</div>
+          <h4>已授权 · Agent 自动处理</h4>
+          <p>在预设权限内自动完成，结果同步告知顾问，全程留痕。</p>
+        </div>
+        <div class="loop-card glass glow-border reveal d3">
+          <div class="ic">✅</div>
+          <div class="lc-no">04 REVIEW</div>
+          <h4>处理之后 · 顾问质检</h4>
+          <p>质检结论供 Agent 下次参考，越用越贴合顾问要求。</p>
+        </div>
+      </div>
+      <div class="evolution reveal">
+        <p>系统自进化：<b>使用反馈 → 方法优化 → 下一次服务更准</b>，也可随时人工定义、修改</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 07 三道防线 ===== -->
+<section class="sec" id="defense">
+  <span class="sec-no">07</span>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">Three Lines of Defense</span>
+      <h2>变与不变：<em>三道防线</em></h2>
+      <p class="lead">AI 主动做事，边界始终可控。三道防线贯穿洞察、执行、同步全过程。</p>
+    </div>
+
+    <div class="glass reveal" style="border-radius:24px;overflow:hidden">
+      <div class="defense">
+        <div class="df-col">
+          <span class="phase">防线一 · 事前</span>
+          <h3>定边界</h3>
+          <ul>
+            <li>做什么、不做什么事先写明</li>
+            <li>只用列明的数据下结论</li>
+            <li>Agent 权限按事项分级，可随时调整</li>
+          </ul>
+        </div>
+        <div class="df-col">
+          <span class="phase">防线二 · 事中</span>
+          <h3>有兜底</h3>
+          <ul>
+            <li>数字由工具计算，结论附来源</li>
+            <li>事实、AI 判断、待确认分开呈现</li>
+            <li>对客动作默认须顾问确认</li>
+            <li>拿不准的结论转人工处理</li>
+          </ul>
+        </div>
+        <div class="df-col">
+          <span class="phase">防线三 · 事后</span>
+          <h3>可追溯</h3>
+          <ul>
+            <li>每一步留痕，可回溯、可抽查</li>
+            <li>输出质量可评估、可质检</li>
+            <li>运行状态持续监控、统一管理</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="boundary reveal">
+      <div class="bt">BOUNDARY · 不变的边界</div>
+      <h3>顾问责任、可信与边界，始终不变</h3>
+      <ol>
+        <li>投资建议与对客承诺，由顾问本人做出。</li>
+        <li>对客动作默认须顾问确认；仅事先授权、内容明确的事项可自动执行。</li>
+        <li>越界即拦截：未授权、未列明的事项，Agent 不执行。</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 终章 ===== -->
+<section class="finale" id="finale">
+  <div class="fstar">
+    <div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div>
+    <div style="position:absolute;inset:42%"><span class="lodestar" style="width:16%;height:16%;min-width:60px;min-height:60px"></span></div>
+  </div>
+  <div class="wrap finale-inner">
+    <p class="fword reveal"><span class="ai">事务交给 AI</span><br><span class="gd">顾问精力留给客户</span></p>
+    <div class="three">
+      <div class="t reveal"><h4>主动洞察与执行</h4><p>AI 主动发现客户变化，按方法做好并同步，不再逐个系统排查。</p></div>
+      <div class="t reveal d1"><h4>方法驱动</h4><p>经验沉淀为 Skill，越用越好用；好做法可复制，结果可预期。</p></div>
+      <div class="t reveal d2"><h4>顾问把关</h4><p>投资建议由顾问做出、对客动作默认确认；效率提升，专业责任不变。</p></div>
+    </div>
+    <div class="power reveal">POWERED BY YINGWORK · LODESTAR AI-NATIVE ADVISOR WORKSPACE</div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div class="disc">
+      本页面为 Lodestar 产品概念发布演示，界面与数字均为模拟演示 / 待复核数据，非客户实证，不构成任何投资建议或交易指令。<br>
+      涉及客户数据的环节均以授权、适当性与全程留痕为前提；投资建议与对客承诺由顾问本人做出。
+    </div>
+    <div class="flogo"><span class="lodestar"></span><span>盈米基金 · 且慢 ｜ Lodestar</span></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ============ 1. Hero 星空粒子 ============ */
+  (function(){
+    var cv = document.getElementById('starfield');
+    if(!cv || reduceMotion) { if(cv) cv.style.display='none'; return; }
+    var ctx = cv.getContext('2d'), stars=[], W=0,H=0,DPR=Math.min(window.devicePixelRatio||1,2);
+    var mouse={x:-9999,y:-9999};
+    function resize(){
+      var hero=cv.parentElement;
+      W=hero.clientWidth; H=hero.clientHeight;
+      cv.width=W*DPR; cv.height=H*DPR; cv.style.width=W+'px'; cv.style.height=H+'px';
+      ctx.setTransform(DPR,0,0,DPR,0,0);
+      var n=Math.min(220,Math.floor(W*H/9000));
+      stars=[];
+      for(var i=0;i<n;i++){
+        stars.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.5+.3,
+          va:(Math.random()*.5+.15)*.02,vs:Math.random()*.08+.02,
+          tw:Math.random()*Math.PI*2,hue:Math.random()<.25?'154,167,255':'200,220,255'});
+      }
+    }
+    function draw(t){
+      ctx.clearRect(0,0,W,H);
+      for(var i=0;i<stars.length;i++){
+        var s=stars[i];
+        s.y-=s.vs; if(s.y<-2){s.y=H+2;s.x=Math.random()*W;}
+        s.tw+=s.va;
+        var alpha=.35+Math.abs(Math.sin(s.tw))*.55;
+        var dx=s.x-mouse.x,dy=s.y-mouse.y,d=Math.sqrt(dx*dx+dy*dy);
+        var ox=0,oy=0;
+        if(d<130){ox=dx/d*(130-d)*.22;oy=dy/d*(130-d)*.22;}
+        ctx.beginPath();
+        ctx.arc(s.x+ox,s.y+oy,s.r,0,Math.PI*2);
+        ctx.fillStyle='rgba('+s.hue+','+alpha+')';
+        ctx.shadowBlur=s.r>1.4?8:0; ctx.shadowColor='rgba(154,167,255,.8)';
+        ctx.fill();
+      }
+      ctx.shadowBlur=0;
+      requestAnimationFrame(draw);
+    }
+    window.addEventListener('resize',resize,{passive:true});
+    cv.parentElement.addEventListener('mousemove',function(e){
+      var rc=cv.getBoundingClientRect();mouse.x=e.clientX-rc.left;mouse.y=e.clientY-rc.top;
+    },{passive:true});
+    resize(); requestAnimationFrame(draw);
+  })();
+
+  /* ============ 2. 进度条 + scrollspy ============ */
+  var bar=document.getElementById('progress');
+  var spyLinks=[].slice.call(document.querySelectorAll('#navLinks a'));
+  var spySecs=spyLinks.map(function(a){return document.querySelector(a.getAttribute('href'));});
+  var dotLinks=[].slice.call(document.querySelectorAll('#dotsNav a'));
+  var dotSecs=dotLinks.map(function(a){return document.querySelector(a.getAttribute('href'));});
+  function onScroll(){
+    var h=document.documentElement,max=h.scrollHeight-h.clientHeight;
+    bar.style.width=(max>0?h.scrollTop/max*100:0)+'%';
+    var y=window.scrollY+130,idx=0;
+    spySecs.forEach(function(s,i){if(s&&s.offsetTop<=y)idx=i;});
+    spyLinks.forEach(function(a,i){a.classList.toggle('active',i===idx);});
+    var di=0;
+    dotSecs.forEach(function(s,i){if(s&&s.offsetTop<=y)di=i;});
+    dotLinks.forEach(function(a,i){a.classList.toggle('active',i===di);});
+  }
+  var ticking=false;
+  window.addEventListener('scroll',function(){
+    if(!ticking){requestAnimationFrame(function(){onScroll();ticking=false;});ticking=true;}
+  },{passive:true});
+  onScroll();
+
+  /* ============ 3. Reveal 入场 ============ */
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+  },{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+
+  /* ============ 4. Skill 五步切换 ============ */
+  var stepBtns=document.querySelectorAll('#stepList .step-btn');
+  var panes=document.querySelectorAll('.sp-pane');
+  stepBtns.forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var k=btn.getAttribute('data-step');
+      stepBtns.forEach(function(b){b.classList.toggle('active',b===btn);});
+      panes.forEach(function(p){
+        var on=p.getAttribute('data-pane')===k;
+        p.classList.toggle('active',on);
+        if(on){p.style.animation='none';void p.offsetWidth;p.style.animation='';}
+      });
+    });
+  });
+
+  /* ============ 5. 场景 Tabs ============ */
+  var tabBtns=document.querySelectorAll('#sceneTabs .tab-btn');
+  var tabPanes=document.querySelectorAll('.tab-pane');
+  tabBtns.forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var k=btn.getAttribute('data-tab');
+      tabBtns.forEach(function(b){b.classList.toggle('active',b===btn);});
+      tabPanes.forEach(function(p){p.classList.toggle('active',p.getAttribute('data-tabpane')===k);});
+    });
+  });
+
+  /* ============ 6. 对话逐句播放 ============ */
+  (function(){
+    var box=document.getElementById('chatBody');
+    var replay=document.getElementById('chatReplay');
+    if(!box) return;
+    var msgs=[].slice.call(box.querySelectorAll('.msg'));
+    var timers=[];
+    function play(){
+      timers.forEach(clearTimeout);timers=[];
+      msgs.forEach(function(m){m.classList.remove('show');});
+      msgs.forEach(function(m,i){
+        timers.push(setTimeout(function(){m.classList.add('show');},420*(i+1)));
+      });
+    }
+    var chatIO=new IntersectionObserver(function(es){
+      es.forEach(function(e){if(e.isIntersecting){play();chatIO.unobserve(box);}});
+    },{threshold:.35});
+    chatIO.observe(box);
+    replay.addEventListener('click',play);
+  })();
+
+  /* ============ 7. 大额赎回 A/B 推演 ============ */
+  (function(){
+    var btns=document.querySelectorAll('.ab-btn');
+    if(!btns.length) return;
+    var data={
+      A:{title:'客户 A 发起一笔大额赎回',
+         evi:'依据刚提到的<span style="color:var(--violet)">购房计划</span>，判断大概率为计划内用钱，而非情绪性赎回。',
+         act:'确认用款时间与到账安排即可，<span style="color:var(--gold)">不挽留</span>，顺手做好后续资金规划衔接。',
+         conf:92,label:'计划内用钱 · 高置信'},
+      B:{title:'客户 B 发起一笔大额赎回',
+         evi:'依据连续数周表达<span style="color:var(--pink)">亏损担忧</span>，判断可能因亏损焦虑而赎回，存在流失风险。',
+         act:'<span style="color:var(--gold)">尽快主动沟通</span>，了解顾虑、安抚情绪，复盘持仓与目标匹配度。',
+         conf:78,label:'焦虑赎回 · 需人工确认'}
+    };
+    var arc=document.getElementById('confArc'),num=document.getElementById('confNum'),
+        label=document.getElementById('confLabel'),C=2*Math.PI*98;
+    var cur={conf:92},anim=null;
+    function render(k){
+      var d=data[k];
+      document.getElementById('abTitle').innerHTML=d.title;
+      document.getElementById('abEvidence').innerHTML=d.evi;
+      document.getElementById('abAction').innerHTML=d.act;
+      label.textContent=d.label;
+      if(anim)cancelAnimationFrame(anim);
+      if(reduceMotion){num.textContent=d.conf;arc.style.strokeDashoffset=C*(1-d.conf/100);return;}
+      var from=cur.conf,to=d.conf,t0=null;
+      function step(ts){
+        if(!t0)t0=ts;var p=Math.min((ts-t0)/700,1),e=1-Math.pow(1-p,3);
+        var v=Math.round(from+(to-from)*e);
+        num.textContent=v;
+        arc.style.strokeDashoffset=C*(1-v/100);
+        if(p<1)anim=requestAnimationFrame(step);else cur.conf=to;
+      }
+      anim=requestAnimationFrame(step);
+    }
+    btns.forEach(function(b){
+      b.addEventListener('click',function(){
+        btns.forEach(function(x){x.classList.toggle('active',x===b);});
+        render(b.getAttribute('data-client'));
+      });
+    });
+    // 首环入场动画
+    var panel=document.getElementById('abPanel');
+    var abIO=new IntersectionObserver(function(es){
+      es.forEach(function(e){if(e.isIntersecting){
+        if(!reduceMotion){arc.style.transition='stroke-dashoffset 1.1s cubic-bezier(.22,.9,.24,1)';}
+        arc.style.strokeDashoffset=C*(1-data.A.conf/100);
+        var n=0,t0=null;
+        function cnt(ts){if(!t0)t0=ts;var p=Math.min((ts-t0)/1000,1);n=Math.round(92*(1-Math.pow(1-p,3)));num.textContent=n;if(p<1)requestAnimationFrame(cnt);}
+        if(!reduceMotion)requestAnimationFrame(cnt);else num.textContent=92;
+        abIO.unobserve(panel);
+      }});
+    },{threshold:.4});
+    abIO.observe(panel);
+  })();
+
+  /* ============ 8. 置信度条 / 雷达入场 ============ */
+  var barIO=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){
+        e.target.querySelectorAll('.conf-bar i').forEach(function(i){i.style.width=i.getAttribute('data-w');});
+        barIO.unobserve(e.target);
+      }
+    });
+  },{threshold:.4});
+  var svc=document.getElementById('svcPack'); if(svc)barIO.observe(svc);
+
+  var poly=document.getElementById('radarPoly');
+  if(poly){
+    var finalPts=poly.getAttribute('points');
+    if(!reduceMotion){
+      poly.style.opacity=0;poly.style.transformOrigin='200px 200px';poly.style.transform='scale(.4)';
+      poly.style.transition='opacity 1s ease,transform 1s cubic-bezier(.22,.9,.24,1)';
+      var rIO=new IntersectionObserver(function(es){
+        es.forEach(function(e){if(e.isIntersecting){
+          poly.style.opacity=1;poly.style.transform='scale(1)';rIO.unobserve(e.target);
+        }});
+      },{threshold:.4});
+      rIO.observe(poly);
+    }
+  }
+})();
+</script>
+</body>
+</html>

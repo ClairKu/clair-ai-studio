@@ -81,7 +81,17 @@ if (missingRetiredReplacements.length) {
 const nonCatalogReports = Array.isArray(registry.nonCatalogReportSlugs)
   ? registry.nonCatalogReportSlugs
   : [];
-const nonCatalogSlugs = nonCatalogReports.map((report) => report.slug).filter(Boolean);
+// Each auxiliary page is named explicitly, including the R9 child pages already
+// recorded in the snapshot registry. Neither a directory prefix nor a glob is permission.
+const snapshotSlugs = JSON.parse(read("catalog/direct-report-snapshots.json")).entries
+  .map(({ entry }) => entry.match(/^reports\/(r9-query-[\w-]+)\/index\.html$/)?.[1])
+  .filter(Boolean);
+const nonCatalogSlugs = [
+  ...nonCatalogReports.map((report) => typeof report === "string" ? report : report.slug),
+  ...registry.supplementalReportSlugs,
+  ...snapshotSlugs,
+];
+if (nonCatalogSlugs.some(slug => typeof slug !== "string" || !/^[\w-]+$/.test(slug))) fail("辅助页面路径无效");
 if (new Set(nonCatalogSlugs).size !== nonCatalogSlugs.length) {
   fail("非目录报告路径登记包含重复 slug");
 }
@@ -428,6 +438,9 @@ const passwordGatePattern = /type=["']password["']|id=["']password["']|id=["']pa
 // 报告本身照样全文公开可读，所以标了 data-gate="action" 的输入框排除在外。
 const actionGateInput = /<input\b[^>]*\bdata-gate=["']action["'][^>]*>/gi;
 const selfProtectedReportIds = new Set([
+  ...JSON.parse(read("catalog/private-html-reports.json")).entries
+    .map(path => path.match(/^reports\/([^/]+)\/index\.html$/)?.[1]).filter(Boolean),
+  "qieman-multicard-20261208",
   "qiming-h2-product-review-2026-11-09",
   "ai-strategy-cockpit-2026-10-27",
   "hiring-review-2026-10-27",
