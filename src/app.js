@@ -226,6 +226,25 @@ const initialState = {
   ],
   reports: [
     {
+      "id": "xiaogu-usage-20261223",
+      "groupId": "xiaogu",
+      "title": "AI 小顾｜用户使用分析",
+      "url": "https://clairku.github.io/clair-ai-studio/reports/xiaogu-usage-20261223/",
+      "pinned": false,
+      "position": -65,
+      "createdAt": "2026-12-23",
+      "modifiedAt": "2026-12-23",
+      "source": "完整报告保存在个人文件库，使用本人 ChatGPT 账号查看。",
+      "access": "production",
+      "workType": "data-analysis",
+      "tags": [
+        "AI 小顾",
+        "用户研究",
+        "私有报告"
+      ],
+      "preview": "xiaogu-usage-20261223.svg"
+    },
+    {
       "id": "institution-dialogues-2026",
       "groupId": "ai-platform",
       "title": "2026 机构交流盘点",
@@ -6305,6 +6324,7 @@ const initialState = {
 };
 
 const WORK_TYPE_BY_REPORT = {
+  "xiaogu-usage-20261223": "data-analysis",
   "institution-dialogues-2026": "reporting",
   "markdown-jsx-javascript-mdx": "competitive-research",
   "intelligent-ui-a2ui": "competitive-research",
@@ -6528,6 +6548,7 @@ const WORK_TYPE_BY_REPORT = {
 };
 
 const TOPIC_BY_REPORT = {
+  "xiaogu-usage-20261223": "xiaogu",
   "institution-dialogues-2026": "ai-platform",
   "markdown-jsx-javascript-mdx": "ai-platform",
   "intelligent-ui-a2ui": "ai-platform",
