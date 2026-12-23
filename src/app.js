@@ -226,6 +226,28 @@ const initialState = {
   ],
   reports: [
     {
+      "id": "markdown-jsx-javascript-mdx",
+      "groupId": "ai-platform",
+      "title": "看懂页面背后的四个词｜Markdown · JSX · JavaScript · MDX",
+      "url": "https://clairku.github.io/clair-ai-studio/reports/markdown-jsx-javascript-mdx/",
+      "preview": "markdown-jsx-javascript-mdx.svg",
+      "pinned": false,
+      "position": -62,
+      "createdAt": "2026-12-23",
+      "modifiedAt": "2026-12-23",
+      "source": "用可点击示例区分 Markdown 内容、JavaScript 逻辑、JSX 界面和 MDX 文档，理解写法、运行方式与组合关系。",
+      "access": "production",
+      "workType": "competitive-research",
+      "tags": [
+        "前端入门",
+        "Markdown",
+        "JSX",
+        "JavaScript",
+        "MDX",
+        "交互文档"
+      ]
+    },
+    {
       "id": "intelligent-ui-a2ui",
       "groupId": "ai-platform",
       "title": "Intelligent UI × A2UI｜原理、边界与金融产品实践",
@@ -6264,6 +6286,7 @@ const initialState = {
 };
 
 const WORK_TYPE_BY_REPORT = {
+  "markdown-jsx-javascript-mdx": "competitive-research",
   "intelligent-ui-a2ui": "competitive-research",
   "yingwork-vs-workbuddy-vpc": "competitive-research",
   "product-team-annual-review-2026": "reporting",
@@ -6485,6 +6508,7 @@ const WORK_TYPE_BY_REPORT = {
 };
 
 const TOPIC_BY_REPORT = {
+  "markdown-jsx-javascript-mdx": "ai-platform",
   "intelligent-ui-a2ui": "ai-platform",
   "yingwork-vs-workbuddy-vpc": "ai-platform",
   "product-team-annual-review-2026": "product-planning",
