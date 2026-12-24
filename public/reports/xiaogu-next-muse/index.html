@@ -1,0 +1,823 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow,noarchive" data-clair-access-robots>
+<script data-clair-access-gate data-clair-access-scope="report" data-clair-access-entry="reports/xiaogu-next-muse/" src="../../access-gate.js?rev=2026-11-12-fast-login-v11"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>小顾 4.0 · 我的财富助手｜概念原型</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#192039;--mute:#637087;--a:#7356d8;--b:#2856e5;--line:#dfe3ef;--soft:#f0f4ff;--serif:"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC",serif;--ph:clamp(668px,calc(100svh - 135px),804px)}
+body{margin:0;font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",Arial,sans-serif;color:var(--ink);background:#f7f8fc;font-variant-numeric:tabular-nums}
+#lab{overflow:hidden;position:relative;isolation:isolate;min-height:100svh;background:radial-gradient(ellipse 45% 53% at 53% 66%,#ced9ff95,transparent),radial-gradient(ellipse 48% 70% at 38% 28%,#e6e6ffb0,transparent),linear-gradient(110deg,#fbfcff,#f4f4fe 48%,#fcfbff)}
+#lab [hidden]{display:none!important}
+#lab h1,#lab h2,#lab h3,#lab h4,#lab p{margin:0}
+#lab button,#lab input,#lab select{font:inherit;color:inherit}#lab button{border:0;background:none;cursor:pointer;padding:0;line-height:1.42;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:background .2s,transform .2s,opacity .2s,color .2s}
+#lab button:hover{filter:brightness(.97)}#lab button:active{transform:scale(.975)}
+#lab button:focus-visible,#lab a:focus-visible{outline:3px solid #9691fc;outline-offset:3px}
+#lab button:disabled{opacity:.46;cursor:default}
+#lab a{color:inherit;text-decoration:none}#lab a:hover{text-decoration:underline;text-underline-offset:4px}
+#lab svg{display:block;flex-shrink:0}
+#lab .ic{display:inline-block;vertical-align:-.2em;width:1.26em;height:1.26em;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.flex,.between,.row,.brand,.tag,.action,.pill,.icon,.cap,.stat,.footnav,.brand a,.extras,.pnav,.demoCtrl,.chatbox,.rail,.statline,.subnav,.choice,.inline{display:flex;align-items:center;gap:9px}
+.between,.statline,.pnav,.footnav{justify-content:space-between}
+#lab .top{max-width:1520px;margin:auto;min-height:74px;padding:0 clamp(26px,5vw,84px);border-bottom:1px solid #51489b14}
+.brand{font-weight:680;font-size:17px;letter-spacing:.03em}
+.brand a{font-size:13px;font-weight:550;color:var(--mute);letter-spacing:0}
+.brand i{height:17px;width:1px;margin:0 10px;background:#bdc3d7}
+.brandmark{width:26px;height:26px;color:var(--a);display:grid;place-items:center}
+.brand small{font:600 11px/1.5 ui-monospace,monospace;letter-spacing:.03em;color:var(--a);padding:2px 7px;background:#eeebff;border-radius:5px}
+.subnav{background:#e9eaf45c;border:1px solid #dfe1ef;padding:4px;border-radius:50px;font-size:13px;font-weight:600;gap:1px}
+#lab .subnav button{padding:7px 19px;border-radius:30px;color:var(--mute)}
+#lab .subnav button.on{background:white;box-shadow:0 2px 10px #2c215414;color:var(--ink)}
+#lab .stage{position:relative;max-width:1410px;min-height:calc(100svh - 125px);margin:auto;display:grid;grid-template-columns:1fr min(390px,34vw) 1fr;gap:clamp(38px,6vw,100px);align-items:center;padding:25px clamp(36px,6.4vw,98px)}
+.weave{position:absolute;top:43%;width:120%;left:-10%;height:55%;z-index:-1;pointer-events:none;opacity:.7}
+#lab .kicker{font:600 11px/1.6 ui-monospace,"SFMono-Regular",monospace;color:var(--a);letter-spacing:.16em;text-transform:uppercase;display:flex;align-items:center;gap:10px}
+.kicker:before{content:"";width:24px;height:1.5px;background:currentColor}
+#lab .intro h1,#lab .page h1{font-family:var(--serif);font-size:clamp(33px,3.25vw,52px);font-weight:700;letter-spacing:-.04em;line-height:1.32;margin:18px 0}
+#lab .intro h1 em,#lab .page h1 em{font-style:normal;color:var(--a)}
+#lab .intro p{font-size:15px;color:#56617c;max-width:302px;line-height:1.85}
+#lab .scenes{margin:30px 0 23px;display:grid;gap:6px}
+#lab .scene{display:flex;align-items:center;text-align:left;width:100%;padding:14px;gap:13px;border-radius:16px;color:#4d5671;border:1px solid transparent}
+.scene span:nth-child(2){flex:1;min-width:0}
+.scene strong{font-size:15px;font-weight:620;display:block}
+.scene small{display:block;font-size:12px;margin-top:4px;color:#6b7690}
+.scene .idx{font:500 12px ui-monospace,monospace;letter-spacing:.02em;color:#8089a2;border:1px solid #aab2d34a;border-radius:50%;width:33px;height:33px;display:grid;place-items:center}
+#lab .scene.on{background:#ffffffea;box-shadow:0 10px 36px #3833790f;border-color:#dcd8fa;color:var(--a)}
+#lab .scene:hover{background:white}
+.scene.on .idx{background:var(--a);color:white;border-color:transparent}
+.scene:not(.on) .ic{opacity:0}
+.demoCtrl{gap:15px}
+#lab .demoCtrl .play{padding:11px 19px;background:#232741;border-radius:30px;color:white;display:flex;gap:8px;align-items:center;font-size:13px;font-weight:550}
+#lab .reset{font-size:13px;color:var(--mute);display:flex;gap:5px;align-items:center}
+.phone{position:relative;width:100%;height:var(--ph);border-radius:50px;padding:8px;background:linear-gradient(128deg,#fcfdff 8%,#c1c6d8 39%,white 70%,#c7cbe0);box-shadow:0 0 0 1px #b0b8d2,0 4px 9px #1b275012,0 32px 75px -14px #28235d35,0 8px 34px #4732a512}
+.phone:before{content:"";position:absolute;inset:4px;border-radius:47px;box-shadow:0 0 0 1px #78819a22,inset 0 0 0 5px white;pointer-events:none}
+.glass{isolation:isolate;position:relative;display:flex;flex-direction:column;height:100%;border-radius:43px;overflow:hidden;background:linear-gradient(165deg,#e6f0ff 0%,#f4f7ff 29%,#f8f9ff 66%,#fff 95%);font-size:14px;color:#182544}
+.glass:after{content:"";position:absolute;top:-200px;right:-100px;width:360px;height:400px;border-radius:50%;background:radial-gradient(ellipse,#d8daff8c,transparent 71%);z-index:-1}
+.statline{padding:12px 23px 4px 26px;font-weight:680;font-size:13px;color:#1c2335;line-height:1}
+.statline .ic{font-size:13px;stroke-width:2.1}
+.pnav{padding:10px 15px 9px}
+#lab .icon{border-radius:50%;width:35px;height:35px;justify-content:center;background:#ffffffb8;border:1px solid #ecf0fc;font-size:16px}
+#lab .identity{display:flex;align-items:center;gap:9px;text-align:left}
+.identity b{font-size:15px;display:block;letter-spacing:.04em}.identity small{display:block;font-size:10px;line-height:1.45;color:#536990;margin-top:1px}
+.screen{flex:1;min-height:0;overflow:auto;scrollbar-width:thin;scrollbar-color:#7f90b431 transparent;overscroll-behavior:contain;padding:4px 16px 15px}
+.screen::-webkit-scrollbar{width:3px}
+.screen::-webkit-scrollbar-thumb{background:#7f90b438}
+.enter{animation:enter .36s cubic-bezier(.22,.75,.3,1)}
+@keyframes enter{from{transform:translateY(8px);opacity:.25}to{transform:none;opacity:1}}
+@keyframes bob{50%{transform:translateY(-4px) rotate(-4deg)}}
+@keyframes pulse{50%{transform:scaleY(.35)}}
+@keyframes blink{0%,91%,95%,100%{transform:scaleY(1)}93%{transform:scaleY(.1)}}
+.orb{display:inline-block;position:relative;border-radius:50%;width:var(--d,32px);height:var(--d,32px);background:radial-gradient(ellipse 69% 40% at 26% 17%,#fff9,transparent),radial-gradient(ellipse 66% 62% at 25% 75%,#87e4ff 4%,transparent 80%),radial-gradient(ellipse 79% 87% at 85% 68%,#2a61fa,transparent),linear-gradient(145deg,#8ecfff,#6675fd 60%,#a5a6fe);box-shadow:inset -3px -2px 5px #778dfc85,inset 1px 2px 3px #ffffff85,0 6px 14px #497cf52b;flex-shrink:0}
+.orb:before,.orb:after{content:"";width:11%;height:21%;position:absolute;left:30%;top:41%;border-radius:60%;background:#fff;animation:blink 5s infinite}
+.orb:after{left:58%}
+.orb i{display:block;position:absolute;inset:7% -11% 8% -11%;border:1px solid #ffffffc9;border-radius:52%;transform:rotate(-32deg) scaleY(.38);border-top-color:transparent;box-shadow:0 2px 1px #5586fb14}
+.hello{padding:9px 4px 15px;display:flex;gap:8px;align-items:center;justify-content:space-between}
+.hello .orb{margin-right:10px;animation:bob 5s ease-in-out infinite}
+#lab .glass h2{font-size:22px;line-height:1.42;letter-spacing:-.025em;font-weight:650}
+#lab .glass h3{font-size:17px;line-height:1.5;font-weight:650}
+#lab .glass p{line-height:1.72;font-size:14px}
+#lab .glass .note,#lab .note{font-size:12px;color:#69758d;line-height:1.6}
+#lab .glass .tiny{font-size:11px;color:#6b7893;line-height:1.6}
+#lab .hello p{font-size:13px;color:#566e97;margin-top:4px}
+#lab .block{display:grid;gap:12px;align-content:start}
+#lab .compact{gap:8px}
+#lab .card{padding:17px;background:white;border:1px solid #e6ebf8;box-shadow:0 6px 15px #20398106;border-radius:21px;min-width:0}
+#lab .card.glow{background:linear-gradient(136deg,#fefeff 35%,#f1f6ff 100%);border-color:#fff;box-shadow:0 8px 30px #3b64c318}
+#lab .card.blue{background:linear-gradient(120deg,#174ce6,#4f7bf5 65%,#8197fb);color:white;border:none;box-shadow:0 9px 22px #335bb72e}
+#lab .blue .note,#lab .blue .tiny{color:#eff5ff}
+#lab .muted{color:var(--mute)}#lab .accent{color:var(--b)}#lab .negative{color:#028079}
+#lab .label{color:#607297;font-size:12px}.tag{font-size:11px;font-weight:550;background:#eff4ff;border-radius:7px;color:var(--b);display:inline-flex;padding:4px 8px;gap:4px}
+#lab .number{font:600 33px/1.2 -apple-system,BlinkMacSystemFont,Arial,sans-serif;letter-spacing:-1.2px}
+#lab .middle{font:600 22px/1.35 -apple-system,BlinkMacSystemFont,Arial,sans-serif;letter-spacing:-.35px}
+#lab .action,#lab .pill{justify-content:center;padding:12px 13px;min-height:42px;border-radius:14px;font-size:14px;font-weight:550;background:#eff4ff;color:#2856cf;gap:6px}
+#lab .action{width:100%}#lab .action.primary{background:linear-gradient(114deg,#245aea,#4971f5);color:white;box-shadow:0 5px 12px #385add19}
+#lab .action.quiet{background:transparent;color:var(--mute)}
+#lab .pill{font-size:12px;font-weight:500;min-height:32px;border-radius:24px;padding:8px 11px;white-space:nowrap;background:#fff;border:1px solid #e1e8fa;color:#415579}
+#lab .pill.on{border-color:#416afa;background:#edf3ff;color:var(--b)}
+#lab .link{font-size:12px;font-weight:550;color:#315ae0;padding:5px 0}
+#lab .rule{height:1px;background:#e9edf7}
+#lab .bar{height:9px;border-radius:8px;display:flex;overflow:hidden;background:#e9eefb}
+.bar i{display:block;height:100%;transition:width .24s;background:#3c68ed}.bar i+i{background:#b1c8ff}
+#lab .row{align-items:center;text-align:left;gap:10px;width:100%;min-height:45px}
+.row .grow,.grow{flex:1;min-width:0}.grow b{display:block;font-size:14px;font-weight:570}.grow small{display:block;color:#707d95;margin-top:3px;font-size:12px;line-height:1.55}
+.cap{font-size:17px;color:#3663db;width:35px;height:35px;border-radius:12px;background:#eef4ff;justify-content:center;flex-shrink:0}
+#lab .userbubble{margin-left:auto;max-width:92%;border-radius:17px 17px 3px 17px;padding:10px 15px;background:#e0eaff;color:#204280;word-break:break-word}
+#lab .reply{padding:3px 4px 0;font-size:15px;line-height:1.75}
+#lab .footnav{padding:6px 23px 12px;gap:0;border-top:1px solid #edf0fa;background:#fff}
+#lab .footnav button{display:grid;place-items:center;font-size:10px;color:#74819c;gap:2px;min-width:50px;padding:4px}
+#lab .footnav .ic{font-size:17px}#lab .footnav button.on{color:var(--b);font-weight:650}
+#lab .composer{background:linear-gradient(transparent,#fff 60%);padding:6px 14px 10px}
+.chatbox{background:white;border-radius:27px;border:1px solid #dfe7f7;padding:5px 6px;box-shadow:0 5px 20px #193c8f0e;gap:4px}
+#lab .chatbox input{flex:1;min-width:0;border:none;outline:none;color:#1c2849;background:transparent;font-size:14px;padding:5px}
+#lab .chatbox:focus-within{border-color:#82a2ff}
+#lab .chatbox .icon{width:32px;height:32px;border:0;color:#435773;font-size:17px}
+#lab .chatbox .send{color:white;background:#3265f0}
+#lab .cross{padding:3px;color:#8390a8;line-height:1}
+#lab .hint{background:#edf3ff;border-radius:14px;padding:11px 13px;color:#415987;font-size:13px;line-height:1.65}
+#lab .field{display:grid;gap:8px;font-size:13px}
+#lab input[type=range]{width:100%;accent-color:var(--b);height:19px;margin:0;cursor:pointer;touch-action:pan-y}
+#lab input[type=number]{width:118px;text-align:right;background:#f4f7fe;border:1px solid #dfe8fc;border-radius:8px;padding:5px;font-size:14px;appearance:textfield}
+#lab input[type=checkbox]{width:17px;height:17px;flex-shrink:0;accent-color:var(--b)}
+#lab .choice{cursor:pointer;min-height:33px}
+#lab .miniGrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+#lab .mini{background:#f4f7fe;padding:11px;border-radius:13px;text-align:left}
+#lab .mini small{display:block;font-size:11px;color:#687995;margin-bottom:4px}
+#lab .sheetback{position:absolute;inset:0;background:#15244940;z-index:4;display:flex;align-items:flex-end;backdrop-filter:blur(3px)}
+#lab .sheet{width:100%;background:#fff;border-radius:27px 27px 0 0;padding:10px 19px 24px;max-height:91%;overflow:auto;overscroll-behavior:contain;animation:enter .24s ease-out}
+.sheet:before{display:block;content:"";width:33px;height:4px;background:#e3e6ef;border-radius:5px;margin:0 auto 16px}
+#lab .sheet .between:first-child{margin-bottom:13px}
+#lab .toast{position:absolute;bottom:130px;z-index:6;left:50%;transform:translateX(-50%);background:#182540ef;border-radius:15px;color:white;padding:11px 17px;max-width:90%;width:max-content;font-size:13px;text-align:center;pointer-events:none}
+#lab .waveform{display:flex;align-items:center;justify-content:center;gap:4px;height:100px}
+.waveform i{width:4px;background:linear-gradient(#5f75eb,#90d6ff);border-radius:6px;animation:pulse .85s ease-in-out infinite}
+
+#lab .side{max-width:308px}
+#lab .side h2{font:650 clamp(21px,1.85vw,29px)/1.45 var(--serif);letter-spacing:-.03em;margin:13px 0}
+#lab .side p{color:#54617d;line-height:1.85;font-size:14px}
+#lab .flow{margin:24px 0;padding:22px 0 11px;border-block:1px solid #ccd2e794}
+#lab .step{position:relative;gap:13px;display:flex;padding-bottom:16px;font-size:13px;align-items:center;color:#808aa5}
+.step:before{content:"";width:12px;height:12px;flex-shrink:0;border-radius:50%;border:2px solid #c6cde1;background:#f7f8fd;box-sizing:border-box;z-index:1}
+.step:not(:last-child):after{content:"";position:absolute;top:13px;bottom:-10px;left:5px;border-left:1px dashed #b5bdd7}
+#lab .step.active{color:var(--a);font-weight:650}
+.step.active:before{background:#7356d8;border-color:white;box-shadow:0 0 0 4px #dcd6ff}
+.step.done:before{border-color:#aca0df;background:#aca0df}
+.step small{margin-left:auto;font-size:11px}
+#lab .side .tip{font-size:13px;line-height:1.7;padding:15px 16px;background:#ffffffa8;box-shadow:0 6px 24px #28154a08;border:1px solid #fff;border-radius:16px;margin:0 0 16px;color:#545b70}
+.tip b{color:var(--a);display:block;margin-bottom:5px}
+#lab .side .next{color:var(--a);font-size:14px;font-weight:600;padding:8px 0}
+#lab .bottom{display:flex;align-items:center;justify-content:space-between;font-size:11px;letter-spacing:.03em;color:#707893;padding:8px 5vw 16px;gap:8px;max-width:1500px;margin:auto}
+#lab .page{max-width:1170px;margin:auto;padding:66px 48px 60px}
+#lab .page p{line-height:1.9;color:#535f7b}
+#lab .page .lead{max-width:800px;font-size:17px}
+#lab .page h2{font-size:26px;font-weight:640;letter-spacing:-.04em;margin:12px 0 22px}
+#lab .page h3{font-size:18px;margin-bottom:8px;line-height:1.5}
+.page section{margin-top:62px}
+#lab .modules{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+#lab .module{background:#ffffffd9;border:1px solid white;border-radius:22px;padding:25px;display:flex;flex-direction:column;gap:11px;font-size:14px}
+#lab .module .cap{background:#efecff;color:var(--a);width:46px;height:46px;border-radius:16px;font-size:21px}
+#lab .module .link{margin-top:auto;color:var(--a);text-align:left;font-size:14px}
+#lab .module b{font-size:12px;color:var(--a);font-weight:600}
+#lab .page .legend{border-radius:24px;background:linear-gradient(120deg,#272747,#383072);padding:28px;color:white;margin:24px 0;display:grid;grid-template-columns:repeat(4,1fr);gap:23px}
+.legend .ic{font-size:22px;color:#b9b1fd;margin-bottom:16px}
+#lab .legend p{color:#d2d2f7;font-size:13px}
+#lab .legend strong{font-size:17px;display:block;margin-bottom:7px}
+#lab .spec{display:grid;grid-template-columns:1fr 1.5fr 1.5fr;gap:22px;border-bottom:1px solid #d6d9e9;padding:18px 8px;font-size:14px;color:#4e5972;align-items:start}
+#lab .spec b{color:var(--ink)}
+#lab .spec.first{background:#eae7fc;color:#5d46b4;border:none;padding:12px 10px;font-size:13px;border-radius:8px}
+#lab .refs{display:flex;flex-wrap:wrap;gap:10px}
+#lab .refs a{color:#5745ac;font-size:13px;padding:10px 16px;border-radius:12px;background:#fff}
+#lab .page .note{margin-top:16px}
+#lab .mobileOnly{display:none}
+@media(min-width:981px) and (max-width:1150px){#lab .stage{padding-inline:4vw;gap:4vw;grid-template-columns:1fr 365px 1fr}#lab .intro h1{font-size:34px}#lab .intro p{font-size:14px}#lab .scene{padding:11px 10px}.scene small{font-size:11px}}
+@media(min-width:981px) and (max-height:810px){:root{--ph:680px}#lab .stage{padding-block:14px}#lab .top{min-height:60px}#lab .intro h1{margin:14px 0}#lab .scenes{margin:20px 0 16px}#lab .scene{padding-block:11px}#lab .bottom{padding-bottom:10px}.hello{padding-top:3px}}
+@media(max-width:980px){
+#lab .top{padding:0 24px;min-height:66px}
+#lab .stage{display:grid;grid-template-columns:1fr 380px;gap:24px;padding:22px 5vw}
+#lab .side{grid-column:1/-1;max-width:none;text-align:left;display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center}
+#lab .flow{margin:0;padding-top:12px}
+#lab .modules{grid-template-columns:1fr 1fr}
+#lab .page .legend{grid-template-columns:1fr 1fr}
+}
+@media(max-width:740px){
+:root{--ph:clamp(590px,calc(100svh - 118px),800px)}
+#lab .top{padding:0 14px;min-height:53px;background:#fcfcff}
+#lab .brand{font-size:15px;gap:6px}#lab .brand a,#lab .brand i,#lab .brand small,.intro .copy,#lab .intro .scene small,.scene .ic,.scene .idx,.statline,#lab .demoCtrl .play span,#lab .demoCtrl .reset span,.weave{display:none}
+#lab .subnav button{font-size:12px;padding:5px 10px}
+#lab .stage{display:flex;flex-direction:column;gap:0;padding:0;min-height:unset}
+#lab .intro{order:0;display:flex;gap:4px;justify-content:space-between;align-items:center;width:100%;padding:9px 12px}
+#lab .scenes{display:flex;flex:1;gap:2px;margin:0}
+#lab .scene{border-radius:20px;padding:7px 2px;text-align:center;justify-content:center;gap:0;white-space:nowrap}
+.scene strong{font-size:12px}
+#lab .demoCtrl{gap:5px}
+#lab .demoCtrl .play,#lab .demoCtrl .reset{padding:7px;gap:0}
+#lab .mobileOnly{display:block}
+.phone{width:100%;max-width:460px;height:var(--ph);padding:0;border-radius:25px;background:white;box-shadow:0 10px 36px #2a3da411}
+.phone:before{display:none}.glass{border-radius:23px}
+#lab .pnav{padding:13px 16px 8px}
+#lab .footnav{padding-bottom:max(6px,env(safe-area-inset-bottom))}
+#lab .side{display:block;width:100%;padding:27px 22px 12px}
+#lab .flow{display:flex;gap:15px;flex-wrap:wrap;margin:13px 0;padding:14px 0}
+#lab .step{padding:0;gap:6px;font-size:12px}
+.step:after,.step small{display:none}
+#lab .side h2{font-size:20px;margin:8px 0}
+#lab .page{padding:32px 19px}
+#lab .page h1{font-size:32px}
+#lab .page h2{font-size:22px}
+#lab .page .lead{font-size:15px}
+#lab .modules,#lab .page .legend,#lab .spec{grid-template-columns:1fr;gap:12px}
+#lab .module{padding:20px}
+#lab .spec.first{display:none}
+#lab .spec span:before{content:attr(data-label);display:block;font-size:11px;color:#755abb}
+#lab .page section{margin-top:36px}
+#lab .bottom{font-size:10px;flex-wrap:wrap}
+#lab input[type=number],#lab .chatbox input{font-size:16px}
+}
+@media(max-width:374px){#lab .card{padding:13px}#lab .screen{padding-inline:12px}#lab .action{font-size:13px;padding:11px 7px}#lab .intro{padding-inline:4px}#lab .demoCtrl{gap:0}.scene strong{font-size:11px}#lab .brandmark{display:none}#lab .subnav button{padding:5px 8px}}
+#lab .screen .block{grid-template-columns:minmax(0,1fr)}
+#lab .block .flex{flex-wrap:wrap}
+#lab .block .grow{overflow-wrap:anywhere}
+#lab .stage>.intro,#lab .stage>.side{min-width:0}
+#lab .stage .phone{min-width:0}
+#lab .sheet .block{grid-template-columns:minmax(0,1fr)}
+#lab .sheet .choice .between{margin:0}
+#lab .page .module h3{font-size:18px}
+#lab .side .next{display:inline-flex;align-items:center;gap:7px}
+#lab .blueprintBadge{display:inline-flex}
+#lab .glass .notice{font-size:10px;color:#6781ad;letter-spacing:.03em;line-height:1.3}
+#lab .glass .tiny .ic{width:14px;height:14px}
+@media(min-width:981px) and (max-width:1260px){#lab .intro h1{font-size:32px}#lab .scene{padding-inline:9px;gap:9px}}
+@media(max-width:740px){#lab .brand small{display:inline-block;font-size:9px;padding:1px 4px}#lab .glass .hello h2{font-size:21px}#lab .screen{scrollbar-width:none}}
+@media(max-width:410px){#lab .brand small{display:none}}
+@media(prefers-reduced-motion:reduce){#lab *,#lab :after,#lab :before{animation:none!important;transition:none!important}}
+</style></head>
+<body>
+<div id="lab">
+<header class="top between">
+<div class="brand"><a href="../../" target="_top">Clair’s Studio</a><i></i><span class="brandmark"><svg viewBox="0 0 30 30" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2"><path transform="rotate(0 15 15)" d="M15 2 Q19 7 15 11" stroke-linecap="round"/><path transform="rotate(30 15 15)" d="M15 2 Q19 7 15 11" stroke-linecap="round"/><path transform="rotate(60 15 15)" d="M15 2 Q19 7 15 11" stroke-linecap="round"/><path transform="rotate(90 15 15)" d="M15 2 Q19 7 15 11" stroke-linecap="round"/><path transform="rotate(120 15 15)" d="M15 2 Q19 7 15 11" stroke-linecap="round"/><path transform="rotate(150 15 15)" d="M15 2 Q19 7 15 11" stroke-linecap="round"/><path transform="rotate(180 15 15)" d="M15 2 Q19 7 15 11" stroke-linecap="round"/><path transform="rotate(210 15 15)" d="M15 2 Q19 7 15 11" stroke-linecap="round"/><path transform="rotate(240 15 15)" d="M15 2 Q19 7 15 11" stroke-linecap="round"/><path transform="rotate(270 15 15)" d="M15 2 Q19 7 15 11" stroke-linecap="round"/><path transform="rotate(300 15 15)" d="M15 2 Q19 7 15 11" stroke-linecap="round"/><path transform="rotate(330 15 15)" d="M15 2 Q19 7 15 11" stroke-linecap="round"/></svg></span>且慢 · 小顾 4.0 <small>CONCEPT</small></div>
+<nav class="subnav" aria-label="页面"><button id="tab1" class="on" data-a="prototype">交互原型</button><button id="tab2" data-a="design">产品设计</button></nav>
+</header>
+<main id="prototype" class="stage">
+<svg class="weave" aria-hidden="true" viewBox="0 0 1470 530" preserveAspectRatio="none"><defs><linearGradient id="silk"><stop stop-color="#a6a5ff" stop-opacity="0"/><stop offset=".31" stop-color="#9baefc" stop-opacity=".9"/><stop offset=".68" stop-color="#a98df3" stop-opacity=".95"/><stop offset="1" stop-color="#a9a7f7" stop-opacity="0"/></linearGradient></defs><g id="waves" fill="none" stroke="url(#silk)" stroke-width=".65"></g></svg>
+<aside class="intro">
+<div class="copy"><div class="kicker">A personal agent</div>
+<h1>小顾，<br><em>这件事交给你。</em></h1>
+<p>看懂一笔钱，试算一个目标，约好下次什么时候再看。进度和决定权都在你手里。</p></div>
+<div id="scenes" class="scenes"></div>
+<div class="demoCtrl"><button data-a="play" class="play" id="play" aria-label="播放演示"></button><button data-a="reset" class="reset" id="reset" aria-label="重置原型"></button></div>
+</aside>
+<div class="phone"><div class="glass" id="app">
+<div class="statline"><span>9:41</span><svg width="62" height="13" viewBox="0 0 62 13" fill="#1d273b" aria-hidden="true"><path d="M0 12v-3h3v3zm4 0V6h3v6zm4 0V4h3v8zm4 0V1h3v11zm7-7q8-8 16 0l-2 2q-6-6-12 0zm3 3q5-5 10 0l-2 2q-3-3-6 0zm3 3q2-3 4 0l-2 2z"/><rect x="39" y="1" rx="3" width="20" height="11" stroke="currentColor" fill="none"/><rect x="41" y="3" width="16" height="7" rx="1.2"/><rect x="60" y="4" width="1.6" height="5" rx="1"/></svg></div>
+<div class="pnav" id="nav"></div><div id="screen" class="screen" tabindex="-1"></div>
+<div id="composer" class="composer"></div><nav class="footnav" id="foot" aria-label="原型导航"></nav>
+<div id="overlay" hidden class="sheetback"></div><div class="toast" role="status" hidden id="toast"></div>
+</div></div>
+<aside class="side" id="side" aria-live="polite"></aside>
+</main>
+<main class="page" id="design" hidden></main>
+<footer class="bottom"><span>概念演示 · 数据虚构 · 仅保存在本机浏览器 · 不连接账户、麦克风或真实交易</span><span>2026.12.24　 /　 CLAIR’S STUDIO</span></footer>
+</div>
+<script>
+(function(){
+
+"use strict"
+const el=id=>document.getElementById(id)
+const icons={
+ back:"M15 5l-7 7 7 7",right:"M9 5l7 7-7 7",arrow:"M4 12h16m-6-6 6 6-6 6",send:"M12 20V4m-7 7 7-7 7 7",close:"M6 6l12 12M18 6 6 18",play:"M7 4l12 8-12 8z",pause:"M8 5v14M16 5v14",reset:"M4 10a8 8 0 1 1 2 8m-2-14v6h6",check:"M5 12l4 4L19 6",mic:"M9 5a3 3 0 0 1 6 0v7a3 3 0 0 1-6 0zM5 11a7 7 0 0 0 14 0m-7 7v4M9 22h6",add:"M12 5v14M5 12h14",star:"M12 2c0 6-4 10-10 10 6 0 10 4 10 10 0-6 4-10 10-10-6 0-10-4-10-10z",menu:"M4 5h6v6H4zM14 5h6v6h-6zM4 15h6v5H4zM14 15h6v5h-6z",clock:"M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 7v5l4 2",folder:"M3 6a2 2 0 0 1 2-2h5l3 3h6a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 10h18",user:"M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0M4 21c0-10 16-10 16 0",chat:"M4 18 3 22l6-3a9 8.5 0 1 0-5-4l1 2zm5-8h.2m3.5 0h.2m3.5 0h.2",bell:"M5 15V9a7 7 0 0 1 14 0v6l2 3H3zM10 21h4",chart:"M4 4v16h16M8 15v-4m5 4V6m5 9V9",target:"M21 12a9 9 0 1 1-9-9m5 9a5 5 0 1 1-5-5m0 5 9-9m-4 0v4h4",shield:"M12 2 3 6v5q0 7 9 11 9-4 9-11V6zM8 12l3 3 5-6",list:"M9 5h11M9 12h11M9 19h11M4 5h.2M4 12h.2M4 19h.2",pin:"M8 3h8v3l-1 1v4l3 3v2H6v-2l3-3V7L8 6zM12 16v6",edit:"M4 20l4-1L21 6l-3-3L5 16zM15 6l3 3",eye:"M2 12q10-15 20 0-10 15-20 0M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0",share:"M5 10v10h14V10M12 15V2m-5 5 5-5 5 5",calendar:"M4 5h16v15H4zM8 3v4m8-4v4M4 10h16M8 14h3m3 0h2"
+}
+const ic=k=>`<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="${icons[k]}"/></svg>`
+const orb=(size=31)=>`<span aria-hidden="true" class="orb" style="--d:${size}px"><i></i></span>`
+const money=n=>Math.round(n).toLocaleString("zh-CN")
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))
+const btn=(act,t,c="action",attrs="")=>`<button class="${c}" data-a="${act}" ${attrs}>${t}</button>`
+const icon=(act,k,t)=>btn(act,ic(k),"icon",`aria-label="${t}" title="${t}"`)
+const main=(a,t)=>btn(a,t,"action primary")
+const pill=(a,t,on=false)=>btn(a,t,'pill'+(on?' on':''))
+const link=(a,t)=>btn(a,t,'link')
+const row=(a,k,t,h='',end=ic('right'))=>btn(a,`<span class="cap">${ic(k)}</span><span class="grow"><b>${t}</b><small>${h}</small></span>${end}`,"row")
+const line=(l,r)=>`<div class="between"><span class="muted">${l}</span><b>${r}</b></div>`
+const hr='<div class="rule"></div>'
+const note=t=>`<p class="note">${t}</p>`
+const card=(t,c='')=>`<div class="card block ${c}">${t}</div>`
+const tag=t=>`<span class="tag">${t}</span>`
+const msg=t=>`<div class="userbubble">${t}</div>`
+const reply=t=>`<div class="reply">${t}</div>`
+const hint=t=>`<div class="hint">${t}</div>`
+const pair=(a,b)=>`<div class="miniGrid">${a+b}</div>`
+const fresh=()=>({report:'unread',reportAlert:true,plan:null,versions:[],savedPin:false,follow:'off',freq:'每月 5 日',only:true,event:'none',consent:false,brief:true,passed:null,log:[]})
+const defaults=()=>({goal:300000,base:60000,years:8,monthly:2000})
+let state=fresh(), d=defaults(), scene=0,view='home',hist=[],saved=true,overlay='',demo=false,ptr=0,timer,restore,toastTimer,question='',carry=[true,true,true],share=[true,false,false],freq='每月 5 日',only=true,holdStart=0,holdY=0,holdTimer,swiped=false,suppress=false,changing=false
+const key='clair-xg-concept-4-v2'
+try{let prior=JSON.parse(localStorage.getItem(key)||'null');if(prior&&Array.isArray(prior.versions)&&Array.isArray(prior.log)&&!/\x3c|\x3e|&/.test(JSON.stringify(prior))&&['每月 5 日','每月 15 日','每月 25 日'].includes(prior.freq))state={...state,...prior};if(state.plan)d={...state.plan}}catch{saved=false}
+const log=t=>{state.log.unshift(t);state.log=state.log.slice(0,12)}
+function persist(){if(!demo)try{localStorage.setItem(key,JSON.stringify(state))}catch{saved=false}}
+function math(p){
+ const months=p.years*12, total=p.base+months*p.monthly, diff=p.goal-total
+ return {months,total,diff,need:Math.ceil(Math.max(p.goal-p.base,0)/months),extra:Math.ceil(Math.max(diff,0)/months),rate:Math.min(100,Math.round(100*total/p.goal))}
+}
+const programs=[
+ ['看月报','看月报','钱多了，为什么没赚钱？',['打开月报','拆开收支','查看原因','确认看懂']],
+ ['做计划','做计划','从千问带回教育金目标',['选择条件','补齐预算','试算与调整','保存到首页']],
+ ['盯进度','盯进度','每月检查，有偏差再说',['设定条件','启动跟进','模拟下月','处理变化']],
+ ['找顾问','找顾问','只交接你同意的内容',['选择内容','核对摘要','等待接手','查看回音']]
+]
+const panelInfo={
+ home:[0,'把最值得看的变化放在首页','资产多了，投资却亏了。先把这个容易误会的变化说清楚，再让用户决定要不要追问。','点「看这笔账」拆开转入与投资盈亏。也可以点头像查小顾做过什么。','report','看这笔账'],
+ report:[1,'先给结论，再让数字对上','用期初资产、净转入和投资盈亏还原期末资产。核对数字无需另开一轮对话。','试试「亏在哪儿？」。也可以随时插话，换个话题后再从事项回来。','why','追问亏在哪儿'],
+ why:[2,'解释到用户说清楚为止','把亏损拆成可核对的来源。看过页面只表示已读，用户明确说看懂了，这次服务才算有结果。','点「我明白了」后回首页，本期提醒就会退出。','understood','确认看懂'],
+ resolved:[3,'结束这一件，别再重复提醒','本期已解决和以后是否接收月报分开记录。用户可以保留服务，也可以安静地退出。','试着在下个场景把千问里的条件带回且慢。','scene1','体验教育金规划'],
+ connect:[0,'跨端承接，只带必要条件','先给用户看哪些信息会带入，由用户逐项决定。换到且慢后只追问缺失的信息。','取消一项再继续，看看小顾会补问什么。也可直接从头填。','import','继续填写'],
+ fill:[1,'有信息就复用，没信息就问','每个条件都有来源。没有预算就先问预算，不凭聊天语气推断承受能力。','输入每月能存的金额，或选一个示例。试算不需要绑定账户。','calculate','查看试算'],
+ calc:[2,'一句话就能改动测算','把目标做成能调的工具。拖动滑杆或说“改成 10 年”，总额与缺口会一起更新，旧版在保存前保持不变。','把 8 年改成 10 年，看每月 2,000 元能否达标。试试长按话筒后上滑。','ten','改为 10 年'],
+ plan:[3,'下次回来，直接看这件事','同一个目标拥有一张长期可用的卡片。测算与执行分开，保存不会购买产品、创建定投或发出通知。','再次修改并保存可以对比版本。进入「盯进度」再决定何时允许提醒。','scene2','设置跟进'],
+ setup:[0,'提醒要说清触发条件','把“记得帮我看看”拆成检查对象、时间、触发条件和停止方式。用户确认后才记录约定。','勾选“只有少存才提醒”，下月足额时小顾会保持安静。','start','确认模拟跟进'],
+ monitor:[1,'助手在后台做了什么？','每次检查都有状态和依据。数据没到时先等回执，绝不把未知当作少存或据此催促。','分别模拟足额、少存和数据延迟。暂停后再试一次。','short','模拟少存'],
+ event:[2,'变化值得打扰吗？','逐月记录检查结果。只在用户约定的条件下出现提醒，允许先核对数据、暂缓或请人帮忙。','选择另一种检查结果对照。场景切换使用同一个月份，避免重复累计。','handled','完成复查'],
+ handled:[3,'把处理结果留在原事项','本次复查有结论，下月的约定仍独立有效。用户能暂停、结束或修改规则。','需要讨论预算时，把问题交给真人顾问。','scene3','体验顾问接力'],
+ share:[0,'谁能看到哪几句话？','将用户问题、测算条件和账户明细分开。默认只带问题，持仓与聊天原文始终不在范围内。','勾选金额或跟进情况，核对下一页的分享预览。','preview','预览摘要'],
+ preview:[1,'分享前，给一次反悔机会','界面列明接收人、用途和将要分享的原文。实际产品需要独立的授权记录，演示不会向外发送。','退回修改不会产生请求。确认模拟交接后可查看等待中的状态。','submit','模拟交接'],
+ pending:[2,'申请发出不代表顾问已接手','受理前可以撤回，受理后保留进度。原事项编号跟着问题一起走，避免反复讲述。','模拟顾问回复，也可以在接手前撤回本次交接。','respond','模拟顾问回复'],
+ answered:[3,'回到最初的问题','顾问回复回到同一件事上。用户亲自确认解决，未解决还可以继续沟通。','点「已解决」结束服务，前往事项查看结果。','finish','确认已解决'],
+ tasks:[1,'所有事项都有去处','月报、计划、跟进和人工协助可以分别处理。每件事都有自己的当前状态，换话题不会清空进度。','点击任一事项继续，或从上方头像查看近期记录。','activity','查看活动记录'],
+ memory:[1,'能纠正，才值得长期记住','目标事实、沟通偏好和服务授权分开保存。删除一个目标将同时结束对应跟进，不会删掉已交接的记录。','修改目标或偏好，查看小顾下次会使用哪些信息。','activity','查看活动记录']
+}
+const status=()=>({off:'未开启',active:'正在跟进',paused:'已暂停',ended:'已结束'}[state.follow])
+function cycleTitle(){return state.follow==='active'?'正在跟进教育金':state.report==='unread'?'有一份新月报':state.plan?'教育金计划已保存':'点这里查看活动'}
+function home(){
+ let lead=state.report==='unread'?'早上好，今天看这件事':'早上好，接着上次聊'
+ let out=`<div class="hello"><div><h2>${lead}</h2><p>${state.report==='unread'?'11 月的钱，我帮你对了一遍。':'你的计划和进度都在这里。'}</p></div>${orb(49)}</div>`
+ if(['unread','read'].includes(state.report)){
+ out+=card(`<div class="between"><span class="tag">${ic('chart')} 11 月 · 账户月报</span>${btn('dismiss',ic('close'),'cross','aria-label="收起本期月报"')}</div>
+ <div><h3>账户比上月多了 4,820 元</h3><p style="margin-top:5px">其中转入了 5,000 元。算下来，投资本身<span class="negative"><b>亏了 180 元</b></span>。</p></div>
+ <div class="block compact"><div>${miniGraph()}<div class="tiny" style="text-align:right">金额构成示意 · 单位为元</div></div>${main('report','看这笔账 '+ic('arrow'))}</div>`,'glow')
+ }else{
+ out+=card(`<div class="flex">${tag(ic('check')+' 11 月月报')}<b>${state.report==='done'?'已看懂':'本期已收起'}</b></div>${note('这期不再提醒。你可以随时在「事项」里重新查看。')}${link('report','重新看这笔账 '+ic('right'))}`,'compact')
+ }
+ if(state.plan&&state.savedPin){
+ out+=card(row('plan','target','教育金 · '+money(state.plan.goal)+' 元',state.plan.years+' 年 · 每月 '+money(state.plan.monthly)+' 元')+`<div class="bar"><i style="width:${Math.min(100,state.plan.base*100/state.plan.goal)}%"></i></div>`+note('已准备 '+money(state.plan.base)+' 元　·　'+status()),'compact')
+ }else{
+ out+=card(row(state.plan?'plan':'connect','target',state.plan?'查看教育金计划':'继续聊孩子的教育金',state.plan?'查看已保存的试算':'从千问接着算，先核对条件'),'compact')
+ }
+ return out+`<div class="between">${link('services',ic('menu')+' 全部服务')}${link('activity','查看小顾的工作记录 '+ic('right'))}</div>`
+}
+function miniGraph(){
+ return `<svg role="img" aria-label="期初 102,000 加净转入 5,000 减投资亏损 180 得期末 106,820" width="100%" viewBox="0 0 290 89">
+ <defs><linearGradient id="blockA" x2="0" y2="1"><stop stop-color="#7199ff"/><stop offset="1" stop-color="#e3ecff"/></linearGradient></defs>
+ <rect x="1" y="1" width="288" height="86" rx="13" fill="#f3f7ff"/><g font-size="11" text-anchor="middle" fill="#546789">
+ <text x="51" y="24">期初资产</text><text x="238" y="24">期末资产</text>
+ <g font-family="Arial,sans-serif" font-size="15" font-weight="bold" fill="#19335e"><text x="51" y="45">102,000</text><text x="238" y="45">106,820</text></g>
+ <path d="M19 70h57Q88 70 93 64L119 37Q122 32 131 32H155Q164 32 168 39L185 54Q190 58 199 58H270V81H19Z" fill="url(#blockA)" opacity=".28"/>
+ <path d="M19 70h57Q88 70 93 64L119 37Q122 32 131 32H155" stroke="#4c7bff" fill="none" stroke-width="2.3" stroke-linecap="round"/><path d="M155 32Q164 32 168 39L185 54Q190 58 199 58H270" stroke="#278982" stroke-width="2.3" fill="none" stroke-linecap="round"/>
+ <text x="135" y="21" fill="#2d5ce4">+5,000</text><text x="161" y="67" fill="#147771">−180</text></g></svg>`
+}
+function reports(why=false){
+ const detail=why?msg('亏在哪儿？')+reply('11 月，权益部分亏了 440 元，固收部分赚了 260 元。两项相抵，投资净亏 180 元。')+
+ card(`<div class="between"><b>按资产类别拆开</b>${tag('11 月')}</div><div>${line('权益部分','−440 元')}<div class="bar" style="margin-top:7px"><i style="width:100%;background:#248880"></i></div></div><div>${line('固收部分','+260 元')}<div class="bar" style="margin-top:7px"><i style="width:59%"></i></div></div>${hr}${line('合计','−180 元')}${link('source','核对数据来源与口径 '+ic('right'))}`):
+ reply(state.brief?'算上转进来的钱，余额增加了。单看投资，11 月亏了 180 元。':'期末资产减去期初资产，得到账户变化。再扣除这段时间净转入的 5,000 元，才是这期投资盈亏。')+
+ card(`<div class="between"><b>11 月收支明细</b>${tag('单位 · 元')}</div>${line('期初资产','102,000')}${line('净转入','＋5,000')}${line('投资盈亏','<span class="negative">−180</span>')}${hr}${line('期末资产','<span class="middle">106,820</span>')}${link('source','核对数据来源与口径 '+ic('right'))}`,'glow')
+ return detail+(!why?main('why','亏在哪儿？'):'')+btn('understood',state.report==='done'?'已看懂，返回首页':'我明白了',why?'action primary':'action')+link('reportPrefs','调整月报提醒')
+}
+function resolved(){return card(`${tag(ic('check')+' 已解决')}<h2>这期账看明白了。</h2>${note('本期不会再次提醒。以后是否接收月报，由你决定。')}${row('reportPrefs','bell','后续月报提醒',state.reportAlert?'已开启 · 月报生成时':'已关闭')}${main('home','回首页看看')}${btn('connect','接着算教育金')}`)}
+
+
+const names=['目标金额','已准备','用钱时间']
+const units=['元','元','年后']
+const props=['goal','base','years']
+const check=(id,t,on,disable=false)=>`<label class="choice"><input type="checkbox" id="${id}" ${on?'checked':''} ${disable?'disabled':''}><span class="grow">${t}</span></label>`
+function connect(){
+ return msg("想给孩子准备 30 万教育金。现在有 6 万，8 年后用。")+reply('这是你在千问里说的条件。选好要带过来的信息，剩下的在且慢补就可以了。')+
+ card(`<div class="between"><b>千问 ${ic('arrow')} 且慢</b>${tag('模拟授权')}</div>${props.map((k,i)=>check('carry'+i,line(names[i],money(defaults()[k])+' '+units[i]),carry[i])).join('')}${hr}${note('仅用于本次测算。不会带回聊天原文，也不会读取账户。保存计划前可修改。')}${main('import','使用所选条件继续')}${link('blank','不带入，我自己填')}`,'glow')
+}
+function fill(){
+ const field=(k,n,u,lo,hi)=>`<label class="between"><span>${n} <span class="tiny">${u}</span></span><input data-field="${k}" id="f${k}" aria-label="${n}" type="number" inputmode="numeric" min="${lo}" max="${hi}" step="1" placeholder="请填写" value="${d[k]??''}"></label>`
+ const imported=carry.some(Boolean)
+ return reply((imported?'已选的条件可以直接改。':'我们从头算。')+'每月能留多少钱给这笔教育金？')+
+ card(`${props.map((k,i)=>field(k,names[i],units[i],k==='base'?0:1,k==='years'?30:10000000)).join('')}${hr}${field('monthly','每月能存','元',0,100000)}<div class="flex">${[1500,2000,2500].map(n=>pill('budget'+n,money(n)+' 元',d.monthly===n)).join('')}</div>${note('试算只做加减，不假设投资收益。示例金额可改。')}${main('calculate','算算还差多少')}`,'glow')
+}
+function forecast(p){
+ let {total,diff,need,rate,extra}=math(p)
+ let base=Math.min(100,p.base*100/p.goal)
+ let projected=Math.min(100-base,p.monthly*p.years*1200/p.goal)
+ return `<div class="block compact"><div class="between"><span class="label">${p.years} 年后可准备</span>${tag('目标 '+money(p.goal)+' 元')}</div><div class="number">${money(total)} <span style="font-size:14px">元</span></div>
+ <div class="bar" role="img" aria-label="预计达到目标的 ${rate}%"><i style="width:${base}%"></i><i style="width:${projected}%"></i></div>
+ <div class="between tiny"><span><i style="color:#3669ff">●</i> 现有 ${money(p.base)}</span><span><i style="color:#99b2ef">●</i> 再存 ${money(p.monthly*12*p.years)}</span></div>
+ <div class="hint">${diff>0?`还差 <b>${money(diff)} 元</b>。期限不变，每月需再存 <b>${money(extra)} 元</b>。`:diff===0?'刚好达到目标。每月金额和期限可以继续调整。':`比目标多 <b>${money(-diff)} 元</b>。按这个期限，每月存 ${money(need)} 元即可达到目标。`}</div></div>`
+}
+function range(k,n,u,min,max,step){
+ return `<label class="field"><span class="between"><span>${n}</span><b class="accent" id="${k}Label">${money(d[k])} ${u}</b></span><input aria-label="${n}" type="range" min="${min}" max="${max}" step="${step}" value="${d[k]}" id="${k}Range" data-range="${k}"></label>`
+}
+function calc(){
+ return (question?msg(esc(question)):'')+
+ card(`<div class="between"><b>教育金试算</b>${link('conditions',ic('edit')+' 修改条件')}</div><div id="forecast">${forecast(d)}</div>${range('years','还有多久用钱','年',1,30,1)}${range('monthly','每月留出','元',0,Math.max(6000,d.monthly),1)}
+ <div class="flex">${pill('ten','改成 10 年')}${pill('exact','按目标反算')}${link('formula','怎么算？')}</div>
+ ${main('save',ic('pin')+(state.plan?'保存新版，更新首页':'保存计划，放到首页'))}<span class="tiny">只算本金，未考虑收益、通胀和费用。不会扣款。</span>`,'glow')
+}
+function plan(){
+ let p=state.plan
+ if(!p)return connect()
+ return card(`<div class="between"><b>孩子的教育金</b>${tag('已保存 · V'+state.versions.length)}</div>${forecast(p)}${note(`每月 ${money(p.monthly)} 元 · ${p.years} 年 · 只算本金`)}${pair(btn('edit','调整试算'),btn('versions','版本对比'))}`,'glow')+
+ card(`${row('watch','bell','按月检查进度',status()+' · '+(state.follow==='active'?state.freq:'由你决定提醒规则'))}${hr}${row('pin','pin',state.savedPin?'取消首页固定':'固定到首页','只改变首页展示，不删除计划')}`,'compact')+
+ hint('这是资金安排草稿。尚未设置定投、下单或转账。')+link('business','如果我想办理，下一步是什么？')
+}
+function setup(){
+ const p=state.plan||defaults()
+ return reply('每月核一次这笔钱。什么时候看、要不要提醒，都由你定。')+
+ card(`<div class="between"><b>${state.plan?'孩子的教育金':'教育金示例'}</b>${tag('每月 '+money(p.monthly)+' 元')}</div>
+ <div class="block compact"><span class="label">检查时间 · 北京时间 09:00</span><div class="flex">${['每月 5 日','每月 15 日','每月 25 日'].map((f,i)=>pill('freq'+i,f,freq===f)).join('')}</div></div>
+ ${check('only','只有少存时才提醒我',only)}${hr}
+ ${note('仅读取上一自然月的教育金入账合计。仅在且慢站内提示，可随时暂停或结束。数据不全时先等回执。')}
+ ${!state.plan?hint('继续将保存一份示例计划，用于本机演示。'):''}
+ ${main('start','同意，模拟开启跟进')}${link('tasks','暂不跟进')}`,'glow')
+}
+function simulate(){
+ return `<div class="block compact"><span class="label">模拟下月检查 · 切换同一期结果</span><div class="flex">${pill('full','足额',state.event==='full')}${pill('short','少存',state.event==='short')}${pill('late','数据延迟',state.event==='late')}</div></div>`
+}
+function monitor(){
+ let p=state.plan, active=state.follow==='active'
+ return card(`<div class="between"><b>教育金跟进</b>${tag(status())}</div><h3>${state.freq} · 09:00</h3>${note(`北京时间 · ${state.only?'仅少存时提醒':'每次核对后告知结果'}<br>核对上个自然月是否存够 ${money(p.monthly)} 元。`)}${active?simulate():hint('已停止检查与通知，保存的测算不受影响。')}${pair(btn(active?'pause':'resume',active?'暂停跟进':'恢复跟进'),btn('setup','改规则'))}${link('end','结束并撤销跟进许可')}`,'glow')+
+ card(`${row('activity','clock','工作记录','上次检查、授权和状态变化')}${hr}${row('plan','target','查看教育金计划','查看原始约定和版本')}`,'compact')
+}
+function event(){
+ let p=state.plan, late=state.event==='late', short=state.event==='short',miss=short?Math.min(p.monthly,500):0,actual=p.monthly-miss
+ let title=late?'先不提醒，等数据到齐':short?'上月比计划少存了 '+money(miss)+' 元':state.only?'这次按计划存够了，保持安静':'上月已按计划存够'
+ return card(`<div class="between"><b>教育金 · 上月检查</b>${tag(late?'待核实':short||!state.only?'模拟站内提醒':'仅留记录')}</div><h3>${title}</h3>
+ ${line('计划存入',money(p.monthly)+' 元')}${line('已确认入账',late?'暂未返回':money(actual)+' 元')}
+ ${late?hint('未知金额不会按 0 元计算。等到账单完整，再判断有没有落后。'):hint(short?'这只说明当月入账低于计划。先看看是否还有其他渠道的存入。':'已核对上月的入账合计。这个结果不会改变保存的预算。')}
+ ${simulate()}${late?main('full','模拟数据补齐并核对'):main('handled',short?'我已复查，先保留原计划':'查看完毕')}
+ ${short?btn('share','请顾问帮我看看'):''}${link('monitor','管理跟进')}`,'glow')
+}
+function tasks(){
+ const r={done:'已看懂',unread:'待阅读',read:'已读 · 待确认',hidden:'已收起'}[state.report]
+ return `<h2>我的事项</h2>`+note('可以换个话题，回来时从这里接着做。')+
+ card(`${row('report','chart','11 月月报',r)}${hr}${row(state.plan?'plan':'connect','target','孩子的教育金',state.plan?'已保存 V'+state.versions.length+' · '+money(state.plan.goal)+' 元':'带回千问的条件，继续试算')}${hr}${row('watch','bell','教育金跟进',status()+(state.follow==='active'?' · '+state.freq:''))}${hr}${row('handoff','user','顾问协助',state.passed?state.passed.status+' · '+state.passed.id:'按需转交问题')}`,'glow')+
+ card(row('activity','clock','查看工作记录','最近的操作和已确认的权限'),'compact')+note(saved?'本机演示 · 刷新后保留已保存的事项。未保存的试算不会写入档案。':'浏览器未允许存储，演示仅在本页有效。')
+}
+function memory(){
+ return '<h2>小顾记得的事</h2>'+note('这里可以查看来源、修改偏好、结束授权。')+
+ card(`<div class="between"><b>财富目标</b>${tag(state.plan?'本人确认':'未保存')}</div>${state.plan?`${line('教育金目标',money(state.plan.goal)+' 元')}${line('使用时间',state.plan.years+' 年后')}${line('每月预算',money(state.plan.monthly)+' 元')}${note('仅用于这份计划。不会作为风险测评结果。')}${pair(btn('edit','纠正条件'),btn('forget','删除目标'))}`:row('connect','target','添加教育金目标','只有确认保存才会记住')}`)+
+ card(`${check('brief','看月报时，先说结论',state.brief)}${note('影响下一次月报解读。可随时修改。')}${hr}${row('reportPrefs','bell','月报提醒',state.reportAlert?'开启':'关闭')}${hr}${row('watch','shield','教育金跟进权限',status())}${hr}${row('activity','clock','工作记录','查看最近做过的事')}`,'compact')
+}
+function summary(){
+ const p=state.plan
+ return ['我想确认教育金每月的预算是否合适。',p?`目标 ${money(p.goal)} 元，现有 ${money(p.base)} 元，${p.years} 年后使用，每月预算 ${money(p.monthly)} 元。`:'',state.follow==='active'?`约定${state.freq}核对上月入账。${({short:'上月低于计划。',full:'上月已按计划存入。',late:'上月入账数据待核实。',none:''})[state.event]}`:'']
+}
+function handoff(){
+ let lines=summary()
+ return reply('我可以把问题整理成一段话。你选好范围，再决定要不要交给顾问。')+
+ card(`<b>给且慢顾问的内容</b>${check('s0','本次问题 · 必选',true,true)}${hint(lines[0])}${check('s1','教育金金额和期限',share[1],!state.plan)}${state.plan?'':note('还没有保存计划，暂时没有可分享的金额。')}${check('s2','跟进时间及上月进度',share[2],state.follow!=='active')}${hr}${note('不包含其他目标、账户明细或完整聊天记录。')}${main('preview','先看看摘要')}${link('tasks','暂不交接')}`,'glow')
+}
+function preview(){
+ return card(`<div class="between"><b>请核对这段话</b>${tag('仅演示')}</div>${line('接收人','且慢顾问（模拟）')}${line('用途','讨论教育金安排')}${hint(summary().filter((l,i)=>l&&share[i]).join('<br>'))}${note('本次授权只包括上面这段文字。原型仅记录本地状态，不会发送给任何人。')}${main('submit','确认模拟交接')}${btn('revise','返回修改')}`,'glow')
+}
+function receipt(){
+ const q=state.passed,wait=q.status==='待接手',closed=q.status==='已解决'
+ return card(`<div class="between"><b>顾问协助 · ${q.id}</b>${tag(q.status)}</div>${note('模拟记录 · 未向外发送')}${hint(q.content.map(esc).join('<br>'))}${wait?`<h3>等待顾问接手</h3>${note('暂时没有回复，接手前可以撤回。')}${main('respond','模拟顾问回复')}${btn('withdraw','撤回本次交接')}`:`<b>顾问 · 模拟回复</b><p>先把每月必须支出的部分留出来，再看剩下的预算。方便一起确认一下，教育金的使用时间能否调整吗？</p>${closed?main('tasks','返回我的事项'):main('finish','已解决')}${btn(state.plan?'plan':'connect','回到教育金试算')}`}`,'glow')
+}
+
+
+const viewsets=[['home','report','why','resolved'],['connect','fill','calc','plan'],['setup','monitor','event','handled'],['share','preview','pending','answered']]
+const pages={home,report:()=>reports(),why:()=>reports(true),resolved,connect,fill,calc,plan,setup,monitor,event,handled:()=>card(`${tag(ic('check')+' 已复查')}<h2>本月已核对。</h2><p>这次检查已结束，计划保持不变。下次仍在${state.freq}上午 9 点核对。</p>${main('monitor','查看跟进规则')}${btn('share','和顾问聊聊预算')}`),tasks,memory,share:handoff,preview,pending:receipt,answered:receipt}
+const labels={home:'AI 小顾',report:'月报解读',why:'月报解读',resolved:'月报解读',connect:'接着千问聊',fill:'教育金条件',calc:'教育金试算',plan:'教育金计划',setup:'约定跟进',monitor:'跟进设置',event:'本月检查',handled:'本月检查',share:'联系顾问',preview:'分享范围',pending:'顾问协助',answered:'顾问协助',tasks:'事项',memory:'档案'}
+function toast(t){
+ clearTimeout(toastTimer);el('toast').textContent=t;el('toast').hidden=false
+ toastTimer=setTimeout(()=>el('toast').hidden=true,2500)
+}
+function closeSheet(){
+ overlay='';el('overlay').hidden=true;el('overlay').innerHTML=''
+ for(let id of ['nav','screen','composer','foot'])el(id).inert=false
+}
+function sheet(name,title,body){
+ overlay=name
+ el('overlay').innerHTML=`<div class="sheet" role="dialog" aria-modal="true" aria-label="${title}"><div class="between"><h3>${title}</h3>${icon('close','close','关闭')}</div><div class="block">${body}</div></div>`
+ for(let id of ['nav','screen','composer','foot'])el(id).inert=true
+ el('overlay').hidden=false
+ if(!holdStart)el('overlay').querySelector('button')?.focus({preventScroll:true})
+}
+function nav(){
+ el('nav').innerHTML=icon(['home','tasks','memory'].includes(view)?'services':'back',['home','tasks','memory'].includes(view)?'menu':'back',['home','tasks','memory'].includes(view)?'全部服务':'返回')+
+ btn('activity',`${orb(29)}<span><b>${labels[view]}</b><small>${demo?'自动演示中 · 可随时停止':cycleTitle()} ›</small></span>`,'identity')+
+ icon('activity','clock','工作记录和授权')
+ el('foot').innerHTML=[['home','star','小顾'],['tasks','folder','事项'],['memory','user','档案']].map(([v,k,l])=>btn(v,`${ic(k)}${l}`,(v===view||v==='tasks'&&['plan','monitor','event','pending','answered'].includes(view)||v==='home'&&!['plan','monitor','event','pending','answered','tasks','memory'].includes(view))?'on':'')).join('')
+ const show=['home','report','why','connect','calc','plan','event','answered'].includes(view)
+ el('composer').hidden=!show
+ el('composer').innerHTML=show?`<form id="ask" class="chatbox">${icon('services','add','选择服务')}<input id="prompt" autocomplete="off" maxlength="90" aria-label="输入模拟指令" placeholder="${['calc','plan'].includes(view)?'试试说「改成 10 年」':'问小顾，或长按话筒体验'}">${btn('voice',ic('mic'),'icon','aria-label="模拟语音输入" title="长按模拟语音，上滑切换对话" style="touch-action:none;user-select:none;-webkit-touch-callout:none"')}${icon('send','send','发送')}</form>`:''
+ if(show)el('composer').querySelectorAll('button').forEach(b=>b.type='button')
+}
+function demoCtl(){
+ el('play').innerHTML=ic(demo?'pause':'play')+`<span>${demo?'停止演示':'自动演示'}</span>`
+ el('play').setAttribute('aria-label',demo?'停止演示':'播放演示')
+ el('reset').innerHTML=ic('reset')+'<span>重置</span>'
+}
+function side(){
+ el('scenes').innerHTML=programs.map((s,i)=>btn('scene'+i,`<span class="idx">0${i+1}</span><span><strong>${s[0]}</strong><small>${s[2]}</small></span>${ic('right')}`,'scene'+(scene===i?' on':''),`aria-pressed="${scene===i}"`)).join('')
+ const [i,t,h,tip,a,l]=panelInfo[view],neutral=['tasks','memory'].includes(view)
+ let next=(view==='event'&&state.event==='late')?['full','模拟数据补齐']:view==='monitor'&&state.follow==='paused'?['resume','恢复跟进']:view==='home'&&state.report==='done'?['scene1','去算教育金']:view==='answered'&&state.passed.status==='已解决'?['tasks','回到我的事项']:[a,l]
+ el('side').innerHTML=`<div class="enter"><div class="kicker">${demo?'DEMO '+(ptr+1)+' / '+tour.length:neutral?'PRODUCT DESIGN':'场景 0'+(scene+1)+' / 04'}</div><h2>${t}</h2><p>${h}</p></div>
+ ${neutral?'':`<div class="flow">${programs[scene][3].map((label,j)=>`<div class="step ${j<i?'done':j===i?'active':''}">${label}<small>${j===i?'当前':j<i?'✓':''}</small></div>`).join('')}</div>`}
+ <div><div class="tip"><b>${ic('star')} 试一试</b>${tip}</div>${btn(next[0],next[1]+' '+ic('arrow'),'next')}</div>`
+ demoCtl()
+}
+function render(keep=false){
+ const current=el('screen').scrollTop
+ closeSheet();el('toast').hidden=true
+ if(!state.plan&&['monitor','event','handled','plan'].includes(view))view=view==='plan'?'connect':'setup'
+ if(['monitor','event','handled'].includes(view)&&['off','ended'].includes(state.follow))view='setup'
+ if(view==='event'&&(!['short','late','full'].includes(state.event)||state.follow!=='active'))view='monitor'
+ if(['pending','answered'].includes(view))view=!state.passed?'share':state.passed.status==='待接手'?'pending':'answered'
+ if(view==='preview'&&state.passed?.status==='待接手')view='pending'
+ const group=viewsets.findIndex(s=>s.includes(view))
+ if(group>=0)scene=group
+ nav()
+ el('screen').innerHTML=`<div class="block ${keep?'':'enter'}">${pages[view]()}<span class="notice" style="text-align:center">概念原型 · 示例数据 · 不会真实办理</span></div>`
+ el('screen').scrollTop=keep?current:0
+ side()
+}
+function go(v,replace=false){
+ if(!replace&&v!==view)hist.push(view)
+ if(['tasks','home','memory'].includes(v))hist=[]
+ view=v;render()
+}
+function changeScene(i){
+ hist=[]
+ if(i===0){go('home',true);return}
+ if(i===1){carry=[true,true,true];go(state.plan?'plan':'connect',true);return}
+ if(i===2){freq=state.freq;only=state.only;go(['active','paused'].includes(state.follow)?'monitor':'setup',true);return}
+ if(i===3){share=[true,false,false];go(state.passed?'pending':'share',true)}
+}
+function versionSheet(){
+ const html=state.versions.slice().reverse().map((p,i)=>`<div class="block compact">${line('V'+(state.versions.length-i)+(i?'':' · 当前'),money(p.goal)+' 元')}<p>已有 ${money(p.base)} 元，${p.years} 年内每月留 ${money(p.monthly)} 元。</p>${note('预计本金 '+money(math(p).total)+' 元 · '+(math(p).diff>0?'缺口 '+money(math(p).diff)+' 元':'目标可达'))}${i?link('load'+(state.versions.length-1-i),'基于此版试算'):''}${hr}</div>`).join('')
+ sheet('versions','版本对比',html+note('读取历史版本只会打开试算。确认保存才会生成新版本。'))
+}
+function activity(){
+ sheet('activity','小顾的工作记录',tag('本机模拟 · 近期操作')+ (state.log.length?state.log.map(l=>`<div class="flex">${ic('check')} <span>${esc(l)}</span></div>`).join(''):note('还没有操作记录。你可以先打开月报。'))+hr+`<b>权限与范围</b>${line('月报生成提醒',state.reportAlert?'开启':'关闭')}${line('教育金入账检查',status())}${line('资金操作','无权限')}${btn('memory','管理记忆与权限')}`)
+}
+function voice(mode='voice'){
+ let sample=(['calc','plan','fill','connect'].includes(view)||state.plan)?'把教育金改成 10 年':'这个月亏在哪儿？'
+ sheet(mode,mode==='talk'?'连续对话 · 语音示意':'语音转文字 · 示意',`<div class="waveform">${Array.from({length:26},(_,i)=>`<i style="height:${Math.round(13+48*Math.abs(Math.sin(i*.41))*Math.sin(i/26*3.14))}px;animation-delay:-${i*.035}s"></i>`).join('')}</div>
+ ${note('模拟识别，没有使用麦克风。')}${msg(sample)}${mode==='talk'?hint('你随时可以插话改条件。下方选一句，看看对应页面如何变化。')+btn('say10','“等等，改成 10 年。”')+btn('saymonth','“先帮我看月报。”'):main('transcript','把文字放入输入框')+btn('talk','切到连续对话')}${link('close','取消')}`)
+}
+const services=[['report','chart','账户诊断'],['connect','target','定制方案'],['plan','calendar','财务规划'],['watch','bell','定投专区'],['steady','shield','稳健理财'],['global','menu','全球配置'],['retire','clock','养老规划'],['compare','list','基金对比']]
+function serviceMenu(){
+ sheet('services','全部服务',`<div class="miniGrid">${services.map(([a,k,t])=>btn('svc-'+a,ic(k)+' '+t,'action')).join('')}</div>${hr}${row('share','user','联系顾问','整理问题，预览后再决定是否分享')}${note('本次可操作月报和教育金。其他入口展示服务的第一个问题。')}`)
+}
+function savePlan(p,auto=false){
+ if(state.plan&&JSON.stringify(state.plan)===JSON.stringify(p)){state.savedPin=true;persist();return}
+ if(state.follow==='active'||state.follow==='paused'){state.follow='ended';state.event='none';log('计划条件有变，旧跟进授权已结束')}
+ state.plan={...p};state.versions.push({...p});state.savedPin=true;state.consent=false
+ log((auto?'保存教育金示例':'保存教育金计划')+' V'+state.versions.length+' · 无资金操作');persist()
+}
+function checkPlan(){
+ for(const [k,n,min,max] of [['goal','目标金额',1,10000000],['base','已准备金额',0,10000000],['years','年限',1,30],['monthly','每月金额',0,100000]]){
+  if(d[k]===null||!Number.isInteger(d[k])||d[k]<min||d[k]>max){toast(n+'请填 '+min+' 到 '+money(max)+' 的整数');return false}
+ }
+ return true
+}
+function enterText(t){
+ if(!t)return sheet('help','可以这么问',btn('saymonth','这个月亏在哪儿？')+btn('say10','把教育金改成 10 年')+btn('tasks','你在帮我跟进什么？'))
+ if(/赎回|卖掉|下单|买入|购买|转账|扣款/.test(t))return action('business')
+ if(/顾问|真人|人工/.test(t))return action('share')
+ if(/暂停|先停|不要提醒|别提醒|取消/.test(t))return action(/月报/.test(t)?'reportPrefs':'watch')
+ if(/跟进|进度|事项/.test(t))return action('tasks')
+ if(/亏|原因|为什么/.test(t))return action('why')
+ if(/月报|盈利|账单|赚|账户/.test(t))return action('report')
+ const y=t.match(/(\d+)\s*年/),m=t.replace(/,/g,'').match(/每月\D{0,6}(\d+)/)
+ if((y||m)&&/\d+\.\d+|\d+(万|千)|\d+\s*年后用\d/.test(t))return toast('请用整数输入年限和每月金额，单位为元')
+ if(y||m||/教育金/.test(t)){
+  if(!state.plan&&view!=='calc'&&!y&&!m)return action('connect')
+  const prev={...d}
+  if(view!=='calc'&&view!=='fill')d={...(state.plan||defaults())}
+  if(y)d.years=Number(y[1])
+  if(m)d.monthly=Number(m[1])
+  if(!checkPlan()){d=prev;return}
+  question=t;go('calc');return
+ }
+ sheet('help','原型可识别的示例',note('这里只演示预设场景，未接入真实模型。')+btn('saymonth','这个月亏在哪儿？')+btn('say10','把教育金改成 10 年')+btn('watch','帮我跟进教育金')+btn('share','我想找顾问'))
+}
+
+
+function action(a){
+ if(a==='prototype'||a==='design'){
+  el('prototype').hidden=a==='design';el('design').hidden=a!=='design'
+  el('tab1').classList.toggle('on',a==='prototype');el('tab2').classList.toggle('on',a==='design')
+  window.scrollTo(0,0);return
+ }
+ if(/^scene\d$/.test(a)){action('prototype');changeScene(+a.slice(5));return}
+ if(a.startsWith('jump-')){action('prototype');action(a.slice(5));return}
+ if(a.startsWith('svc-')){
+  const id=a.slice(4)
+  if(id==='report'||id==='connect'||id==='plan')return action(state.plan&&id==='connect'?'plan':id)
+  const info={watch:['定投专区','每月准备投入多少？先看看固定存入一笔钱，对你的目标意味着什么。'],steady:['稳健理财','这笔钱最早什么时候可能会用？'],global:['全球配置','你想了解海外市场，还是梳理已有的地区分布？'],retire:['养老规划','你希望几岁退休，退休后每月需要多少钱？'],compare:['基金对比','你想比较哪两只基金？可以从费用和波动开始。']}[id]
+  return sheet('svc',info[0],reply(info[1])+note('此入口只展示需求澄清，完整体验请查看月报和教育金。')+btn('services','返回全部服务'))
+ }
+ if(/^budget\d+$/.test(a)){d.monthly=+a.slice(6);return render(true)}
+ if(/^freq\d$/.test(a)){freq=['每月 5 日','每月 15 日','每月 25 日'][+a.slice(4)];return render(true)}
+ if(/^load\d+$/.test(a)){d={...state.versions[+a.slice(4)]};question='';return go('calc')}
+ switch(a){
+ case 'close':return closeSheet()
+ case 'voiceDemo':go('home');return voice()
+ case 'demoCalc':d={...(state.plan||defaults())};question='';return go('calc')
+ case 'back':return go(hist.pop()||'home',true)
+ case 'handled':
+  if(state.event==='late')return toast('请先模拟数据补齐')
+  log('完成复查 · 保留教育金计划');persist();return go(a)
+ case 'home':case 'tasks':case 'memory':case 'resolved':case 'monitor':case 'plan':return go(a)
+ case 'activity':return activity()
+ case 'services':return serviceMenu()
+ case 'report':case 'why':
+  if(state.report==='unread'){state.report='read';log('已打开 11 月月报');persist()}
+  return go(a)
+ case 'source':return sheet(a,'数据怎么来的？',tag('虚构账单 · 人民币')+line('统计期','11 月 1 日至 30 日')+line('净转入','转入 5,000 − 转出 0')+line('投资盈亏','权益 −440 ＋ 固收 260')+hr+hint('102,000 ＋ 5,000 − 180 ＝ 106,820 元')+note('示例不含其他账户调整。折线只示意金额构成，非按比例绘制的净值走势。')+btn('close','知道了'))
+ case 'understood':
+  if(state.report==='done')return go('home')
+  state.report='done';log('已确认看懂 11 月月报');persist();hist=[];return go('resolved',true)
+ case 'dismiss':state.report='hidden';log('收起 11 月月报 · 不重复提醒');persist();render();return toast('已收起，仍可在事项里查看')
+ case 'reportPrefs':return sheet(a,'月报提醒',note('月报生成时在且慢站内提醒一次。关闭后仍可在事项里查看报告。')+line('以后收到提醒',state.reportAlert?'开启':'关闭')+main('toggleReport',state.reportAlert?'关闭后续提醒':'开启后续提醒')+link('close','保持原设置'))
+ case 'toggleReport':state.reportAlert=!state.reportAlert;log((state.reportAlert?'开启':'关闭')+'后续月报提醒');persist();return render(true)
+ case 'connect':carry=[true,true,true];return go('connect')
+ case 'blank':carry=[false,false,false]
+ case 'import':
+  d=defaults();props.forEach((k,i)=>{if(!carry[i])d[k]=null});d.monthly=null
+  if(carry.some(Boolean)){log('从千问带入 '+carry.filter(Boolean).length+' 项条件 · 仅本次试算');persist()}
+  question='';return go('fill')
+ case 'calculate':
+  if(d.monthly===null&&props.every(k=>d[k]!==null)){toast('请填写每月能存的金额，或点选示例');return}
+  if(!checkPlan())return
+  question='';return go('calc')
+ case 'conditions':carry=[false,false,false];return go('fill')
+ case 'edit':if(!state.plan)return go('connect');d={...state.plan};question='';return go('calc')
+ case 'ten':d.years=10;question='把期限改成 10 年';return render()
+ case 'exact':
+  if(math(d).need>100000)return toast('所需月存金额超出示例上限，请调整期限')
+  d.monthly=math(d).need;question='按目标反算，每月最少需要存多少？';return render()
+ case 'formula':return sheet(a,'只计算本金',line('现有',money(d.base)+' 元')+line('后续存入',money(d.monthly)+' 元 × '+d.years*12+' 个月')+line('合计',money(math(d).total)+' 元')+hint('目标减现有本金，再除以剩余月数，向上取整到元。每月最低需存 '+money(math(d).need)+' 元。')+note('不包含收益、费用及通胀，假设每月都能按照计划存入。')+btn('close','继续试算'))
+ case 'save':
+  if(!checkPlan())return
+  if(state.plan&&['paused','active'].includes(state.follow)&&JSON.stringify(d)!==JSON.stringify(state.plan))return sheet(a,'计划有变化',note('保存新版将结束旧规则，需重新确认后才会按新版检查。')+main('confirmSave','保存新版并结束旧跟进')+btn('close','暂不保存'))
+ case 'confirmSave':
+  savePlan(d);hist=[];go('plan',true);return toast(saved?'已保存到首页 · 没有扣款':'仅本次浏览有效')
+ case 'pin':state.savedPin=!state.savedPin;persist();render(true);return toast(state.savedPin?'已固定到首页':'首页已取消固定')
+ case 'versions':return versionSheet()
+ case 'business':return sheet(a,'由你本人办理',hint('小顾可以准备一份计划草稿，聊天确认不会产生交易。')+line('当前状态','未发起交易')+note('如果决定办理，请在且慢正式业务页核对产品、风险匹配、费用和金额，再本人确认。进度以业务系统回执为准。')+main('close','返回原型'))
+ case 'watch':return changeScene(2)
+ case 'setup':freq=state.freq;only=state.only;return go('setup')
+ case 'start':
+  if(!state.plan){d=defaults();savePlan(d,true)}
+  if(!state.plan.monthly)return toast('每月预算为 0，请先调整教育金计划')
+  state.freq=freq;state.only=only;state.follow='active';state.event='none';log('已确认跟进 · '+freq+' 09:00 · '+(only?'仅少存提醒':'每次核对提醒'));persist();hist=[];return go('monitor',true)
+ case 'short':case 'full':case 'late':
+  if(state.follow!=='active')return toast('请先恢复跟进')
+  state.event=a
+  log('模拟检查 · '+({short:'少于计划，生成提示',full:state.only?'足额，保持安静':'足额，生成提示',late:'数据待核实，不提醒'})[a])
+  persist();return go('event')
+ case 'pause':case 'resume':
+  state.follow=a==='pause'?'paused':'active';log(status()+' · 教育金');persist();render();return toast(status())
+ case 'end':return sheet(a,'结束这次跟进？',note('将停止后续的检查和提醒，结束入账检查权限。已保存的计划仍然保留。')+main('stop','结束跟进')+btn('close','保持不变'))
+ case 'stop':state.follow='ended';state.event='none';log('已结束跟进并撤销入账检查许可');persist();return go('tasks')
+ case 'forget':return sheet(a,'删除教育金目标？',note('删除本机保存的计划、历史版本和跟进规则。此前确认的顾问摘要单独保留。')+main('delete','确认删除')+btn('close','保留'))
+ case 'delete':state.plan=null;state.savedPin=false;state.versions=[];state.event='none';state.follow='off';d=defaults();hist=[];question='';log('删除教育金目标及对应规则');persist();return go('memory')
+ case 'share':case 'handoff':
+  if(state.passed&&state.passed.status!=='已解决')return go('pending')
+  if(a==='handoff'&&state.passed)return go('answered')
+  share=[true,false,false];return go('share')
+ case 'preview':share=[true,share[1]&&!!state.plan,share[2]&&state.follow==='active'];return go('preview')
+ case 'revise':return go('share',true)
+ case 'submit':
+  if(state.passed?.status==='待接手')return go('pending')
+  state.passed={id:'ED-'+(state.passed?Number(state.passed.id.slice(3))+1:1001),content:summary().filter((s,i)=>s&&share[i]),status:'待接手'}
+  log('模拟交接 · '+state.passed.id+' · 已选 '+state.passed.content.length+' 项');persist();hist=[];return go('pending',true)
+ case 'withdraw':
+  if(state.passed?.status!=='待接手')return
+  log('已撤回 · '+state.passed.id);state.passed=null;persist();return go('tasks')
+ case 'respond':
+  if(!state.passed)return
+  state.passed.status='顾问已回复';log(state.passed.id+' · 顾问已回复（模拟）');persist();return go('answered',true)
+ case 'finish':
+  if(!state.passed||state.passed.status==='已解决')return go('tasks')
+  state.passed.status='已解决';log(state.passed.id+' · 用户确认解决');persist();return go('tasks')
+ case 'voice':case 'talk':return voice(a)
+ case 'transcript':closeSheet();el('prompt').value=(['calc','plan','fill','connect'].includes(view)||state.plan)?'把教育金改成 10 年':'这个月亏在哪儿？';el('prompt').focus();return
+ case 'send':{
+  let t=el('prompt').value.trim();el('prompt').value='';return enterText(t)}
+ case 'say10':closeSheet();return enterText('把教育金改成 10 年')
+ case 'saymonth':closeSheet();return enterText('这个月亏在哪儿？')
+ case 'reset':return sheet(a,'重置概念原型？',note('本机演示数据，包括计划、跟进和交接记录都会清空。')+main('clear','确认重置')+btn('close','取消'))
+ case 'clear':
+  state=fresh();d=defaults();carry=[true,true,true];question='';freq=state.freq;only=true;share=[true,false,false];hist=[];persist();return go('home')
+ }
+}
+const tour=['home','report','why','understood','scene1','import','budget2000','calculate','ten','save','scene2','start','short','handled','share','preview','submit','respond','finish']
+function advance(){
+ if(!demo)return
+ if(ptr===tour.length-1){stopTour();toast('演示结束，已回到你的进度');return}
+ ptr++;action(tour[ptr])
+ timer=setTimeout(advance,ptr===6?1200:ptr===2||ptr===7||ptr===12?3500:2550)
+}
+function play(){
+ restore={state,d,view,hist:[...hist],scene,question,carry:[...carry],share:[...share],freq,only}
+ demo=true;ptr=-1;state=fresh();hist=[];d=defaults();carry=[true,true,true];share=[true,false,false];only=true;freq=state.freq;question='';advance()
+}
+function stopTour(){
+ if(!demo)return
+ demo=false;clearTimeout(timer)
+ ;({state,d,view,hist,scene,question,carry,share,freq,only}=restore)
+ render()
+}
+function init(){
+ el('waves').innerHTML=Array.from({length:46},(_,i)=>`<path d="M0 ${205+4*i} C310 ${95+i*2},490 ${515-i*4},750 ${265+i*3} S1110 ${20+i*5},1470 ${205-2*i}"/>`).join('')
+ el('design').innerHTML=blueprint()
+ el('lab').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-a]')
+  if(!b){if(e.target===el('overlay'))closeSheet();return}
+  let a=b.dataset.a
+  if(suppress&&a==='voice'){suppress=false;return}
+  if(demo){stopTour();if(!/^(scene\d|design|reset|prototype)$/.test(a)){toast('演示已停止，已恢复原进度');return}}
+  if(a==='play'){closeSheet();return play()}
+  action(a)
+  if(e.target.closest('.side')&&window.innerWidth<741)window.scrollTo(0,0)
+ })
+ el('lab').addEventListener('submit',e=>{if(e.target.id==='ask'){e.preventDefault();if(!demo)action('send')}})
+ el('lab').addEventListener('input',e=>{
+  if(demo)return
+  const b=e.target,id=b.id
+  if(b.dataset.range){
+   let k=b.dataset.range;d[k]=+b.value
+   el(k+'Label').textContent=money(d[k])+(k==='years'?' 年':' 元')
+   el('forecast').innerHTML=forecast(d)
+  }
+  if(b.dataset.field){d[b.dataset.field]=b.value===''?null:Number(b.value);if(b.dataset.field==='monthly')el('screen').querySelectorAll('[data-a^="budget"]').forEach(c=>c.classList.toggle('on',+c.dataset.a.slice(6)===d.monthly))}
+  if(id==='brief'){state.brief=b.checked;log('更新月报表达偏好');persist();toast('偏好已更新')}
+  if(id==='only')only=b.checked
+  if(/^carry\d$/.test(id))carry[+id.slice(-1)]=b.checked
+  if(/^s[12]$/.test(id))share[+id.slice(-1)]=b.checked
+ })
+ el('lab').addEventListener('pointerdown',e=>{
+  const mic=e.target.closest('[data-a="voice"]')
+  if(!mic||demo)return
+  holdStart=Date.now();holdY=e.clientY;swiped=false;suppress=false
+  if(mic.setPointerCapture)mic.setPointerCapture(e.pointerId)
+  holdTimer=setTimeout(()=>{if(holdStart)toast('模拟聆听中 · 松开转文字，上滑连续对话')},260)
+ })
+ document.addEventListener('pointermove',e=>{
+  if(!holdStart)return
+  let up=holdY-e.clientY>45
+  if(swiped!==up){swiped=up;toast(up?'松开切到连续对话':'松开转成文字')}
+ })
+ document.addEventListener('pointerup',()=>{
+  if(!holdStart)return
+  clearTimeout(holdTimer)
+  let held=Date.now()-holdStart>250;holdStart=0
+  if(held||swiped){
+   suppress=true;el('toast').hidden=true;action(swiped?'talk':'transcript')
+   setTimeout(()=>suppress=false,450)
+  }
+ })
+ document.addEventListener('pointercancel',()=>{holdStart=0;clearTimeout(holdTimer)})
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(demo)stopTour();else if(overlay)closeSheet()}})
+ render()
+}
+
+
+function blueprint(){
+ const modules=[
+ ['chat','连续对话与分聊','可以插话，事情分开记','用户看着月报说“先把教育金改成 10 年”。月报留在事项里，教育金单独试算。目标、预算和版本各自独立，避免把一笔钱的条件用到另一笔。','say10','试试一句话改期限'],
+ ['mic','实时语音','把没说完的话接住','短按看示例，长按松手转成可编辑的文字，上滑进入连续对话。金额与时间在确认前始终可改。原型用预设文案演示，不采集声音。','voiceDemo','体验语音交互'],
+ ['target','目标与交互成果','让答案变成常用工具','“够不够”适合用一张能拉动期限和预算的测算卡回答。保存后固定在首页，下一次能查看旧版、修改或取消固定。','demoCalc','打开测算卡'],
+ ['clock','后台任务与活动记录','每次打扰都要有理由','用户亲自选时间与条件。足额时只记一笔，少存时再提醒，数据未回则显示待核实。点小顾头像可查看依据、范围和停止入口。','watch','查看提醒设置'],
+ ['shield','可编辑记忆与权限','说错的条件可以纠正','财务目标、沟通偏好和服务授权各自管理。新预算不沿用旧规则，删除目标会结束跟进。风险测评、账户余额以正式系统为准。','memory','打开我的档案'],
+ ['user','选择性分享与协作','让真人接得上话','交接先选字段，再看摘要。顾问尚未受理时可以撤回。已接手和已解决分开记录，用户不用重新说一遍。','share','试试顾问接力']
+ ]
+ const refs=[
+ ['盈米 · 小顾 3.0 的公开能力','https://yingmi-inc.com/archives/847'],
+ ['Muse · 产品设计原文','https://muse.ai/blog/how-we-designed-muse'],
+ ['Meta · 主聊与分聊','https://www.meta.com/help/superintelligence/1331373868832401/'],
+ ['Meta · 定时任务','https://www.meta.com/help/superintelligence/1484325780075655/'],
+ ['Meta · 数据与记忆','https://www.meta.com/help/superintelligence/2225571704857152/'],
+ ['Meta · 语音交互','https://about.fb.com/news/2026/11/introducing-muse-ai-voice-expressive-avatars/'],
+ ['Meta · Spaces','https://about.fb.com/news/2026/11/introducing-spaces-customize-muse-app/'],
+ ['Meta · Muse Network','https://about.fb.com/news/2026/12/muse-network-connect-your-muses-and-get-more-done-together/'],
+ ['Muse · 操作权限','https://muse.ai/blog/security-and-safety-for-ai-agents-our-approach-with-muse']
+ ]
+ const grid=(a,b,c,data)=>`<div class="spec first"><span>${a}</span><span>${b}</span><span>${c}</span></div>`+data.map(([x,y,z])=>`<div class="spec"><b>${x}</b><span data-label="${b}">${y}</span><span data-label="${c}">${z}</span></div>`).join('')
+ return `<div class="kicker">Product thesis　/　概念提案</div>
+ <h1>用户离开对话后，<br><em>小顾还记得哪件事？</em></h1>
+ <p class="lead">小顾 3.0 已公开展示长期记忆、定时执行与复杂任务编排。建议 4.0 把这些能力交到用户手里。每件事都有一张可以回来看的卡，写清用过什么信息、下一步由谁做、什么时候能停。</p>
+ <div class="legend">${[['chat','说清目标','“孩子 8 年后要用 30 万。”'],['edit','一起算','现有 6 万，每月存 2,000 元，按本金还差 4.8 万。'],['pin','留下计划','期限改成 10 年，刚好够。保存后可再改。'],['bell','约好再看','每月核对，只在少存时提示。可暂停、可结束。']].map(([k,t,s])=>`<div>${ic(k)}<strong>${t}</strong><p>${s}</p></div>`).join('')}</div>
+ <div class="demoCtrl">${btn('jump-demoCalc','直接试算 '+ic('arrow'),'play')}${btn('jump-home','返回小顾首页','reset')}</div>
+ <section><div class="kicker">01 / Interaction</div><h2>从 Meta Muse 借鉴的六个交互</h2>
+ <p>Muse 把持续对话、任务、记忆和可交互成果放在一处。放到财富管理场景，最需要补充的是金额依据、授权范围、执行状态和人工接力。下面是建议的小顾实现，均为概念演示。</p>
+ <div class="modules">${modules.map(([k,ref,t,s,a,l])=>`<article class="module"><div class="cap">${ic(k)}</div><b>Muse · ${ref}</b><div><h3>${t}</h3><p>${s}</p></div>${link('jump-'+a,l+' '+ic('arrow'))}</article>`).join('')}</div></section>
+ <section><div class="kicker">02 / Navigation</div><h2>三个常驻入口，分别回答三个问题</h2>
+ ${grid('入口','用户需要什么','页面如何响应',[
+ ['小顾','现在最值得看什么？','优先展示有变化、需决定的一件事。关闭后本期不再重复。账户诊断等八项工具收进左上角“全部服务”。'],
+ ['事项','上次聊的事怎么样了？','月报、目标、跟进和顾问协助分开记录。未完成的事情显示谁在等谁，已完成的事情保留结果。'],
+ ['档案','你凭什么这样判断？','显示由用户确认的条件和适用范围。偏好可以改，提醒可以停，删除计划同时撤销依赖它的检查。']
+ ])}<p class="note">跨端示例只演示条件交接。正式方案应验证登录身份和授权，交接凭证一次有效。条件过期或来自不同账户时，回到空白输入。外部渠道不展示完整资产。</p></section>
+ <section><div class="kicker">03 / Service logic</div><h2>什么时候算办完？</h2>
+ ${grid('事项','什么可以被记为结果','哪些情况还要继续等',[
+ ['看懂账单','客户明确确认已看懂，并可回看计算依据。','仅打开月报、划走提醒或转给顾问，均保持原来状态。'],
+ ['制定计划','保存带版本的测算条件和结果，回到首页可再次打开。','保存草稿不生成扣款。需要真实办理时进入正式业务页，并单独查询订单回执。'],
+ ['按约跟进','在授权有效期内完成一次核对，记录结果。只有用户完成复查才记为一次复查完成。','数据超时先挂起，补齐后再判断。按目标、版本和月份去重。过期的旧规则不得触发。'],
+ ['请顾问协助','保留同一事项编号。顾问回复后由客户确认是否解决。','交接、接手、回复分别记录。已分享的摘要不会因删除目标而自动撤回。']
+ ])}</section>
+ <section><div class="kicker">04 / Delivery</div><h2>先验证用户愿不愿意回来</h2>
+ <p>第一轮只上线月报拆解和一次自选复查。对照组保留同样的解读内容，实验组增加可回访的事项和提醒设置。按账户随机分组，首次打开时入组，两个组使用相同观察窗。</p>
+ <div class="modules">
+ <article class="module"><b>第一步 · 解释与复查</b><h3>7 天有效复查率</h3><p>分母是已满 7 天观察窗的入组账户。分子是次日至第 7 天再次打开同一期月报并明确完成复查的账户。按人去重，同日反复点击不计。</p></article>
+ <article class="module"><b>第二步 · 承接与试算</b><h3>能否少问一次</h3><p>在获得跨端授权的人群里，对比重复填写率、完成首份试算的时间、保存后再次修改的比例。把拒绝授权和中途退出分别记录。</p></article>
+ <article class="module"><b>第三步 · 持续跟进</b><h3>是否真的解决</h3><p>按月去重统计已确认解决或取得对应正式回执的客户。同步看首问解决率、误提醒、关闭提醒和人工重复询问。若复查增加却更难一次解决，先修改流程。</p></article>
+ </div></section>
+ <section><div class="kicker">05 / Boundaries</div><h2>把关键决定留给人和正式系统</h2>
+ ${grid('职责','允许做的事','实施检查',[
+ ['语言模型','识别意图、提取候选条件、解释已核验结果。','金额计算交给固定公式。条件冲突先问用户，不把推断写成已确认事实。'],
+ ['业务服务','查授权、核数据、保存版本、维护任务和回执。','请求需要主体、事项编号、规则版本与有效期。撤销时停止排队中的旧任务。'],
+ ['界面与用户','试算、预览、选择范围、确认或取消。','关键动作使用明确的确认控件。模型无法替用户勾选授权、确认交易或宣称到账。']
+ ])}
+ <p class="note">原型只在本机模拟操作。月报、千问衔接、入账检查和顾问回复均为预设情境。语音仅展示交互，文字输入支持少量指令。无联网推理、真实推送、真实账户或交易。自动演示结束会恢复原进度。</p></section>
+ <section><div class="kicker">06 / Sources</div><h2>参考原文</h2>
+ <div class="refs">${refs.map(([n,u])=>`<a target="_blank" rel="noopener noreferrer" href="${u}">${n} ↗</a>`).join('')}</div>
+ <p class="note">小顾 3.0 的描述依据盈米公开资料。4.0 是独立的产品设计提案，场景、界面、数值与验收方法仅用于讨论。</p></section>`
+}
+
+init()
+
+})();
+</script>
+</body></html>
