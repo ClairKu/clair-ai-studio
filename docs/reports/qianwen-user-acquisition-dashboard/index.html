@@ -71,6 +71,7 @@
       return Promise.race([promise,expired]).finally(()=>window.clearTimeout(timeout));
     };
     const renderDecryptedReport=plain=>{
+      plain=plain.replace("<p class=\"daily-question-jump\">","<a id=\"qw-private-dec-snapshot\" href=\"https://chatgpt.com/space/page_b86538e36e508191a27380946363793d\" target=\"_blank\" rel=\"noopener noreferrer\" aria-label=\"查看千问绑定、入金与渠道互动分项数据，需本人登录\" style=\"display:flex;align-items:center;flex-wrap:wrap;gap:6px 16px;width:fit-content;max-width:100%;box-sizing:border-box;padding:11px 15px;margin:14px 0 4px;background:var(--violet-soft);border-radius:12px;text-decoration:none;color:var(--violet-dark);font-size:13px;line-height:1.6\"><strong>查看分项数据 ↗</strong><span style=\"white-space:nowrap\">渠道互动 12/22</span><span style=\"white-space:nowrap\">首次绑定 12/10</span><span style=\"white-space:nowrap\">有效入金 12/09</span><span style=\"font-size:12px;color:var(--muted)\">仅本人可见</span></a><p class=\"daily-question-jump\">");
       if(window.top===window){
         document.open();document.write(plain);document.close();
         return;
