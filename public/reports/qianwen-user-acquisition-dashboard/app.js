@@ -124,11 +124,11 @@ const BEHAVIOR_METRICS = {
     description: "绑定后出现顶层账户转出流水或非撤单赎回记录",
   },
   xiaogu_used_after_binding: {
-    label: "绑定后有效使用AI小顾",
-    description: "绑定后至少一次有效提问",
+    label: "绑定后关联小顾会话",
+    description: "绑定后至少关联一个千问小顾会话，实际提问人数见下方明细",
   },
   account_opened_after_binding: {
-    label: "绑定后开立资金账户",
+    label: "绑定后首次风测（开户估算）",
     description: "首次风险测评发生在绑定后；开户须先测评，故以此作为开户时间的代理口径",
   },
   risk_assessed_after_binding: {
@@ -746,7 +746,17 @@ function validateData(data) {
     || runningBound !== metrics.bound_accounts
   ) throw new Error("趋势总数与关键数据不一致");
   validateAudienceData(data);
-  validateQuestionInsights(data);
+  const archive = meta.question_archive;
+  if (archive) {
+    const row = data.daily.find(v => v.date === archive.as_of?.slice(0,10));
+    if (!row || !parseTime(archive.as_of) || parseTime(archive.as_of) >= parseTime(meta.data_cutoff)
+      || !isWholeCount(archive.bound_users) || archive.bound_users > row.cumulative_new_accounts
+      || archive.bound_users < row.cumulative_new_accounts - row.new_accounts_today) throw new Error("历史提问与当日绑定基数不匹配");
+    validateQuestionInsights({ ...data, meta: { ...meta, data_cutoff: archive.as_of },
+      metrics: { ...metrics, new_accounts: archive.bound_users } });
+  } else {
+    validateQuestionInsights(data);
+  }
   return data;
 }
 
@@ -856,6 +866,57 @@ function formatClock(value) {
 }
 
 // 标题下的小字：合作方式 + 绑定构成 + 关键转化 + 资金结果；全部取自当前数据快照，不随下方时间范围联动
+function renderRecentQuestions(data) {
+  const region = $("#recent-questions");
+  const info = data.recent_interaction;
+  if (!region || !info) return;
+  const { daily, labels, stats, depth, channel, matched, as_of } = info;
+  const n = x => number.format(x);
+  const pct = (x,y) => (x * 100 / y).toFixed(1) + "%";
+  const change = (x, y) => (x > y ? "+" : "") + ((x / y - 1) * 100).toFixed(1) + "%";
+  const range = daily[0][0] + " – " + daily.at(-1)[0];
+  const [all, thisMonth, prevMonth, week, prevWeek] = channel;
+  const [combined, newer, older] = matched;
+  const total = daily.reduce((s,v)=>s+v[1],0);
+  const top = Math.max(...daily.map(row=>row[1]));
+  const table = (headers, rows) => `<div class="qw-scroll" tabindex="0"><table><thead><tr>${headers.map(h=>`<th scope="col">${escapeHtml(h)}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((v,i)=>i ? `<td>${typeof v === "number" ? n(v) : escapeHtml(v)}</td>` : `<th scope="row">${escapeHtml(v)}</th>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+  const card = (name, value, note)=>`<div><span>${name}</span><strong>${n(value)}</strong><small>${note}</small></div>`;
+  const topicRows=stats.map((v,i)=>[labels[i],...v]).sort((a,b)=>b[3]-a[3]);
+  const tags = topicRows.filter(r=>r[0]!=="其他表达").slice(0,3).map(r=>escapeHtml(r[0])+" "+n(r[3])+" 条").join("、");
+  const dayCut = formatDay(as_of);
+  region.innerHTML = `
+    <p class="eyebrow">CHANNEL ACTIVITY · 截至 ${dayCut}</p>
+    <h2>千问提问人数与频次</h2>
+    <p class="qw-copy">本月前 ${Number(as_of.slice(-2))} 天，渠道提问人数环比同期 ${change(thisMonth[0],prevMonth[0])}，人均提问从 ${(prevMonth[1]/prevMonth[0]).toFixed(1)} 条变为 ${(thisMonth[1]/thisMonth[0]).toFixed(1)} 条。近 7 天有 ${n(week[0])} 人提问 ${n(week[1])} 条，分别较前 7 天变化 ${change(week[0],prevWeek[0])} 和 ${change(week[1],prevWeek[1])}。</p>
+    <div class="qw-grid">${card("渠道累计提问人数",all[0],"全渠道用户去重") + card("渠道累计消息",all[1],"只统计用户发言") + card("本月提问人数",thisMonth[0],"首次提问 "+n(thisMonth[2])+" 人 · 跨日 "+n(thisMonth[3])+" 人") + card("本月提问条数",thisMonth[1],"较上月同期 "+change(thisMonth[1],prevMonth[1]))}</div>
+    <details><summary>渠道互动同期对比</summary>${table(["时段","提问人数","提问条数","首提人数","跨日人数"],[["本月截至 "+dayCut,...thisMonth],["上月同期",...prevMonth],["近 7 天",...week,"—","—"],["前 7 天",...prevWeek,"—","—"]])}</details>
+    <h3>绑定后的有效提问</h3>
+    <p class="qw-note">上方按千问渠道统计。下方仅计入能匹配到绑定账户、且在绑定后发送的非空消息。两组数据有重叠，不能相加。</p>
+    ${table(["用户","已绑定","提问人数","提问率","消息条数","会话数","跨日人数"],matched.map(([base,u,v,s,m],i)=>[["全部","新注册","已有账户"][i],base,u,pct(u,base),v,s,m]))}
+    <div class="qw-legend"><b>${escapeHtml(range)} · ${n(total)} 条</b><span>新注册</span><span>已有账户</span></div>
+    <div class="qw-bars" role="group" aria-label="近30天绑定后提问量，选择日期查看明细">${daily.map(([date,q,u,qn,un],i)=>{
+      const desc = escapeHtml(`${date}　${n(u)} 人提问 ${n(q)} 条 · 新注册 ${n(un)} 人 / ${n(qn)} 条 · 已有账户 ${n(u-un)} 人 / ${n(q-qn)} 条`);
+      return `<button type="button" title="${desc}" aria-label="${desc}" aria-pressed="${i===daily.length-1}"><i style="height:${100*q/top}%"><b style="height:${100*qn/q}%"></b></i></button>`;
+    }).join("")}</div>
+    <div class="qw-labels">${[0,7,14,21,29].map(i=>`<span>${escapeHtml(daily[i][0])}</span>`).join("")}</div>
+    <output class="qw-day" aria-live="polite"></output>
+    <p class="qw-copy">近 30 天，新注册用户的明确需求主要集中在${tags}。累计有 ${n(newer[4])} 位新注册用户在不同日期提问，占新注册提问用户的 ${pct(newer[4],newer[1])}。</p>
+    <details><summary>新注册用户的提问主题</summary><p class="qw-note">按关键词识别主要意图，每条消息仅归入一类。首问取每人绑定后的第一条有效提问。</p>${table(["主题","累计条数","首问人数","近30天条数"],topicRows)}</details>
+    <details><summary>累计提问深度与近 30 天每日明细</summary>${table(["人群","1 条","2–5 条","6–10 条","超过 10 条"],[["新注册",...depth[0]],["已有账户",...depth[1]]])}${table(["日期","总条数","总人数","新户条数","新户人数","老户条数","老户人数"],[...daily].reverse().map(([dt,q,u,qn,un])=>[dt,q,u,qn,un,q-qn,u-un]))}</details>
+    <p class="qw-note">以下为 ${formatCutoff(data.question_insights.as_of)} 的新用户专题和脱敏原话，按当时数据保留。历史数据可能回补。</p>`;
+  const buttons = [...region.querySelectorAll(".qw-bars button")];
+  function showDay(button) {
+    buttons.forEach(el=>el.setAttribute("aria-pressed",String(el===button)));
+    region.querySelector(".qw-day").textContent = button.title;
+  }
+  buttons.forEach(btn=>["focus","click","pointerenter"].forEach(evt=>btn.addEventListener(evt,()=>showDay(btn))));
+  if (buttons.length) showDay(buttons.at(-1));
+  region.hidden = false;
+  const link = $("#qw-recent-link");
+  if (link) link.hidden = false;
+}
+
+
 function renderHeroLead() {
   const node = $("#hero-lead");
   if (!node || !currentData) return;
@@ -863,6 +924,21 @@ function renderHeroLead() {
   const all = segment("all");
   const firstInvestors = segment("first_inv");
   const newInvestors = segment("new_inv");
+  if (currentData.recent_interaction && !bindingReceipt) {
+    const m = currentData.metrics;
+    const rates = currentData.behavior.cohorts.all.metrics;
+    const repeat = rates.find(row => row.id === "repeat_investment_after_binding");
+    const amount = x => x.toLocaleString("zh-CN",{minimumFractionDigits:2,maximumFractionDigits:2}) + " 万元";
+    node.textContent = "截至 " + formatCutoff(currentData.meta.data_cutoff) + "，千问带来 " + number.format(m.bound_accounts)
+      + " 位绑定用户，其中新注册 " + number.format(m.new_accounts) + " 人，已有账户 " + number.format(m.existing_accounts)
+      + " 人。绑定后 " + number.format(all.inflow_accounts) + " 人入金 " + amount(all.inflow_amount_wan)
+      + "，占绑定人数的 " + (100 * all.inflow_accounts / m.bound_accounts).toFixed(2) + "%。绑定时零资产的新投用户 "
+      + number.format(newInvestors.population_accounts) + " 人，入金 " + amount(newInvestors.inflow_amount_wan)
+      + "，其中 " + number.format(firstInvestors.population_accounts) + " 人首次入金。"
+      + (repeat ? "绑定后入金至少两笔的有 " + number.format(repeat.reached_accounts) + " 人。" : "")
+      + "持仓与提问统计截至 " + formatDay(currentData.recent_interaction.as_of) + "。";
+    return;
+  }
   const sentences = ["盈米基金与 AI 流量入口平台千问合作，以 A2A 模式接入且慢 AI 小顾 Agent"];
   const metrics = bindingReceipt || currentData.metrics;
   const bindingDate = bindingReceipt ? "截至 " + formatCutoff(bindingReceipt.as_of) : "上线以来";
@@ -983,8 +1059,8 @@ function renderSegmentPanel() {
   set("#seg-card", number.format(item.card_bound_accounts));
   set("#seg-card-share", formatShare(item.card_bound_accounts, population));
   set("#seg-card-note", item.opened_after_binding_accounts
-    ? `${people(item.opened_after_binding_accounts)}为绑定后新开户`
-    : "绑定后无新开户");
+    ? `${people(item.opened_after_binding_accounts)}绑定后首次风测（估算开户）`
+    : "绑定后无首次风测");
 
   // 已风险测评：小字给绑定后新做风测的人数
   set("#seg-risk", number.format(item.risk_assessed_accounts));
@@ -1474,6 +1550,7 @@ const amount1 = new Intl.NumberFormat("zh-CN", { minimumFractionDigits: 1, maxim
 function formatAmount(wan) {
   if (!Number.isFinite(wan)) return "—";
   if (wan === 0) return "0 万元";
+  if (currentData?.recent_interaction) return wan >= 10000 ? (wan / 10000).toFixed(2) + " 亿元" : wan.toLocaleString("zh-CN", {minimumFractionDigits:2,maximumFractionDigits:2}) + " 万元";
   if (wan >= 10000) return `${amount1.format(wan / 10000)} 亿元`;
   if (wan >= 1000) return `${amount0.format(wan)} 万元`;
   return `${amount1.format(wan)} 万元`;
@@ -1926,7 +2003,7 @@ function renderQuestionTime() {
   const grain = viewState.questionTimeGrain;
   const metric = viewState.questionCrossMetric;
   const observedFrom = currentData.question_insights.research.journey.observed_from;
-  const rows = questionTimeRows(group, grain, LAUNCH_DAY, currentData.meta.data_cutoff.slice(0, 10), observedFrom);
+  const rows = questionTimeRows(group, grain, LAUNCH_DAY, currentData.question_insights.as_of.slice(0, 10), observedFrom);
   const unit = metric === "questions" ? "条" : "人";
   const max = Math.max(...rows.map((item) => item[metric]), 1);
   const peak = [...rows].sort((a, b) => b[metric] - a[metric])[0];
@@ -2194,7 +2271,7 @@ async function loadQuestionCorpus() {
   resetIdleTimeout();
   const totalTimeout = window.setTimeout(() => controller.abort(), 180000);
   try {
-    const response = await fetch(`${QUESTION_CORPUS_URL}?v=${encodeURIComponent(currentData.meta.data_cutoff)}`, { signal: controller.signal });
+    const response = await fetch(`${QUESTION_CORPUS_URL}?v=${encodeURIComponent(currentData.question_insights.as_of)}`, { signal: controller.signal });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const totalBytes = Number(response.headers.get("Content-Length"));
     resetIdleTimeout();
@@ -2348,6 +2425,13 @@ function render(data) {
   document.documentElement.dataset.dataMode = "published";
   renderHeroLead();
   renderView();
+  if (currentData.meta.question_archive) {
+    const stamp = formatCutoff(currentData.question_insights.as_of);
+    $("#question-title").textContent = "新用户提问专题 · " + stamp + " 存档";
+    $("#daily-question-title").textContent = "每日提问原话 · " + stamp + " 存档";
+    $("#qw-daily-link").textContent = "每日原话 · " + formatDay(currentData.question_insights.as_of.slice(0,10)) + " 存档";
+  }
+  renderRecentQuestions(currentData);
   // BEGIN USER-AUTHORIZED DAILY QUESTIONS INIT
   startDailyQuestions();
   // END USER-AUTHORIZED DAILY QUESTIONS INIT
@@ -2742,7 +2826,7 @@ function startDailyQuestions() {
   const config = window.QIANWEN_DAILY_QUESTIONS;
   if (!config) {$("#daily-question-count").textContent = "请从看板正式入口查看每日提问。";return;}
   const index = config.index;
-  if (index?.schema_version !== "qianwen-daily-questions-index-v1" || index.cutoff !== currentData.meta.data_cutoff.replace("T", " ").slice(0, 19) || !Array.isArray(index.days) || !index.days.some(x => x.date === index.latest_date && x.questions > 0)) {
+  if (index?.schema_version !== "qianwen-daily-questions-index-v1" || index.cutoff !== currentData.question_insights.as_of.replace("T", " ").slice(0, 19) || !Array.isArray(index.days) || !index.days.some(x => x.date === index.latest_date && x.questions > 0)) {
     $("#daily-question-count").textContent = "每日提问与当前数据版本不一致，请重新打开看板。";return;
   }
   dailyQuestionIndex = index;

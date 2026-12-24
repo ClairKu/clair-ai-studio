@@ -8,6 +8,39 @@
   <meta name="robots" content="noindex,nofollow" />
   <title>千问 · 且慢AI小顾｜用户引流成效看板</title>
   <link rel="stylesheet" href="./styles.css" />
+<style>
+#recent-questions[hidden],#qw-recent-link[hidden]{display:none}
+#recent-questions{font-variant-numeric:tabular-nums;color:var(--ink);margin-top:32px;min-width:0}
+#recent-questions h2{font-size:clamp(22px,2.4vw,32px);margin:10px 0}
+#recent-questions h3{font-size:21px;margin:26px 0 8px}
+#recent-questions .qw-copy{font-size:15px;line-height:1.85;color:var(--ink-soft);margin:10px 0 16px}
+#recent-questions .qw-note{color:var(--muted);font-size:13px;line-height:1.7;margin:12px 0}
+.qw-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}
+.qw-grid>div{background:#f6f5fd;border-radius:14px;padding:17px;color:var(--ink);line-height:1.55}
+.qw-grid span,.qw-grid small{display:block;font-size:13px;color:#565e77}
+.qw-grid strong{font-size:clamp(24px,2.6vw,36px);letter-spacing:-.04em;display:block}
+.qw-grid>div:nth-child(n+3){background:#eef8f6}
+#recent-questions details{border-top:1px solid var(--line);padding:10px 0}
+#recent-questions summary{cursor:pointer;color:var(--violet-dark,#5840b4);font-size:14px;font-weight:650;line-height:1.8}
+#recent-questions .qw-scroll{overflow:auto;max-height:366px;margin:12px 0}
+#recent-questions table{width:100%;min-width:550px;border-collapse:collapse;font-size:14px;table-layout:auto;white-space:nowrap}
+#recent-questions :is(th,td){text-align:right;padding:11px 8px;border-bottom:1px solid var(--line);background:white;color:var(--ink);height:auto}
+#recent-questions th:first-child{text-align:left}
+#recent-questions thead th{background:var(--paper);font-size:13px;position:sticky;top:0;z-index:1}
+.qw-legend,.qw-labels{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted);justify-content:space-between}
+.qw-legend{margin:24px 0 12px;align-items:center}
+.qw-legend b{margin-right:auto;font-size:14px;color:var(--ink)}
+.qw-legend span:before{content:"";display:inline-block;background:var(--violet);width:9px;height:9px;border-radius:3px;margin-right:5px}
+.qw-legend span:last-child:before,.qw-bars i{background:#35af9d}
+.qw-bars{display:grid;grid-template-columns:repeat(30,minmax(0,1fr));height:148px;border-bottom:1px solid var(--line);background:linear-gradient(#e7e9f3 1px,transparent 1px) 0 0/100% 33.33%}
+.qw-bars button{display:flex;align-items:end;background:transparent;border:0;padding:0 9%;min-width:0;cursor:pointer;opacity:.78}
+.qw-bars i{border-radius:5px 5px 0 0;width:100%;display:flex;align-items:end;overflow:hidden}
+.qw-bars b{background:var(--violet);display:block;width:100%}
+.qw-bars button[aria-pressed=true]{background:#eae5ff;opacity:1}
+.qw-labels{padding-top:8px}
+.qw-day{display:block;background:var(--paper);padding:12px;margin:14px 0;font-size:14px;line-height:1.6;border-radius:9px}
+@media(max-width:760px){.qw-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.qw-grid>div{padding:12px}.qw-grid small{font-size:11px}.qw-bars button{padding:0 1px}.qw-legend b{width:100%}.qw-legend{justify-content:flex-start}}
+</style>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -23,7 +56,7 @@
         <h1 id="hero-title">千问·且慢AI小顾<br /><span>用户引流成效看板</span></h1>
         <p class="hero-lead"><span id="hero-lead">正在读取最新数据。</span><a class="lead-link" href="../qianwen-first-investor-cases-2026-09-17/" title="打开千问用户转化分析（个例）">用户转化分析<i aria-hidden="true">›</i></a></p>
         <!-- BEGIN USER-AUTHORIZED DAILY QUESTIONS SHORTCUT -->
-        <a id="qw-private-dec-snapshot" href="https://chatgpt.com/space/page_b86538e36e508191a27380946363793d" target="_blank" rel="noopener noreferrer" aria-label="查看千问绑定、入金与渠道互动分项数据，需本人登录" style="display:flex;align-items:center;flex-wrap:wrap;gap:6px 16px;width:fit-content;max-width:100%;box-sizing:border-box;padding:11px 15px;margin:14px 0 4px;background:var(--violet-soft);border-radius:12px;text-decoration:none;color:var(--violet-dark);font-size:13px;line-height:1.6"><strong>查看分项数据 ↗</strong><span style="white-space:nowrap">渠道互动 12/22</span><span style="white-space:nowrap">首次绑定 12/10</span><span style="white-space:nowrap">有效入金 12/09</span><span style="font-size:12px;color:var(--muted)">仅本人可见</span></a><p class="daily-question-jump"><a href="#daily-questions">每日提问</a></p>
+        <a id="qw-private-dec-snapshot" href="https://chatgpt.com/space/page_b86538e36e508191a27380946363793d" target="_blank" rel="noopener noreferrer" aria-label="查看千问绑定、入金与渠道互动分项数据，需本人登录" style="display:flex;align-items:center;flex-wrap:wrap;gap:6px 16px;width:fit-content;max-width:100%;box-sizing:border-box;padding:11px 15px;margin:14px 0 4px;background:var(--violet-soft);border-radius:12px;text-decoration:none;color:var(--violet-dark);font-size:13px;line-height:1.6"><strong>查看渠道、绑定与入金对比 ↗</strong><span style="font-size:12px;color:var(--muted)">仅本人可见</span></a><p class="daily-question-jump"><a id="qw-recent-link" href="#recent-questions" hidden style="margin-right:16px">近 30 天提问</a><a id="qw-daily-link" href="#daily-questions">每日提问</a></p>
         <!-- END USER-AUTHORIZED DAILY QUESTIONS SHORTCUT -->
       </div>
 
@@ -283,6 +316,7 @@
       <output class="sr-only" id="audience-announcement" aria-live="polite"></output>
     </section>
 
+    <section class="shell question-chapter" id="recent-questions" aria-label="千问渠道与绑定后提问" hidden></section>
     <section class="questions shell question-research" id="question-analysis" aria-labelledby="question-title">
       <section class="question-chapter overview-chapter" id="question-overview" aria-labelledby="question-title">
         <div class="question-overview-head">
