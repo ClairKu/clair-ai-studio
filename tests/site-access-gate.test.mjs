@@ -8,6 +8,7 @@ import { gunzipSync } from "node:zlib";
 import publicConfig from "../catalog/standalone-public-entries.json" with { type: "json" };
 import privateConfig from "../catalog/private-html-reports.json" with { type: "json" };
 import snapshots from "../catalog/direct-report-snapshots.json" with { type: "json" };
+import { independentEncryptedPages } from "../scripts/independent-encrypted-pages.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const docsRoot = join(root, "docs");
@@ -218,6 +219,22 @@ test("encrypted wrappers expose a bounded, user-recoverable timeout instead of a
     assert.match(source, /const openTimeoutMs=12000/, scriptPath);
     assert.match(source, /Promise\.race\(\[promise,expired\]\)/, scriptPath);
     assert.match(source, /报告打开超时，请重试/, scriptPath);
+  }
+});
+
+test("independent encrypted reports keep their shared gate and separate credential", () => {
+  for (const entry of independentEncryptedPages) {
+    const path = join(docsRoot, entry);
+    assert.ok(!standalonePublicPaths.has(path) && !standaloneEncryptedPaths.has(path));
+    const html = readFileSync(path, "utf8");
+    assert.equal((html.match(/<script\b[^>]*\sdata-clair-access-gate\b/g) || []).length, 1, entry);
+    assert.ok(html.includes('data-clair-access-entry="' + entry.replace(/index\.html$/, "") + '"'), entry);
+    for (const page of [html, readFileSync(join(root, "public", entry), "utf8")]) {
+      assert.equal((page.match(/<input\b[^>]*type=["']password["']/gi) || []).length, 1, entry);
+      assert.ok(/<form\b[^>]*data-gate=["']decrypt["']/.test(page), entry);
+      assert.ok(["PBKDF2", "AES-GCM", "subtle.decrypt"].every(s => page.includes(s)), entry);
+      assert.ok(!page.includes("clair-ai-studio-report-credential"), entry);
+    }
   }
 });
 

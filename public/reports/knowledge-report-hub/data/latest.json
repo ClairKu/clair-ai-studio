@@ -1,7 +1,7 @@
 {
   "schema": "clair-knowledge-hub-feed/v1",
   "scope": "external-ai-industry-only",
-  "generatedAt": "2026-12-23T01:52:06.212Z",
+  "generatedAt": "2026-12-24T02:49:02.692Z",
   "source": "Curated authoritative public AI industry reports",
   "reports": [
     {
@@ -4637,6 +4637,95 @@
         "authority-stanford-hai-ai-outlook-2027",
         "authority-uk-rand-ai-in-research-survey-2026"
       ],
+      "studioId": "",
+      "origin": "industry",
+      "extractionError": "",
+      "fileName": "",
+      "fileSize": 0
+    },
+    {
+      "id": "authority-anthropic-research-task-automation-2026",
+      "title": "Anthropic｜AI 主导分析 78%，决策 14%",
+      "url": "https://www.anthropic.com/research/ai-changing-ai-research",
+      "embedUrl": "https://www.anthropic.com/research/ai-changing-ai-research",
+      "embedType": "web",
+      "embedAvailability": "publisher-restricted",
+      "sourceIndexUrl": "https://www.anthropic.com/research",
+      "category": "企业采用与生产率",
+      "tags": [
+        "Anthropic",
+        "科研智能体",
+        "人类监督",
+        "研发流程"
+      ],
+      "source": "Anthropic · How AI is changing AI research · 图 5",
+      "authority": "Anthropic 研发团队自测 · 2026 年 10 月任务追踪",
+      "methodology": "每周抽取约 200 名员工的工作记录，整理出 5,597 条工作流，其中约 2,200 条涉及 AI 研发。团队在 2026 年 1、4、7、10 月用模型追踪工作单元并分级。图 5 按 62 种具体任务分成六类；先在任务内按人员工时加权，再对类别内的任务取简单平均。",
+      "scopeNote": "仅覆盖留下记录的内部活动；模型评分尚未校准，结果为近似值。AL4 有人监督、纠偏、批准，不等于端到端无人操作。图 3 的 542 条工作流和图 5 的任务分类不是同一口径，不能拼成趋势线。",
+      "body": "【中文剖析】把研发拆成步骤，能看出委托的边界。10 月达到 AL4 或更高等级的占比，分析为 78%、构建 74%、沟通 70%、运行 64%、设计 32%、决策 14%。团队可以让智能体先跑分析，同时指定人来选择下一个研究方向。另一组按工时加权的工作流中，智能体通常拥有发布决定权的占比仅 19%；这是另一项指标，不能从分析任务的 78% 中扣减。",
+      "relatedReportIds": [
+        "authority-google-ai-in-science-early-insights-2026",
+        "authority-openai-research-acceleration-jagged-2026",
+        "authority-metr-anthropic-rd-acceleration-2026"
+      ],
+      "relatedQuoteIds": [
+        "google-review-safeguards-2026",
+        "amodei-real-world-limits-2024",
+        "amodei-pace-frontier-2026"
+      ],
+      "kind": "url",
+      "publishedAt": "2026-12-21T00:00:00Z",
+      "createdAt": "2026-12-21T00:00:00Z",
+      "updatedAt": "2026-12-21T00:00:00Z",
+      "ingestedAt": "2026-12-24T10:23:06+08:00",
+      "featured": true,
+      "featuredRank": -94,
+      "archived": false,
+      "studioId": "",
+      "origin": "industry",
+      "extractionError": "",
+      "fileName": "",
+      "fileSize": 0
+    },
+    {
+      "id": "authority-google-ai-in-science-early-insights-2026",
+      "title": "Google 科研调查｜AI 用户自报周均省 7.8 小时",
+      "url": "https://blog.google/innovation-and-ai/technology/ai/ai-science-research-december-2026/",
+      "downloadUrl": "https://ai.google/static/documents/AIinScience2.0.pdf",
+      "embedUrl": "https://ai.google/static/documents/AIinScience2.0.pdf",
+      "embedType": "pdf",
+      "category": "企业采用与生产率",
+      "tags": [
+        "Google DeepMind",
+        "MIT FutureTech",
+        "科研生产率",
+        "时间再分配"
+      ],
+      "source": "Google、Google DeepMind 与 MIT FutureTech · AI in Science: Early Insights",
+      "authority": "两轮线上调查 · 1,647 名在职科研人员",
+      "methodology": "Google DeepMind 委托第三方开展调查。第一轮为 2026 年 7 月 27 日至 8 月 11 日，英美 637 人；第二轮为 10 月 28 日至 12 月 7 日，71 国 1,010 人。两轮均经四重筛选，采用未加权的非概率样本。论文另有产品使用记录，本组卡片只用问卷结果。",
+      "scopeNote": "7.8 小时是 AI 使用者报告的每周平均净节时；计入非使用者后约为 7 小时。下方的去向比例只描述自报节时者如何分配省下的时间，不是全体科学家人数占比或论文产量增幅。自报数据不能证明因果。",
+      "body": "【中文剖析】将节时与成果分开观察。接近五分之四的 AI 使用者自报净节时，4% 自报净损失。节时者报告将省下的时间用于扩大研究产出（约 34%）、挑战更难问题（约 19%）、改善工作生活平衡或缩短工时（17%）、实验及数据采集（约 15%）、教学辅导及行政（13%）。原文为近似值，未补齐到 100%。要衡量科研回报，还需跟踪哪些问题得到了可靠解答。",
+      "relatedReportIds": [
+        "authority-anthropic-research-task-automation-2026",
+        "authority-uk-rand-ai-in-research-survey-2026",
+        "authority-openai-scientific-discoveries-2026"
+      ],
+      "relatedQuoteIds": [
+        "google-review-tool-fit-2026",
+        "amodei-real-world-limits-2024",
+        "alfaro-time-savings-versus-value-2026",
+        "pichai-no-single-model-fits-2026",
+        "hassabis-science-tool-2026"
+      ],
+      "kind": "url",
+      "publishedAt": "2026-12-15T00:00:00Z",
+      "createdAt": "2026-12-15T00:00:00Z",
+      "updatedAt": "2026-12-15T00:00:00Z",
+      "ingestedAt": "2026-12-24T10:23:06+08:00",
+      "featured": true,
+      "featuredRank": -93,
+      "archived": false,
       "studioId": "",
       "origin": "industry",
       "extractionError": "",
@@ -18499,6 +18588,260 @@
       "relatedCardIds": [
         "authority-card-openai-financial-services-gpt63-2026-01",
         "authority-card-openai-financial-services-gpt63-2026-04"
+      ],
+      "origin": "industry"
+    },
+    {
+      "id": "authority-card-anthropic-research-task-automation-2026-01",
+      "reportId": "authority-anthropic-research-task-automation-2026",
+      "type": "data",
+      "label": "10 月 AL4 及以上",
+      "title": "分析任务",
+      "summary": "解读结果等分析步骤中，约四分之三达到 AL4 或更高。仍需要人判断结论是否值得采纳。",
+      "metric": "78%",
+      "quote": "78% of Analyze tasks",
+      "translation": "分析任务中的 78%。",
+      "anchor": "图 5 左图 · Analyze；附录 E，Automation by task type",
+      "tags": [
+        "Anthropic",
+        "科研智能体",
+        "人类监督",
+        "研发流程"
+      ],
+      "createdAt": "2026-12-21T00:00:00Z",
+      "order": 0,
+      "relatedCardIds": [
+        "authority-card-anthropic-research-task-automation-2026-02",
+        "authority-card-anthropic-research-task-automation-2026-05"
+      ],
+      "origin": "industry"
+    },
+    {
+      "id": "authority-card-anthropic-research-task-automation-2026-02",
+      "reportId": "authority-anthropic-research-task-automation-2026",
+      "type": "data",
+      "label": "10 月 AL4 及以上",
+      "title": "构建任务",
+      "summary": "例如编写代码。这里统计的是任务分级，不是机器生成的代码行数占比。",
+      "metric": "74%",
+      "quote": "Build (74%)",
+      "translation": "构建（74%）。",
+      "anchor": "图 5 左图 · Build；图后首段",
+      "tags": [
+        "Anthropic",
+        "科研智能体",
+        "人类监督",
+        "研发流程"
+      ],
+      "createdAt": "2026-12-21T00:00:00Z",
+      "order": 1,
+      "relatedCardIds": [
+        "authority-card-anthropic-research-task-automation-2026-03",
+        "authority-card-anthropic-research-task-automation-2026-01"
+      ],
+      "origin": "industry"
+    },
+    {
+      "id": "authority-card-anthropic-research-task-automation-2026-03",
+      "reportId": "authority-anthropic-research-task-automation-2026",
+      "type": "data",
+      "label": "10 月 AL4 及以上",
+      "title": "设计任务",
+      "summary": "研发方案设计达到同一自动化等级的比例明显较低；不要把编写代码的结果套用到设计。",
+      "metric": "32%",
+      "quote": "Design (32%)",
+      "translation": "设计（32%）。",
+      "anchor": "图 5 左图 · Design；图后首段",
+      "tags": [
+        "Anthropic",
+        "科研智能体",
+        "人类监督",
+        "研发流程"
+      ],
+      "createdAt": "2026-12-21T00:00:00Z",
+      "order": 2,
+      "relatedCardIds": [
+        "authority-card-anthropic-research-task-automation-2026-04",
+        "authority-card-anthropic-research-task-automation-2026-02"
+      ],
+      "origin": "industry"
+    },
+    {
+      "id": "authority-card-anthropic-research-task-automation-2026-04",
+      "reportId": "authority-anthropic-research-task-automation-2026",
+      "type": "data",
+      "label": "10 月 AL4 及以上",
+      "title": "决策任务",
+      "summary": "选择接下来做什么属于决策。该比例并不是智能体自行批准上线的概率。",
+      "metric": "14%",
+      "quote": "Decide (14%)",
+      "translation": "决策（14%）。",
+      "anchor": "图 5 左图 · Decide；主要发现第 2 点",
+      "tags": [
+        "Anthropic",
+        "科研智能体",
+        "人类监督",
+        "研发流程"
+      ],
+      "createdAt": "2026-12-21T00:00:00Z",
+      "order": 3,
+      "relatedCardIds": [
+        "authority-card-anthropic-research-task-automation-2026-05",
+        "authority-card-anthropic-research-task-automation-2026-03"
+      ],
+      "origin": "industry"
+    },
+    {
+      "id": "authority-card-anthropic-research-task-automation-2026-05",
+      "reportId": "authority-anthropic-research-task-automation-2026",
+      "type": "insight",
+      "label": "适用边界",
+      "title": "完成任务与批准发布是两件事",
+      "summary": "AL4 由人监督、纠偏并批准。另一张按人员工时加权的工作流图中，10 月仅 19% 通常能由智能体决定发布，不能与上面的任务占比直接对比。",
+      "quote": "humans act as managers",
+      "translation": "人承担管理者的角色。",
+      "anchor": "第 2 节 AL4 的定义；六项自动化条件图 · Authority，通常指约 5 个单元中至少 4 个不需人补足该条件",
+      "tags": [
+        "Anthropic",
+        "科研智能体",
+        "人类监督",
+        "研发流程"
+      ],
+      "createdAt": "2026-12-21T00:00:00Z",
+      "order": 4,
+      "relatedCardIds": [
+        "authority-card-anthropic-research-task-automation-2026-01",
+        "authority-card-anthropic-research-task-automation-2026-04"
+      ],
+      "origin": "industry"
+    },
+    {
+      "id": "authority-card-google-ai-in-science-early-insights-2026-01",
+      "reportId": "authority-google-ai-in-science-early-insights-2026",
+      "type": "data",
+      "label": "使用者自报",
+      "title": "AI 用户自报每周平均净节时",
+      "summary": "接近五分之四的使用者自报净节时。下面是节时者报告的时间去向，另有 13% 用于教学、辅导及行政。",
+      "metric": "7.8 小时",
+      "quote": "net time savings",
+      "translation": "净节省的时间。",
+      "anchor": "PDF 第 33 页末段；第 66 页调查设计",
+      "sourcePage": 33,
+      "tags": [
+        "Google DeepMind",
+        "MIT FutureTech",
+        "科研生产率",
+        "时间再分配"
+      ],
+      "createdAt": "2026-12-15T00:00:00Z",
+      "order": 0,
+      "relatedCardIds": [
+        "authority-card-google-ai-in-science-early-insights-2026-02",
+        "authority-card-google-ai-in-science-early-insights-2026-05"
+      ],
+      "origin": "industry"
+    },
+    {
+      "id": "authority-card-google-ai-in-science-early-insights-2026-02",
+      "reportId": "authority-google-ai-in-science-early-insights-2026",
+      "type": "data",
+      "label": "节时去向",
+      "title": "增加研究产出",
+      "summary": "节时者把约三分之一省下的时间投入更多研究，不等于产出上升 34%。",
+      "metric": "约 34%",
+      "quote": "increasing overall research volume and output",
+      "translation": "增加总体研究量和产出。",
+      "anchor": "PDF 第 34 页第 1 段，研究量与产出",
+      "sourcePage": 34,
+      "tags": [
+        "Google DeepMind",
+        "MIT FutureTech",
+        "科研生产率",
+        "时间再分配"
+      ],
+      "createdAt": "2026-12-15T00:00:00Z",
+      "order": 1,
+      "relatedCardIds": [
+        "authority-card-google-ai-in-science-early-insights-2026-03",
+        "authority-card-google-ai-in-science-early-insights-2026-01"
+      ],
+      "origin": "industry"
+    },
+    {
+      "id": "authority-card-google-ai-in-science-early-insights-2026-03",
+      "reportId": "authority-google-ai-in-science-early-insights-2026",
+      "type": "data",
+      "label": "节时去向",
+      "title": "挑战更难的科研问题",
+      "summary": "部分时间用于原本难以尝试的问题。评估时还应观察问题难度和解答质量。",
+      "metric": "约 19%",
+      "quote": "more ambitious scientific problems",
+      "translation": "更具挑战性的科学问题。",
+      "anchor": "PDF 第 34 页第 1 段，问题难度",
+      "sourcePage": 34,
+      "tags": [
+        "Google DeepMind",
+        "MIT FutureTech",
+        "科研生产率",
+        "时间再分配"
+      ],
+      "createdAt": "2026-12-15T00:00:00Z",
+      "order": 2,
+      "relatedCardIds": [
+        "authority-card-google-ai-in-science-early-insights-2026-04",
+        "authority-card-google-ai-in-science-early-insights-2026-02"
+      ],
+      "origin": "industry"
+    },
+    {
+      "id": "authority-card-google-ai-in-science-early-insights-2026-04",
+      "reportId": "authority-google-ai-in-science-early-insights-2026",
+      "type": "data",
+      "label": "节时去向",
+      "title": "工作生活平衡",
+      "summary": "节时者还提到改善工作生活平衡或减少总工时，因此不能把所有节省的时间都折算成科研工时。",
+      "metric": "17%",
+      "quote": "improved work-life balance",
+      "translation": "工作与生活更加平衡。",
+      "anchor": "PDF 第 34 页第 1 段，工作生活平衡及工时",
+      "sourcePage": 34,
+      "tags": [
+        "Google DeepMind",
+        "MIT FutureTech",
+        "科研生产率",
+        "时间再分配"
+      ],
+      "createdAt": "2026-12-15T00:00:00Z",
+      "order": 3,
+      "relatedCardIds": [
+        "authority-card-google-ai-in-science-early-insights-2026-05",
+        "authority-card-google-ai-in-science-early-insights-2026-03"
+      ],
+      "origin": "industry"
+    },
+    {
+      "id": "authority-card-google-ai-in-science-early-insights-2026-05",
+      "reportId": "authority-google-ai-in-science-early-insights-2026",
+      "type": "data",
+      "label": "节时去向",
+      "title": "开展实验和采集数据",
+      "summary": "部分时间回到了线下实验和数据采集环节；该比例不表示 AI 代做实验的比例。",
+      "metric": "约 15%",
+      "quote": "data collection",
+      "translation": "数据采集。",
+      "anchor": "PDF 第 34 页第 1 段，实体实验与数据采集",
+      "sourcePage": 34,
+      "tags": [
+        "Google DeepMind",
+        "MIT FutureTech",
+        "科研生产率",
+        "时间再分配"
+      ],
+      "createdAt": "2026-12-15T00:00:00Z",
+      "order": 4,
+      "relatedCardIds": [
+        "authority-card-google-ai-in-science-early-insights-2026-01",
+        "authority-card-google-ai-in-science-early-insights-2026-04"
       ],
       "origin": "industry"
     }

@@ -1,5 +1,7 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
+import { independentEncryptedPages } from "./independent-encrypted-pages.mjs";
+import { readInitialCatalog } from "./read-initial-catalog.mjs";
 
 const root = new URL("../", import.meta.url);
 const read = (path) => readFileSync(new URL(path, root), "utf8");
@@ -20,27 +22,10 @@ const taskSource = read("src/task-center.js");
 const styleSource = read("src/style.css");
 const reportsRoot = join(new URL(".", root).pathname, "public", "reports");
 const docsReportsRoot = join(new URL(".", root).pathname, "docs", "reports");
-const reportStart = appSource.indexOf("  reports: [");
-const reportEnd = appSource.indexOf("\n  ],\n};", reportStart);
-
-if (reportStart < 0 || reportEnd < 0) fail("未找到初始成果目录");
-
-const reportBlock = appSource.slice(reportStart, reportEnd);
-const groupBlock = appSource.slice(appSource.indexOf("  groups: ["), reportStart);
-if (/\bid"?:\s*"inbox"/.test(groupBlock) || /\bname"?:\s*"待整理"/.test(groupBlock)) {
+const { groups, reports } = readInitialCatalog(appSource);
+if (groups.some(group => group.id === "inbox" || group.name === "待整理")) {
   fail("默认成果目录仍包含系统待整理分组");
 }
-const reportChunks = reportBlock
-  .split(/\n\s{4}\},\n\s{4}\{/)
-  .map((chunk) => chunk.replace(/^.*?reports:\s*\[/s, "").trim())
-  .filter((chunk) => /\bid"?:\s*"/.test(chunk));
-const reports = reportChunks.map((chunk) => ({
-  id: chunk.match(/\bid"?:\s*"([^"]+)"/)?.[1] || "",
-  url: chunk.match(/\burl"?:\s*"([^"]+)"/)?.[1] || "",
-  preview: chunk.match(/\bpreview"?:\s*"([^"]+)"/)?.[1] || "",
-  access: chunk.match(/\baccess"?:\s*"([^"]+)"/)?.[1] || "",
-}));
-
 
 if (!existsSync(registryPath)) fail("缺少不可静默删减的成果登记册");
 const registry = JSON.parse(readFileSync(registryPath, "utf8"));
@@ -443,9 +428,8 @@ const selfProtectedReportIds = new Set([
   "qieman-multicard-20261208",
   "qiming-h2-product-review-2026-11-09",
   "ai-strategy-cockpit-2026-10-27",
-  "hiring-review-2026-10-27",
-  "candidate-evaluator-2026-10-29",
-  "yingmi-ccs-capability-audit-2026-10-28",
+  ...[...independentEncryptedPages]
+    .map(path => path.match(/^reports\/([^/]+)\/index\.html$/)?.[1]).filter(Boolean),
   "qianwen-user-acquisition-dashboard",
   "doubao-user-acquisition-dashboard",
   "doubao-user-conversion-cases-2026-09-20",

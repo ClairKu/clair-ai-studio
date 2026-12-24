@@ -1,5 +1,6 @@
 import { existsSync, readFileSync } from "node:fs";
 import { DEFAULT_FEATURED_REPORT_IDS } from "../src/featured-selection.js";
+import { readInitialCatalog } from "./read-initial-catalog.mjs";
 
 const root = new URL("../", import.meta.url);
 const slug = "clair-studio-catalog-audit-2026-09-13";
@@ -17,10 +18,8 @@ if (!existsSync(publicPreview) || !existsSync(docsPreview)) fail("盘点报告�
 const dataVersion = Number(app.match(/const DATA_VERSION = (\d+);/)?.[1] || 0);
 if (dataVersion < 72) fail("目录迁移版本未升级");
 
-const reportStart = app.indexOf("  reports: [");
-const reportEnd = app.indexOf("\n  ],\n};", reportStart);
-const reportBlock = app.slice(reportStart, reportEnd);
-const reportIds = [...reportBlock.matchAll(/\bid:\s*"([^"]+)"/g)].map((match) => match[1]);
+const { reports, groups } = readInitialCatalog(app);
+const reportIds = reports.map(report => report.id);
 const protectedReportIds = Array.isArray(registry.protectedReportIds)
   ? registry.protectedReportIds
   : [];
@@ -49,7 +48,7 @@ const requiredGroups = [
   "组织能力与知识治理",
 ];
 for (const name of requiredGroups) {
-  if (!app.includes(`name: "${name}"`)) fail(`缺少新主题：${name}`);
+  if (!groups.some(group => group.name === name)) fail(`缺少新主题：${name}`);
 }
 
 const featuredIds = [...DEFAULT_FEATURED_REPORT_IDS];

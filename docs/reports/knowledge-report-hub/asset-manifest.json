@@ -1,7 +1,7 @@
 {
   "schema": "clair-report-assets/v1",
   "report": "knowledge-report-hub",
-  "generatedAt": "2026-12-23T01:52:06.212Z",
+  "generatedAt": "2026-12-24T02:49:02.692Z",
   "files": [
     {
       "path": "app.js",
@@ -10,13 +10,13 @@
     },
     {
       "path": "data/ai-classic-quotes.json",
-      "bytes": 355888,
-      "sha256": "14e3e7227c3dc81d40edd80c7e0c809d906948f7359c936b54c9d3d69d94e342"
+      "bytes": 367175,
+      "sha256": "521b586679a923a2bc3c1ba551b9103e8b2b9c369d20644cfc58e6565e5577b4"
     },
     {
       "path": "data/ai-industry-authority.json",
-      "bytes": 874087,
-      "sha256": "2ddf3fdb5afbeb4232850dc5058e32a0268d21b93ace581627918ac1bba3244a"
+      "bytes": 888670,
+      "sha256": "dd94d713f79f889cd0a9ba71868feec4226def6ba45335bb4361e8b450a0ae56"
     },
     {
       "path": "data/ai-institutions.json",
@@ -25,8 +25,8 @@
     },
     {
       "path": "data/latest.json",
-      "bytes": 904444,
-      "sha256": "517ca133f3b15b8690369679957f7da05da5228bb8ef5ca0a65a558d6cf5edd2"
+      "bytes": 919551,
+      "sha256": "3ef012620b90e576bf23fab7b078f82591f833e2e4cdb9aa2f54b8d27a485f7f"
     },
     {
       "path": "extractor.js",

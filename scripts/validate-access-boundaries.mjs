@@ -1,6 +1,7 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { basename, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
+import { independentEncryptedPages } from "./independent-encrypted-pages.mjs";
 
 import { BASE_POLICY } from "../worker/studio-access-state/src/index.js";
 
@@ -109,15 +110,6 @@ walkHtml(join(root, "docs"));
 const allowedInlinePasswordPages = new Set([
   "reports/product-demand-pulse/index.html",
 ]);
-// These reports retain a separate content-encryption credential. The shared
-// site gate protects navigation; it cannot decrypt their private contents.
-const independentEncryptedPages = new Set([
-  "reports/qieman-multicard-20261208/index.html",
-  "reports/yingmi-ccs-capability-audit-2026-10-28/index.html",
-  "reports/hiring-review-2026-10-27/index.html",
-  "reports/candidate-evaluator-2026-10-29/index.html",
-  "reports/candidate-evaluator-2026-10-29/report.html",
-]);
 const privateHtmlEntries = new Set(JSON.parse(read("catalog/private-html-reports.json")).entries);
 const standaloneEncryptedPages = new Set([
   ...privateHtmlEntries,
@@ -214,6 +206,8 @@ for (const htmlPath of htmlPaths) {
     ensure(!html.includes("clair-ai-studio-report-credential"), "链接密钥不得复用报告凭证");
   } else if (independentEncryptedPages.has(outputPath)) {
     ensure(passwordInputs.length === 1, `${outputPath} 的独立解密口令框数量异常`);
+    ensure(!html.includes("clair-ai-studio-report-credential"), `${outputPath} 不得复用共享报告凭证`);
+    ensure(html.includes("subtle.decrypt") && html.includes("subtle.importKey"), `${outputPath} 缺少独立解密逻辑`);
     ensure(/<form\b[^>]*data-gate=["']decrypt["']/.test(html), `${outputPath} 缺少独立解密表单标记`);
     ensure(html.includes("AES-GCM") && html.includes("PBKDF2"), `${outputPath} 未保持正文加密`);
     ensure(

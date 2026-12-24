@@ -1,6 +1,6 @@
 {
   "schema": "clair-ai-classic-quotes/v1",
-  "updatedAt": "2026-12-23",
+  "updatedAt": "2026-12-24",
   "editorialNote": "仅收录可追溯的公开一手原话；原文为短摘引，完整语境请回到来源。中文原文配英文编辑译文，英文原文配中文编辑译文。核心论点、解读及关系由编辑整理，不代表原作者背书或双方曾直接辩论。经典/近年以2025年为当前分界，不是价值排名；核验日期不等于发言日期，近年不声称穷尽每人的最新言论。人物按主要归档身份计数，合著保留完整署名；机构与职位均尽量按发言时记录。",
   "quotes": [
     {
@@ -597,6 +597,11 @@
           "targetId": "liang-wenfeng-curiosity-2024",
           "type": "similar",
           "reason": "梁文锋谈创新的组织动力；Hassabis谈AI作为科学工具的潜力。"
+        },
+        {
+          "targetId": "amodei-real-world-limits-2024",
+          "type": "complement",
+          "reason": "Amodei 在 2024 年 10 月强调硬件和实际实验的约束；Hassabis 在 2026 年刊出的访谈侧重拓展知识边界。"
         }
       ],
       "speakerId": "demis-hassabis",
@@ -605,7 +610,10 @@
       "organization": "Google DeepMind",
       "originalLanguage": "en",
       "verifiedAt": "2026-11-19",
-      "era": "contemporary"
+      "era": "contemporary",
+      "relatedReportIds": [
+        "authority-google-ai-in-science-early-insights-2026"
+      ]
     },
     {
       "id": "turing-operational-question-1950",
@@ -3674,12 +3682,20 @@
           "targetId": "pachocki-perplexity-limits-2026",
           "type": "complement",
           "reason": "Amodei提出给安全验证争取时间；Pachocki进一步主张用困惑度及其他测量定义跨实验室共同上限和解锁条件。"
+        },
+        {
+          "targetId": "google-review-safeguards-2026",
+          "type": "tension",
+          "reason": "Google 三位作者在 12 月提出相对速度约束，未指定手段；Amodei 在 9 月明确主张放慢模型能力提升的速度。"
         }
       ],
       "originalLanguage": "en",
       "verifiedAt": "2026-11-19",
       "era": "contemporary",
-      "personName": "Dario Amodei · 达里奥·阿莫代伊"
+      "personName": "Dario Amodei · 达里奥·阿莫代伊",
+      "relatedReportIds": [
+        "authority-anthropic-research-task-automation-2026"
+      ]
     },
     {
       "id": "hinton-share-planet-2026",
@@ -5091,7 +5107,8 @@
       "relatedReportIds": [
         "authority-google-workspace-ai-ambition-gap-2026",
         "authority-eu-dma-cloud-designation-2026",
-        "authority-boc-ai-financial-stability-2026"
+        "authority-boc-ai-financial-stability-2026",
+        "authority-google-ai-in-science-early-insights-2026"
       ],
       "source": {
         "title": "Bringing the Gemini agent to businesses everywhere — Sundar Pichai / Google",
@@ -5105,6 +5122,11 @@
           "targetId": "suleyman-substitutable-models-2026",
           "type": "complement",
           "reason": "Pichai 在企业产品公告中主张用不同模型匹配不同任务；Suleyman 给出架构取舍：减轻模型替换时对上下文、记忆和操作接口的依赖。多家可选不同于已可平滑迁移。"
+        },
+        {
+          "targetId": "google-review-tool-fit-2026",
+          "type": "similar",
+          "reason": "Pichai 在 12 月 9 日谈企业管理员可配置的模型；三位作者 12 月 18 日谈模型组合怎样平衡成本、速度和安全。"
         }
       ]
     },
@@ -5366,7 +5388,8 @@
       ],
       "relatedReportIds": [
         "authority-openai-financial-services-gpt63-2026",
-        "authority-uk-rand-ai-in-research-survey-2026"
+        "authority-uk-rand-ai-in-research-survey-2026",
+        "authority-google-ai-in-science-early-insights-2026"
       ],
       "source": {
         "title": "Automating Uncritically With AI: The Mistake Companies Can't Afford",
@@ -5380,6 +5403,139 @@
           "targetId": "brynjolfsson-productivity-jcurve-2026",
           "type": "complement",
           "reason": "Alfaro 讲项目省下的工时如何重新分配；Brynjolfsson 解释重组流程后为什么总量收益可能滞后。前者是组织选择，后者是宏观解释。"
+        }
+      ]
+    },
+    {
+      "id": "google-review-tool-fit-2026",
+      "speaker": "James Manyika、Koray Kavukcuoglu 与 Demis Hassabis（共同署名）",
+      "speakerId": "demis-hassabis",
+      "personName": "Demis Hassabis · 德米斯·哈萨比斯",
+      "speakerRole": "署名时分别为 Google 与 Alphabet 研究、实验室、技术与社会高级副总裁，Google DeepMind 高级副总裁兼 Google 首席 AI 架构师，Google DeepMind 联合创始人兼主席、Alphabet 首席科学家。",
+      "organizationId": "google-deepmind",
+      "organization": "Google / Google DeepMind / Alphabet",
+      "originalLanguage": "en",
+      "verifiedAt": "2026-12-24",
+      "era": "contemporary",
+      "date": "2026-12-18",
+      "dateLabel": "2026 年 12 月 18 日 · 官方年终回顾发布日期",
+      "occasion": "Google 2026 年研究回顾，三人联合署名，摘录取自作者正文而非自动摘要。",
+      "quoteEn": "our models allow people to match AI tools with particular tasks",
+      "quoteZh": "我们的模型让人们能够为具体任务匹配 AI 工具。",
+      "context": "三位作者回顾 Gemini 系列在不同任务上的选择，并把成本、速度、安全性与性能并列。",
+      "target": "模型选择与任务分工",
+      "thesis": "模型组合的价值取决于每一类任务能否选到合适的工具。",
+      "interpretation": "比较研究助手时，可把检索、分析和核验分开测试，再看每种组合的准确性和成本。",
+      "caveat": "三人共同署名的产品与研究回顾，不是 Hassabis 单独发言，也不是独立基准测试。",
+      "topics": [
+        "模型选择",
+        "科研工具",
+        "任务分工"
+      ],
+      "relatedReportIds": [
+        "authority-google-ai-in-science-early-insights-2026"
+      ],
+      "source": {
+        "title": "Google’s 2026 year in review: Research breakthroughs for the agentic era",
+        "type": "Google 官方博客 · 三人共同署名文章",
+        "url": "https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review/",
+        "dateEvidence": "正文标题下标注 Dec 18, 2026，三位作者与当时职务列于同页。",
+        "locator": "Redefining the frontier 小节首段第 2 句，截取中间分句。"
+      },
+      "relations": [
+        {
+          "targetId": "pichai-no-single-model-fits-2026",
+          "type": "similar",
+          "reason": "Pichai 在 12 月 9 日谈企业管理员可配置的模型；三位作者 12 月 18 日谈模型组合怎样平衡成本、速度和安全。"
+        }
+      ]
+    },
+    {
+      "id": "google-review-safeguards-2026",
+      "speaker": "James Manyika、Koray Kavukcuoglu 与 Demis Hassabis（共同署名）",
+      "speakerId": "demis-hassabis",
+      "personName": "Demis Hassabis · 德米斯·哈萨比斯",
+      "speakerRole": "署名时分别为 Google 与 Alphabet 研究、实验室、技术与社会高级副总裁，Google DeepMind 高级副总裁兼 Google 首席 AI 架构师，Google DeepMind 联合创始人兼主席、Alphabet 首席科学家。",
+      "organizationId": "google-deepmind",
+      "organization": "Google / Google DeepMind / Alphabet",
+      "originalLanguage": "en",
+      "verifiedAt": "2026-12-24",
+      "era": "contemporary",
+      "date": "2026-12-18",
+      "dateLabel": "2026 年 12 月 18 日 · 官方年终回顾发布日期",
+      "occasion": "Google 2026 年研究回顾，三人联合署名，摘录取自作者正文而非自动摘要。",
+      "quoteEn": "not letting AI capabilities outpace our safety and risk mitigation",
+      "quoteZh": "不让 AI 能力的发展速度超过安全保障与风险缓解的进度。",
+      "context": "作者在回顾研究进展前，先说明如何同时推进能力研发与风险防范。",
+      "target": "AI 能力进展与安全保障的相对速度",
+      "thesis": "能力提升要以相应的风险防范跟得上为前提。",
+      "interpretation": "评估研发速度时，应另列验证、监督和发布授权的进展，避免用开发任务完成率代替安全判断。",
+      "caveat": "共同立场，不证明保障已经跟上，也没有给出统一的行业减速幅度。",
+      "topics": [
+        "安全治理",
+        "研发速度",
+        "风险缓解"
+      ],
+      "relatedReportIds": [
+        "authority-anthropic-research-task-automation-2026"
+      ],
+      "source": {
+        "title": "Google’s 2026 year in review: Research breakthroughs for the agentic era",
+        "type": "Google 官方博客 · 三人共同署名文章",
+        "url": "https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review/",
+        "dateEvidence": "正文标题下标注 Dec 18, 2026，三位作者与当时职务列于同页。",
+        "locator": "署名正文开篇第 3 段第 2 句，位于 Redefining the frontier 之前。"
+      },
+      "relations": [
+        {
+          "targetId": "amodei-pace-frontier-2026",
+          "type": "tension",
+          "reason": "Google 三位作者在 12 月提出相对速度约束，未指定手段；Amodei 在 9 月明确主张放慢模型能力提升的速度。"
+        }
+      ]
+    },
+    {
+      "id": "amodei-real-world-limits-2024",
+      "speaker": "Dario Amodei · 达里奥·阿莫代伊",
+      "personName": "Dario Amodei · 达里奥·阿莫代伊",
+      "speakerId": "dario-amodei",
+      "speakerRole": "Anthropic 联合创始人兼首席执行官，个人署名文章",
+      "organization": "Anthropic",
+      "organizationId": "anthropic",
+      "originalLanguage": "en",
+      "verifiedAt": "2026-12-24",
+      "era": "contemporary",
+      "date": "2024-10",
+      "dateLabel": "2024 年 10 月 · 本人原文仅标明月份",
+      "occasion": "个人长文《Machines of Loving Grace》讨论强 AI 对科研的潜在影响。",
+      "quoteEn": "there are real physical and practical limits",
+      "quoteZh": "确实存在物理和实践上的限制。",
+      "context": "他以硬件建设和现实实验为例，反驳只要有足够强的智能就能立即完成所有研究的设想。",
+      "target": "智能提升能否等比例缩短科研周期",
+      "thesis": "增加智能投入能带来多少进展，取决于哪些环节还需要现实资源和时间。",
+      "interpretation": "可将研究耗时拆成推理、等待和验证，观察智能体节省的时间究竟改变了哪一步。",
+      "caveat": "这是 2024 年的假设性讨论，不是对 2026 年两项研究结果的事后解释。",
+      "topics": [
+        "科研生产率",
+        "物理约束",
+        "边际回报"
+      ],
+      "relatedReportIds": [
+        "authority-anthropic-research-task-automation-2026",
+        "authority-google-ai-in-science-early-insights-2026"
+      ],
+      "source": {
+        "title": "Machines of Loving Grace",
+        "type": "本人署名文章",
+        "url": "https://darioamodei.com/essay/machines-of-loving-grace",
+        "locator": "讨论智能边际回报的开篇，以 The problem with this is that 开头的段落第 1 句。",
+        "dateEvidence": "作者页仅标注 October 2024。"
+      },
+      "relations": [
+        {
+          "targetId": "hassabis-science-tool-2026",
+          "type": "complement",
+          "reason": "Amodei 在 2024 年 10 月强调硬件和实际实验的约束；Hassabis 在 2026 年刊出的访谈侧重拓展知识边界。"
         }
       ]
     }
@@ -5997,14 +6153,52 @@
       "type": "complement",
       "leftId": "alfaro-time-savings-versus-value-2026",
       "rightId": "brynjolfsson-productivity-jcurve-2026"
+    },
+    {
+      "id": "ai-tool-selection-202612",
+      "topic": "同一模型能否覆盖全部任务",
+      "title": "从模型选择到任务分工",
+      "commonGround": "两处原文都主张按任务选择工具。",
+      "divide": "Pichai 在 12 月 9 日谈企业管理员可配置的模型；三位作者 12 月 18 日谈模型组合怎样平衡成本、速度和安全。",
+      "readingGuide": "先列出任务和验收条件，再决定团队需要多少模型与工具。",
+      "caveat": "两处均来自 Google，不能视作两项独立的第三方实证。",
+      "type": "similar",
+      "leftId": "google-review-tool-fit-2026",
+      "rightId": "pichai-no-single-model-fits-2026"
+    },
+    {
+      "id": "safeguard-pace-and-frontier-202612",
+      "topic": "安全保障和能力研发如何同步",
+      "title": "让保障跟上，是否必须放慢研发？",
+      "commonGround": "两文都要求给风险防范留下足够的时间。",
+      "divide": "Google 三位作者在 12 月提出相对速度约束，未指定手段；Amodei 在 9 月明确主张放慢模型能力提升的速度。",
+      "readingGuide": "分别询问安全验证需要多久、发布决策能否等待，以及什么证据会触发延后。",
+      "caveat": "手段的明确程度不同。Google 文章没有否定减速，二者不是互相反驳。",
+      "type": "tension",
+      "leftId": "google-review-safeguards-2026",
+      "rightId": "amodei-pace-frontier-2026"
+    },
+    {
+      "id": "scientific-discovery-real-world-limits-202612",
+      "topic": "科学发现的速度取决于什么",
+      "title": "推理更快，实验就能更快完成吗？",
+      "commonGround": "两人都看到 AI 帮助科学研究的潜力。",
+      "divide": "Amodei 在 2024 年 10 月强调硬件和实际实验的约束；Hassabis 在 2026 年刊出的访谈侧重拓展知识边界。",
+      "readingGuide": "分开记录提出假设所需时间和取得验证结果所需时间，再观察整条研究流程是否缩短。",
+      "caveat": "访谈实际日期未公开。两段话均未给出统一的科研加速倍数，也不是双方对话。",
+      "type": "complement",
+      "leftId": "amodei-real-world-limits-2024",
+      "rightId": "hassabis-science-tool-2026"
     }
   ],
   "coverage": {
-    "checkedAt": "2026-11-24",
+    "checkedAt": "2026-12-24",
     "latestFocusedReview": {
-      "checkedAt": "2026-12-23",
-      "scope": "核验 OpenAI 与 BBVA 官网两处 Elena Alfaro 具名观点，分别标明近期公告与 2 月署名文，连到 Landay 和 Brynjolfsson 的既有观点；复查主要机构近期研究及发布页。",
+      "checkedAt": "2026-12-24",
+      "scope": "核查 Anthropic 研发工作记录与 Google 科研问卷，复核 Google 三人联合署名回顾、Amodei 个人旧文及三条对读原文。检索主要实验室、云厂商、国际组织、政府统计与中英文机构官网；未逐人穷尽。",
       "gaps": [
+        "Anthropic 12 月 21 日研究为机构发布，不归为 CEO 本人发言。Google 三位合著者的观点按集体署名保留。",
+        "本轮对部分中国大模型机构与芯片厂商只检索到既有材料或活动介绍，未将新闻转述当作新增个人原话。未收录不代表没有新观点。",
         "Jack Clark 近期采访本轮仅拿到转述或非原发布方文字，不收个人原话；Anthropic 南澳提交件为机构材料，不能代替本人观点。未查到可逐字核验的新记录不等于没有发言。",
         "Google ATLAS 是集体署名研究，不推断个人原话；Stanford HAI 的就业展望不能代替其所引用的就业研究。除已录别无同轮全面核验的人物，不把前轮缺口标记为此次已复核。",
         "联合国 12 月 15 日会议的 Jeff Bleich 提交稿已核验；其他代表未逐字复核，不将发言通稿或自动逐字稿当会议共识。",
@@ -6051,7 +6245,7 @@
           "jeff-bleich"
         ],
         "status": "covered",
-        "note": "保留 Dario Amodei 本人文章与访谈；核验国际特使 Jeff Bleich 12 月 15 日在联合国大会提交的发言稿，两条观点来自同场会议。未经完整核验的社媒原帖不补录。",
+        "note": "保留 Dario Amodei 本人文章与访谈；核验国际特使 Jeff Bleich 12 月 15 日在联合国大会提交的发言稿，两条观点来自同场会议。未经完整核验的社媒原帖不补录。 补录 Amodei 2024 年 10 月关于现实约束的观点。",
         "sourceUrls": [
           "https://darioamodei.com/essay/machines-of-loving-grace",
           "https://darioamodei.com/essay/the-adolescence-of-technology",
@@ -6066,10 +6260,11 @@
           "demis-hassabis"
         ],
         "status": "covered",
-        "note": "已核验 1 位代表人物的 4 条公开观点，含近年资料；不声称穷尽该机构所有观点。",
+        "note": "Hassabis 的四条个人观点与 12 月 18 日三人共同署名的两条观点分列，后者仅按参与作者关联，非个人独白。",
         "sourceUrls": [
           "https://www.amacad.org/publication/daedalus/ai-ultimate-tool-science-conversation-demis-hassabis",
-          "https://www.queens.cam.ac.uk/about-us/news-events/the-future-of-ai-and-scientific-discovery-an-interview-with-sir-demis-hassabis-1994-honorary-fellow-fellow-benefactor/"
+          "https://www.queens.cam.ac.uk/about-us/news-events/the-future-of-ai-and-scientific-discovery-an-interview-with-sir-demis-hassabis-1994-honorary-fellow-fellow-benefactor/",
+          "https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review/"
         ]
       },
       {
@@ -6473,7 +6668,7 @@
   "dailyUpdate": {
     "status": "active",
     "scheduleLabel": "每日 08:15（北京时间）",
-    "lastVerifiedAt": "2026-11-25",
-    "note": "2026-11-25 检索联合国、Stanford、OECD、Anthropic、OpenAI、Google DeepMind、Microsoft、METR 等一手资料。人物观点重点核查 Nadella、Hassabis、Pichai、Amodei、Altman、Huang 和 Su。Nadella 的官方文字稿已逐字校对。新近二手报道中的其余观点未找到可纳入的一手逐字材料，未查到更新不等于没有新发言。"
+    "lastVerifiedAt": "2026-12-24",
+    "note": "2026-12-24 核验 AI 科研任务分工、节时去向与研发约束；作者回顾与个人文章按原始日期归档。此处记录核验范围，不表示已发布或穷尽每位人物。"
   }
 }
