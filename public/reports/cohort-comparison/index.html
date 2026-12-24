@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>使用频率与转化率｜对比工具</title>
+<script data-clair-access-gate data-clair-access-scope="report" data-clair-access-entry="reports/cohort-comparison/" src="../../access-gate.js?rev=2026-11-12-fast-login-v11"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8fafb;color:#152e40;font:16px/1.75 system-ui,sans-serif;font-variant-numeric:tabular-nums}main{max-width:1050px;padding:32px 5vw 70px;margin:auto}header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ccd9e2;padding-bottom:15px}small,a{color:#546c81}h1,h2{font-family:"Songti SC",serif;line-height:1.35}h1{font-size:clamp(32px,5vw,50px);margin:42px 0 10px}h2{font-size:25px;margin:10px 0}p{margin:9px 0}section{margin-top:28px;padding:24px;border:1px solid #dce6eb;border-radius:16px;background:white}b{color:#08695b}select,input,button{padding:10px 12px;border:1px solid #cad7df;max-width:100%;border-radius:7px;background:white;font:inherit;color:inherit}button{background:#10665e;color:white;cursor:pointer}input[type=file]{width:100%;margin:12px 0;font-size:14px}select{margin:4px 3px 5px 0;font-size:14px}#bars>div{display:grid;grid-template-columns:110px 1fr 135px;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #edf1f4}#bars span{background:#eff4f6;position:relative;height:18px}i{height:100%;position:absolute;background:#117b70;border-radius:3px}strong{text-align:right;line-height:1.5}small{font-size:13px;display:block}#bars>div:first-child i{background:#2766bd}#desc{color:#566a7e;font-size:14px}#alert{font-size:14px;color:#894900}li{margin:10px 0}#num{display:grid;grid-template-columns:1fr 1fr;gap:12px}input[type=number]{width:100%}output{display:block;font-weight:650;color:#135eb2;margin:15px 0}@media(max-width:600px){section{padding:15px}#bars>div{grid-template-columns:1fr 1fr}#bars span{grid-row:2;grid-column:1/3}#num{font-size:14px}header{font-size:13px}}</style>
+</head><body><main><header><b>用户分析工具</b><a href="../../">回到工作台</a></header><h1>使用频率与转化率</h1><p>选择本地报告查看分组图表，或直接输入两组人数，计算转化差距。</p>
+<section><h2>查看分组图表</h2><p>选择已下载的配套 HTML 文件。页面只读取本地文件中的结构化图表数据，不执行文件代码，也不上传或保存文件内容。</p>
+<input type="file" id="pick" accept=".html" aria-label="选择本地报告"><p id="alert" role="status"></p>
+<div id="plot" hidden><select id="v" aria-label="分组"></select><select id="m" aria-label="指标"></select><p id="desc"></p><div id="bars"></div><p id="note"></p><button id="clear">清除本地视图</button></div></section>
+<section><h2>计算两组之间的差距</h2><div id="num"><label>参照组总人数<input type="number" min="1" id="an"></label><label>参照组转化人数<input type="number" min="0" id="ay"></label><label>比较组总人数<input type="number" min="1" id="bn"></label><label>比较组转化人数<input type="number" min="0" id="by"></label></div><output id="answer" aria-live="polite">请填写四项人数。</output><small>百分点差按比较组减参照组计算。两组都应使用同一事件定义和观察时长。</small></section>
+<section><h2>如何判断差距是否可信</h2><ol><li><b>先分组，再看结果。</b> 在观察期开始前固定分组，避免用后来发生的事解释先前结果。</li><li><b>为首次转化单独设分母。</b> 只统计此前还没有完成该动作的人。</li><li><b>检查原有行为。</b> 按以往活跃程度分层，比较相似人群，减少原有差异带来的影响。</li><li><b>按相同长度比较前后。</b> 取同一批人，剔除事件当天，并同时记录新转化和不再转化的人数。观察性差异不能直接推断因果。</li></ol></section>
+</main>
+<script>
+const get=id=>document.getElementById(id),create=(tag,s)=>{let e=document.createElement(tag);if(s!==undefined)e.textContent=String(s);return e};
+let views=[];
+const reset=()=>{views=[];get('pick').value='';for(const k of ['alert','v','m','desc','note','bars'])get(k).replaceChildren();get('plot').hidden=true};
+function draw(){
+ let v=views[get('v').selectedIndex],m=v.metrics[get('m').selectedIndex],a=m.values,lo=Math.min(0,...a),span=Math.max(0,...a)-lo||1;
+ get('desc').textContent=v.hint;get('note').textContent=m.note||'';get('bars').replaceChildren();
+ a.forEach((x,i)=>{let row=create('div'),t=create('span'),bar=create('i'),l=create('div',v.categories[i]),r=create('strong',x.toFixed(2)+m.unit);bar.style.left=(Math.min(0,x)-lo)/span*100+'%';bar.style.width=Math.abs(x)/span*100+'%';t.append(bar);l.append(create('small',v.n[i].toLocaleString()+' 人'));if(i)r.append(create('small',((x-a[0])>0?'+':'')+(x-a[0]).toFixed(2)+(m.unit==='%'?' 个百分点':m.unit)));row.append(l,t,r);get('bars').append(row)})
+}
+function pickView(){get('m').replaceChildren(...views[get('v').selectedIndex].metrics.map(m=>create('option',m.label)));get('m').selectedIndex=0;draw()}
+get('pick').onchange=async()=>{let f=get('pick').files[0];if(!f)return;reset();try{
+ if(f.size>5000000)throw Error();let txt=await f.text(),match=txt.match(/const DATA=(\{[^\n]+\});\r?\n/);if(!match)throw Error();
+ let vv=JSON.parse(match[1]).views;
+ if(!Array.isArray(vv)||!vv.length||vv.length>150||vv.some(v=>!Array.isArray(v.categories)||v.categories.length>100||!Array.isArray(v.n)||!v.n.every(Number.isFinite)||v.n.length!==v.categories.length||!Array.isArray(v.metrics)||!v.metrics.length||v.metrics.length>150||v.metrics.some(m=>!Array.isArray(m.values)||!m.values.every(Number.isFinite)||m.values.length!==v.n.length)))throw Error();
+ views=vv;get('v').replaceChildren(...views.map(v=>create('option',v.name)));get('v').selectedIndex=0;pickView();get('plot').hidden=false;get('alert').textContent='当前显示本地数据。差值以每张图的第一组为参照。'
+ }catch{reset();get('alert').textContent='无法识别这份文件，请选择配套的分组分析 HTML。'}};
+get('clear').onclick=reset;get('v').onchange=pickView;get('m').onchange=draw;
+get('num').oninput=()=>{let arr=['an','ay','bn','by'].map(k=>get(k).valueAsNumber),[n,a,j,b]=arr;
+ if(!arr.every(x=>Number.isSafeInteger(x)&&x>=0)||!n||!j||a>n||b>j){get('answer').textContent='每组总人数须大于零，转化人数不得超过总人数。';return}
+ let p=100*a/n,q=100*b/j;get('answer').textContent='参照组 '+p.toFixed(2)+'%　比较组 '+q.toFixed(2)+'%　差值 '+(q>p?'+':'')+(q-p).toFixed(2)+' 个百分点'}
+</script></body></html>
