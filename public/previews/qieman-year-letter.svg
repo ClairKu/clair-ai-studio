@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+<defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="#F6FAFE"/><stop offset="1" stop-color="#D4E8FF"/></linearGradient><linearGradient id="h" x2=".4" y2="1"><stop stop-color="#9BCCFC"/><stop offset="1" stop-color="#5494E8"/></linearGradient></defs><path fill="url(#g)" d="M0 0h1200v675H0z"/>
+<g font-family="PingFang SC,Microsoft YaHei,sans-serif" fill="#195E9A">
+<text x="86" y="108" font-size="28" letter-spacing="4">且慢　/　2026 年度账单</text>
+<g font-family="Songti SC,SimSun,serif" font-size="101" font-weight="600" fill="#173552"><text x="77" y="303">小顾，</text><text x="78" y="433">给我写封信</text></g>
+<text x="87" y="575" font-size="29" fill="#496c8a">八套写法　·　同款邀请　·　编辑台</text></g>
+<g transform="translate(875 378) rotate(10)"><path fill="#689DD5" d="M-200 -85 0 -245 200 -85V158H-200Z"/><g transform="rotate(-15)"><rect x="-168" y="-202" width="332" height="300" rx="5" fill="#fffef9"/><path fill="#659fe6" d="M74 -208h25v84l-13 -12 -12 12Z"/><path fill="#EDB355" d="M106 -208h25v70l-13 -12 -12 12Z"/><text x="-138" y="-118" fill="#194d7f" font-size="42" font-family="Georgia" font-style="italic">2026</text><path stroke="#BDD0DF" stroke-width="4" d="M-138 -82H129M-138 -49H129M-138 -16H129"/></g><path fill="url(#h)" d="M-200 -85 0 38 200 -85V158H-200Z"/><path fill="#AFD6FF" d="M-200 158 0 0 200 158Z"/><circle cy="24" r="29" fill="#FFE4B3"/><circle cy="24" r="21" fill="#efb868"/></g></svg>
