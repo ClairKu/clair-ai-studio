@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <title>周报阅读室</title>
+  <rect width="1200" height="675" fill="#F3F1FB"/>
+  <path d="M73 99H1127M73 572H1127" fill="none" stroke="#C9C4DC" stroke-width="2"/>
+  <g font-family="-apple-system,PingFang SC,Microsoft YaHei,sans-serif" fill="#504582">
+    <text x="80" y="75" font-size="24" letter-spacing="5">CLAIR’S STUDIO</text>
+    <text x="1120" y="75" font-size="24" text-anchor="end" letter-spacing="4">WEEKLY</text>
+    <text x="73" y="350" font-family="Songti SC,SimSun,serif" font-weight="700" fill="#292044" font-size="88" letter-spacing="3">周报阅读室</text>
+    <text x="78" y="429" font-size="32" letter-spacing="3">本周周报　/　往期时间线</text>
+    <text x="80" y="625" font-size="25" letter-spacing="3">私人阅览</text>
+    <text x="1120" y="625" font-size="25" letter-spacing="4" text-anchor="end">2026</text>
+  </g>
+  <g transform="translate(705 197)">
+   <path d="M0 30 185 0 374 30V284L185 248 0 284Z" fill="#7356D8"/>
+   <path d="M0 30 185 0V248L0 284Z" fill="#5842BD"/>
+   <path d="M16 0 185 32 356 0V241L185 266 16 241Z" fill="#fff" stroke="#DFD9F6" stroke-width="2"/>
+   <path d="M185 32 356 0V241L185 266Z" fill="#E6E0F9"/>
+   <path d="M44 55 151 73M44 102 151 120M44 133 151 151M44 164 112 176M219 73 327 55M219 120 327 102M219 151 327 133M219 182 286 171" stroke="#B2A6DF" fill="none" stroke-width="9"/>
+   <path d="M265 15 309 8V111L287 97 265 118Z" fill="#E38E5B"/>
+  </g>
+</svg>
