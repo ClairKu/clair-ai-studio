@@ -66,6 +66,17 @@
     #mr-review .mq-nav {display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:20px;font-weight:720;font-size:14px}
     #mr-review .mq-nav a {text-underline-offset:3px}
     @media(max-width:775px){#mr-review .mq-chart{grid-template-columns:1fr}#mr-review .mq-series p{font-size:13px;gap:5px 12px}}
+  
+    #mr-review .mq-methods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:22px 0 28px;gap:18px;max-width:1160px}
+    #mr-review .mq-methods article{border-top:3px solid #6542c1;padding:14px 10px 0 0}
+    #mr-review .mq-methods article:nth-child(2){border-color:#228378}
+    #mr-review .mq-methods article:nth-child(3){border-color:#d48730}
+    #mr-review .mq-methods h3{font-size:18px;margin:0 0 7px;line-height:1.45}
+    #mr-review .mq-methods p{margin:0;color:#514960;font-size:15px;line-height:1.7}
+    #mr-review .mq-types{max-width:1160px;display:flex;flex-wrap:wrap;align-items:center;background:#eee9fc;gap:10px 22px;padding:15px 18px;margin:22px 0 30px;font-size:15px;line-height:1.5}
+    #mr-review .mq-types strong{color:#5030a3}
+    #mr-review .mq-sub{font-size:clamp(20px,2vw,28px);line-height:1.45;margin:0 0 16px}
+    @media(max-width:740px){#mr-review .mq-methods{grid-template-columns:1fr;gap:16px} #mr-review .mq-types{font-size:14px;gap:8px 15px}}
   </style>
 </head>
 <body>
@@ -89,7 +100,7 @@
         <div class="hero-actions">
           <button class="button primary" type="button" data-refresh-update>↻ 更新数据</button>
           <button class="button ghost" type="button" data-open-composer>＋ 记一个想做的需求</button>
-          <a class="button" href="#mr-review">查看合并请求 ↓</a>
+          <a class="button" href="#mr-review">查看年度 AI 交付 ↓</a>
           <a class="button" href="#delivery-review">全栈交付复盘 ↓</a>
         </div>
         <p class="hero-note" id="hero-source">数据口径：GitLab 合并请求 · 正在确认数据时间</p>
@@ -116,14 +127,22 @@
     </section>
 
     <section id="mr-review" aria-labelledby="mq-title">
-      <p class="mq-tag">产品与设计团队　/　年度合并请求　/　2026.01.01 — 12.27</p>
-      <h2 id="mq-title">5 位成员发起 <b>45</b> 条合并请求，<b>36</b> 条已合并</h2>
-      <p class="mq-deck">在 3 个仓库中，团队成员既提交前端页面改动，也提交后端接口改动。10 条请求合入主干，合并人均与发起人不同。</p>
+      <p class="mq-tag">产品与设计团队　/　年度 AI 交付复盘　/　2026.01.01 — 12.27</p>
+      <h2 id="mq-title"><b>7 人全部</b>参与 AI 交付，形成 <b>3 种</b>实践模式</h2>
+      <p class="mq-deck">团队将产品交付延伸到页面和接口开发、顾问工具编写与独立建站。按业务目标归纳为 10 组实践，其中 8 组有代码合并请求记录，另 2 组为顾问工具和产品介绍网站。</p>
+      <div class="mq-methods">
+        <article><h3>01　产品与研发协作开发</h3><p>产品和设计直接实现页面、接口或数据逻辑，完成自测并提交代码。由研发把关主干合并。</p></article>
+        <article><h3>02　把业务方法写成 Skills</h3><p>产品参与编写顾问 Skills，将一线服务步骤整理成供顾问调用的工具。</p></article>
+        <article><h3>03　用自研平台搭建网站</h3><p>用 AI 实验室制作其产品介绍网站，把网页搭建和自家产品的实际使用结合起来。</p></article>
+      </div>
+      <div class="mq-types"><strong>5 类需求</strong><span>业务规则与接口</span><span>交互体验与兼容</span><span>页面与网站</span><span>运营数据与权限</span><span>顾问工具</span></div>
+      <h3 class="mq-sub">5 位成员在 3 个仓库发起 45 条合并请求</h3>
+      <p class="mq-deck">已合并的 36 条中，10 条进入主干，合并人均与发起人不同。</p>
       <div class="mq-chart">
       <div class="mq-series"><h3>全部 45 条请求</h3><div aria-hidden="true"><i style="flex:36"></i><i style="flex:5"></i><i style="flex:4"></i></div><p><span>已合并 <b>36</b></span><span>开放中 <b>5</b></span><span>已关闭 <b>4</b></span></p></div>
       <div class="mq-series mq-targets"><h3>已合并的 36 条请求</h3><div aria-hidden="true"><i style="flex:10"></i><i style="flex:25"></i><i style="flex:1"></i></div><p><span>主干 <b>10</b></span><span>测试 <b>25</b></span><span>预发布 <b>1</b></span></p></div>
       </div>
-      <p class="mq-note">按 7 位成员本人发起的合并请求统计，覆盖当前可见的仓库。以仓库和请求编号去重，包含已关闭的请求。同一项需求可有多条请求，合并数不能直接当作上线数。下方保留 7 至 10 月的阶段复盘。</p>
+      <p class="mq-note">全员参与按实际产出统计，含团队补充的两项非代码仓库成果。10 组为业务归类，含待合并事项。代码数据只统计 7 位成员在可见仓库中本人发起的合并请求。以仓库和请求编号去重，包含已关闭的请求。同一项需求可有多条请求，合并数不能直接当作上线数。下方保留 7 至 10 月的阶段复盘。</p>
       <div class="mq-nav"><a href="#delivery-review">回看阶段交付案例 ↓</a><a href="#trace">查阅需求与发布记录 ↓</a></div>
     </section>
 
