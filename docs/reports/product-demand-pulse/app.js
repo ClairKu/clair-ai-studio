@@ -261,7 +261,7 @@ function renderStats() {
       <span>${escapeHtml(item.label)}</span>
       <strong>${escapeHtml(item.value)}</strong>
     </article>`).join("");
-  $("#hero-lead").textContent = data.meta?.headline
+  $("#hero-lead").textContent = data.meta?.headline?.replace("位 PM 完成端到端交付", "位产品与设计成员完成端到端交付")
     || `${summary.submitted ?? 0} 个已提交，${summary.released ?? 0} 个已上线。`;
   $("#impact-stamp").textContent = `${summary.released ?? 0} 个痛点 OFF`;
 }
