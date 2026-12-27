@@ -7,6 +7,45 @@
   <meta name="theme-color" content="#17151f" />
   <title>痛点消消乐｜产品共创作战台</title>
   <link rel="stylesheet" href="./styles.css" />
+  <style>
+    #delivery-review {scroll-margin-top:64px;padding-block:clamp(44px,5vw,76px);background:#ece7ff;isolation:isolate}
+    #delivery-review .dr-tag {font-size:12px;font-weight:820;letter-spacing:.07em;color:#5c40bd;margin:0 0 15px}
+    #delivery-review h2 {margin:0;font-size:clamp(28px,3.7vw,58px);letter-spacing:-.04em;line-height:1.22;text-wrap:balance}
+    #delivery-review h2 em {color:#6344c8;font-style:normal}
+    #delivery-review .dr-intro {max-width:60em;font-size:16px;line-height:1.8;margin:14px 0 25px}
+    #delivery-review .dr-track {display:grid;grid-template-columns:repeat(4,1fr);list-style:none;padding:0;margin:0 0 28px}
+    #delivery-review .dr-track li {min-width:0;padding:0 10px 0 0;position:relative;display:grid;align-content:start;gap:6px}
+    #delivery-review .dr-track li:before {content:"";background:#7356d8;position:absolute;left:16px;top:16px;width:100%;height:3px;z-index:-1}
+    #delivery-review .dr-track li:last-child:before {display:none}
+    #delivery-review .dr-track b {background:#7356d8;color:white;display:grid;place-items:center;border:2px solid #201735;border-radius:50%;width:35px;height:35px;margin-bottom:5px;font:800 17px/1 ui-monospace,monospace}
+    #delivery-review .dr-track li:last-child b {color:#201735;background:var(--acid)}
+    #delivery-review time {font-size:14px;color:#615574;font-weight:680;font-variant-numeric:tabular-nums}
+    #delivery-review .dr-track strong {font-size:clamp(16px,1.35vw,21px)}
+    #delivery-review .dr-cases {display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    #delivery-review details {border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);background:#fffefa;padding:0}
+    #delivery-review summary {padding:20px;cursor:pointer;list-style:none;display:flex;gap:14px;justify-content:space-between;align-items:center;font-weight:800;line-height:1.45}
+    #delivery-review summary::-webkit-details-marker {display:none}
+    #delivery-review summary:after {content:'＋';font-weight:650;font-size:22px}
+    #delivery-review [open] summary:after {content:'−'}
+    #delivery-review summary span {display:grid;gap:5px}
+    #delivery-review summary strong {font-size:clamp(23px,2.3vw,34px);color:#6344c8;line-height:1.15}
+    #delivery-review details p {padding:0 20px 20px;margin:0;line-height:1.8;font-size:15px}
+    #delivery-review .dr-copy {display:flex;gap:16px;margin-top:26px;align-items:center;flex-wrap:wrap}
+    #delivery-review .dr-note {font-size:13px;color:#534969;line-height:1.8;margin:16px 0 0}
+    #delivery-review a {text-underline-offset:4px;font-weight:750}
+    #delivery-review .dr-clip {font-weight:750;font-size:14px}
+    #delivery-review .dr-fallback {padding:14px;margin:14px 0 0;background:white;line-height:1.8;user-select:text}
+    @media(max-width:760px) {
+      #delivery-review {scroll-margin-top:80px}
+      #delivery-review .dr-cases,#delivery-review .dr-track {grid-template-columns:1fr}
+      #delivery-review .dr-track li {grid-template-columns:35px 52px 1fr;align-items:center;gap:10px;padding:0 0 14px}
+      #delivery-review .dr-track li:before {width:3px;height:100%;top:18px}
+      #delivery-review .dr-track li:last-child {padding-bottom:0}
+      #delivery-review .dr-track b {margin:0}
+      #delivery-review summary {padding:16px}
+      #delivery-review .dr-copy {gap:12px}
+    }
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -29,6 +68,7 @@
         <div class="hero-actions">
           <button class="button primary" type="button" data-refresh-update>↻ 更新数据</button>
           <button class="button ghost" type="button" data-open-composer>＋ 记一个想做的需求</button>
+          <a class="button" href="#delivery-review">全栈交付复盘 ↓</a>
         </div>
         <p class="hero-note" id="hero-source">数据口径：GitLab 合并请求 · 正在确认数据时间</p>
       </div>
@@ -52,6 +92,51 @@
         <span aria-hidden="true">一个真问题，一次真改变 ✦</span>
       </div>
     </section>
+
+    <section class="section-shell" id="delivery-review" aria-labelledby="delivery-review-title">
+      <p class="dr-tag">全栈交付复盘　/　2026.07.01 — 10.30</p>
+      <h2 id="delivery-review-title"><em>4 周</em>，从首位交付者到第 4 位</h2>
+      <p class="dr-intro">产品经理和设计师借助盈米本体直接实现需求、修复问题并自测，研发和测试同事负责代码审查、测试与发布把关。共创看板记录了 <b>8 项需求，5 项记为上线，其中 2 项涉及前端和服务端。</b></p>
+      <ol class="dr-track" aria-label="4 位成员首次有记录的生产主干合并日期">
+        <li><b>1</b><time datetime="2026-08-05">08.05</time><strong>小组人数分两种口径展示</strong></li>
+        <li><b>2</b><time datetime="2026-08-13">08.13</time><strong>文章图片可放大、缩放</strong></li>
+        <li><b>3</b><time datetime="2026-08-19">08.19</time><strong>投顾页适配电脑宽屏</strong></li>
+        <li><b>4</b><time datetime="2026-09-02">09.02</time><strong>两款保险新品落地页</strong></li>
+      </ol>
+      <div class="dr-cases">
+        <details>
+          <summary><span><strong>3 小时 39 分</strong>产品经理推动前后端改动当天合入主干</span></summary>
+          <p>同一策略下，用户可分别查看开启计划人数和在投人数。8 月 5 日 15:03 首次提交合并请求，15:46 前后端完成测试分支合并，18:42 两端均合入生产主干。这段时间从提交算起，不含需求分析和前期开发。</p>
+        </details>
+        <details>
+          <summary><span><strong>2 款产品，测试一次通过</strong>设计师一批交付保险页面及配套服务改动</span></summary>
+          <p>复用既有页面结构，设计师借助本体生成两款新品页面及服务端改动，先自行走查并修改 3 至 4 轮，再交由研发审查、测试。设计至代码合并约 4 个工作日，测试阶段反馈 0 个缺陷。<a href="../designer-ontology-insurance-delivery-2026-09-07/">查看交付复盘 ↗</a></p>
+        </details>
+      </div>
+      <div class="dr-copy">
+        <button class="button primary" type="button" id="dr-copy-button">复制团队成果</button>
+        <a href="#trace">核对需求与合并记录 ↓</a>
+        <span role="status" class="dr-clip" id="dr-status"></span>
+      </div>
+      <p hidden id="dr-text" class="dr-fallback">2026 年下半年，团队将盈米本体用于真实需求交付，产品经理与设计师直接参与代码实现、自测和修复，研发与测试团队把关审查及发布。从 8 月 5 日到 9 月 2 日，4 周内先后有 4 位成员完成生产主干合并。截至 10 月 30 日，共创看板记录 5 项上线需求，其中 2 项同时涉及前端和服务端。小组人数展示改造从首次提交到前后端合入生产主干约 3 小时 39 分，两款保险新品页面一次通过测试。</p>
+      <p class="dr-note">时间线按每位成员首次可查的生产主干合并日期排列。看板将 4 项生产合并与 1 项经人工核实的移动端表格横滑计为上线，合并时间与实际部署时间可能不同。两款保险页面按同一需求计。以上为阶段复盘，不随下方实时数据更新。</p>
+    </section>
+    <script>
+      document.getElementById('dr-copy-button').addEventListener('click', async function () {
+        const p = document.getElementById('dr-text'), status = document.getElementById('dr-status');
+        try {
+          await navigator.clipboard.writeText(p.textContent.trim());
+          status.textContent = '已复制团队成果';
+        } catch {
+          p.hidden = false;
+          const range = document.createRange();
+          range.selectNodeContents(p);
+          const sel = window.getSelection();
+          if (sel) { sel.removeAllRanges(); sel.addRange(range); }
+          status.textContent = '请复制下方文字';
+        }
+      });
+    </script>
 
     <section class="stats section-shell" aria-labelledby="stats-title">
       <div class="section-heading compact">
