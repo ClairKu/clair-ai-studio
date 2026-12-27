@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="description" content="产品团队用本体推动用户痛点解决的共创作战台。" />
   <meta name="theme-color" content="#17151f" />
-  <title>痛点消消乐｜产品共创作战台</title>
-  <link rel="stylesheet" href="./styles.css" />
+  <title>痛点消消乐｜产品与设计团队年度交付看板</title>
+  <link rel="stylesheet" href="./styles.css?v=20261228.2" />
   <style>
     #delivery-review {scroll-margin-top:64px;padding-block:clamp(44px,5vw,76px);background:#ece7ff;isolation:isolate}
     #delivery-review .dr-tag {font-size:12px;font-weight:820;letter-spacing:.07em;color:#5c40bd;margin:0 0 15px}
@@ -96,13 +96,23 @@
       <div class="hero-copy">
         <p class="eyebrow">PRODUCT TEAM × ONTOLOGY</p>
         <h1 id="hero-title">让小痛点，<br /><span class="scribble">不再等大版本</span></h1>
-        <p class="hero-lead" id="hero-lead">正在加载最新战报。</p>
+        <p class="hero-lead" id="hero-lead">正在加载团队数据。</p>
         <div class="hero-actions">
           <button class="button primary" type="button" data-refresh-update>↻ 更新数据</button>
           <button class="button ghost" type="button" data-open-composer>＋ 记一个想做的需求</button>
-          <a class="button" href="#mr-review">查看年度 AI 交付 ↓</a>
-          <a class="button" href="#delivery-review">全栈交付复盘 ↓</a>
+          <a class="button" href="#mr-review">年度成果 ↓</a>
+          <a class="button" href="#delivery-review">交付里程碑 ↓</a>
         </div>
+        <section class="refresh-result" id="refresh-result" aria-live="polite" hidden>
+        <div class="refresh-result-head">
+          <span id="refresh-result-badge">核验中</span>
+          <strong id="refresh-result-title">正在取最新进展</strong>
+        </div>
+        <p id="refresh-result-message">正在核对已发布数据。</p>
+        <div class="refresh-extra" id="refresh-extra" hidden>
+          <button class="text-button" type="button" id="force-recompute">数据还不够新？回内网重算一次 →</button>
+        </div>
+      </section>
         <p class="hero-note" id="hero-source">数据口径：GitLab 合并请求 · 正在确认数据时间</p>
       </div>
       <div class="hero-visual" aria-label="用户痛点消除行动">
@@ -121,41 +131,33 @@
       <div class="marquee-track">
         <span>一个真问题，一次真改变 ✦</span>
         <span>小需求也值得被看见 ✦</span>
-        <span>从想法到上线，PM 也能端到端 ✦</span>
+        <span>产品与设计，直接参与实现 ✦</span>
         <span aria-hidden="true">一个真问题，一次真改变 ✦</span>
       </div>
     </section>
 
     <section id="mr-review" aria-labelledby="mq-title">
-      <p class="mq-tag">产品与设计团队　/　年度 AI 交付复盘　/　2026.01.01 — 12.27</p>
-      <h2 id="mq-title"><b>7 人全部</b>参与 AI 交付，形成 <b>3 种</b>实践模式</h2>
-      <p class="mq-deck">团队将产品交付延伸到页面和接口开发、顾问工具编写与独立建站。按业务目标归纳为 10 组实践，其中 8 组有代码合并请求记录，另 2 组为顾问工具和产品介绍网站。</p>
+      <p class="mq-tag" id="review-period"></p>
+      <h2 id="mq-title"></h2>
+      <p class="mq-deck" id="review-deck"></p>
       <div class="mq-methods">
         <article><h3>01　产品与研发协作开发</h3><p>产品和设计直接实现页面、接口或数据逻辑，完成自测并提交代码。由研发把关主干合并。</p></article>
         <article><h3>02　把业务方法写成 Skills</h3><p>产品参与编写顾问 Skills，将一线服务步骤整理成供顾问调用的工具。</p></article>
         <article><h3>03　用自研平台搭建网站</h3><p>用 AI 实验室制作其产品介绍网站，把网页搭建和自家产品的实际使用结合起来。</p></article>
       </div>
-      <div class="mq-types"><strong>5 类需求</strong><span>业务规则与接口</span><span>交互体验与兼容</span><span>页面与网站</span><span>运营数据与权限</span><span>顾问工具</span></div>
-      <h3 class="mq-sub">5 位成员在 3 个仓库发起 45 条合并请求</h3>
-      <p class="mq-deck">已合并的 36 条中，10 条进入主干，合并人均与发起人不同。</p>
-      <div class="mq-chart">
-      <div class="mq-series"><h3>全部 45 条请求</h3><div aria-hidden="true"><i style="flex:36"></i><i style="flex:5"></i><i style="flex:4"></i></div><p><span>已合并 <b>36</b></span><span>开放中 <b>5</b></span><span>已关闭 <b>4</b></span></p></div>
-      <div class="mq-series mq-targets"><h3>已合并的 36 条请求</h3><div aria-hidden="true"><i style="flex:10"></i><i style="flex:25"></i><i style="flex:1"></i></div><p><span>主干 <b>10</b></span><span>测试 <b>25</b></span><span>预发布 <b>1</b></span></p></div>
-      </div>
-      <p class="mq-note">全员参与按实际产出统计，含团队补充的两项非代码仓库成果。10 组为业务归类，含待合并事项。代码数据只统计 7 位成员在可见仓库中本人发起的合并请求。以仓库和请求编号去重，包含已关闭的请求。同一项需求可有多条请求，合并数不能直接当作上线数。下方保留 7 至 10 月的阶段复盘。</p>
-      <div class="mq-nav"><a href="#delivery-review">回看阶段交付案例 ↓</a><a href="#trace">查阅需求与发布记录 ↓</a></div>
+      <div class="mq-types" id="review-types"></div>
+      <h3 class="mq-sub" id="mr-totals"></h3>
+      <p class="mq-deck" id="mr-explain"></p>
+      <div class="mq-chart" id="mr-charts"></div>
+      <p class="mq-note" id="mr-note"></p>
+      <div class="mq-nav"><a href="#team">查看团队参与 ↓</a><a href="#trace">按进度查需求 ↓</a><a href="#criteria">查看统计口径 ↓</a></div>
     </section>
 
     <section class="section-shell" id="delivery-review" aria-labelledby="delivery-review-title">
-      <p class="dr-tag">全栈交付复盘　/　2026.07.01 — 10.30</p>
-      <h2 id="delivery-review-title"><em>4 周</em>，从首位交付者到第 4 位</h2>
-      <p class="dr-intro">产品经理和设计师借助盈米本体直接实现需求、修复问题并自测，研发和测试同事负责代码审查、测试与发布把关。共创看板记录了 <b>8 项需求，5 项记为上线，其中 2 项涉及前端和服务端。</b></p>
-      <ol class="dr-track" aria-label="4 位成员首次有记录的生产主干合并日期">
-        <li><b>1</b><time datetime="2026-08-05">08.05</time><strong>小组人数分两种口径展示</strong></li>
-        <li><b>2</b><time datetime="2026-08-13">08.13</time><strong>文章图片可放大、缩放</strong></li>
-        <li><b>3</b><time datetime="2026-08-19">08.19</time><strong>投顾页适配电脑宽屏</strong></li>
-        <li><b>4</b><time datetime="2026-09-02">09.02</time><strong>两款保险新品落地页</strong></li>
-      </ol>
+      <p class="dr-tag" id="delivery-period"></p>
+      <h2 id="delivery-review-title"></h2>
+      <p class="dr-intro" id="milestone-intro"></p>
+      <ol class="dr-track" id="milestones" aria-label="各组实践首次查见主干合并的日期"></ol>
       <div class="dr-cases">
         <details>
           <summary><span><strong>3 小时 39 分</strong>产品经理推动前后端改动当天合入主干</span></summary>
@@ -171,8 +173,8 @@
         <a href="#trace">核对需求与合并记录 ↓</a>
         <span role="status" class="dr-clip" id="dr-status"></span>
       </div>
-      <p hidden id="dr-text" class="dr-fallback">2026 年下半年，团队将盈米本体用于真实需求交付，产品经理与设计师直接参与代码实现、自测和修复，研发与测试团队把关审查及发布。从 8 月 5 日到 9 月 2 日，4 周内先后有 4 位成员完成生产主干合并。截至 10 月 30 日，共创看板记录 5 项上线需求，其中 2 项同时涉及前端和服务端。小组人数展示改造从首次提交到前后端合入生产主干约 3 小时 39 分，两款保险新品页面一次通过测试。</p>
-      <p class="dr-note">时间线按每位成员首次可查的生产主干合并日期排列。看板将 4 项生产合并与 1 项经人工核实的移动端表格横滑计为上线，合并时间与实际部署时间可能不同。两款保险页面按同一需求计。以上为阶段复盘，不随下方实时数据更新。</p>
+      <p hidden id="dr-text" class="dr-fallback"></p>
+      <p class="dr-note">每组仅展示首次可核实的主干合并时间。图片预览与保险新品由研发另发主干合并请求。合入主干与生产部署分别记录。</p>
     </section>
     <script>
       document.getElementById('dr-copy-button').addEventListener('click', async function () {
@@ -195,36 +197,22 @@
       <div class="section-heading compact">
         <div>
           <p class="eyebrow">THE SCORE · 累计战绩</p>
-          <h2 id="stats-title">用户已经得到什么</h2>
+          <h2 id="stats-title">从业务实践到主干合并</h2>
         </div>
       </div>
       <div class="score-grid" id="score-grid" aria-live="polite"></div>
 
-      <section class="refresh-result" id="refresh-result" aria-live="polite" hidden>
-        <div class="refresh-result-head">
-          <span id="refresh-result-badge">核验中</span>
-          <strong id="refresh-result-title">正在取最新进展</strong>
-        </div>
-        <div class="refresh-counts" id="refresh-counts" hidden>
-          <div><span>新提交</span><b id="refresh-new-submitted">0</b></div>
-          <div><span>在途</span><b id="refresh-pending-release">0</b></div>
-          <div><span>新上线</span><b id="refresh-new-released">0</b></div>
-        </div>
-        <p id="refresh-result-message">正在检查上次截止点之后的新需求与状态变化。</p>
-        <div class="refresh-extra" id="refresh-extra" hidden>
-          <button class="text-button" type="button" id="force-recompute">数据还不够新？回内网重算一次 →</button>
-        </div>
-      </section>
+      
     </section>
 
-    <section class="team section-shell" aria-labelledby="team-title">
+    <section id="team" class="team section-shell" aria-labelledby="team-title">
       <div class="section-heading compact">
         <div>
           <p class="eyebrow">TEAM ENERGY · 共创能量</p>
-          <h2 id="team-title">有人跑通，也等你首发</h2>
+          <h2 id="team-title">团队交付覆盖</h2>
         </div>
       </div>
-      <div class="achiever-grid" id="achiever-grid"></div>
+      <div id="members" class="pulse-names"></div><div class="achiever-grid" id="achiever-grid"></div>
       <div class="starter-dock" id="starter-dock"></div>
     </section>
 
@@ -232,16 +220,11 @@
       <div class="section-heading compact">
         <div>
           <p class="eyebrow">DEMAND MAP · 需求组合</p>
-          <h2 id="map-title">不只看多少，还要看为何而做</h2>
+          <h2 id="map-title">这次解决了哪些问题</h2>
         </div>
         <strong class="map-summary" id="map-summary">正在整理需求分布。</strong>
       </div>
-      <div class="quadrant-wrap">
-        <span class="axis-label axis-y-top">必须尽快 ↑</span>
-        <span class="axis-label axis-y-bottom">日常改善 ↓</span>
-        <div class="quadrant-grid" id="quadrant-grid"></div>
-        <div class="axis-x"><span>← 用户牵引</span><span>团队牵引 →</span></div>
-      </div>
+      <div class="quadrant-grid" id="quadrant-grid"></div>
       <p class="section-note" id="map-note"></p>
     </section>
 
@@ -249,15 +232,18 @@
       <div class="section-heading compact">
         <div>
           <p class="eyebrow">TRACE · 链路追溯</p>
-          <h2 id="trace-title">每个需求，从 MR 到上线单</h2>
+          <h2 id="trace-title">逐项查看交付进度</h2>
         </div>
         <div class="trace-controls">
           <div class="chip-row" id="trace-filters" role="group" aria-label="按状态筛选">
-            <button class="chip is-on" type="button" data-trace-filter="all">全部</button>
-            <button class="chip" type="button" data-trace-filter="released">已上线</button>
-            <button class="chip" type="button" data-trace-filter="open">在途</button>
+            <button type="button" class="chip is-on" data-trace-filter="all">全部</button>
+            <button type="button" class="chip" data-trace-filter="main">有主干记录</button>
+            <button type="button" class="chip" data-trace-filter="test">仅测试</button>
+            <button type="button" class="chip" data-trace-filter="open">尚未合并</button>
+            <button type="button" class="chip" data-trace-filter="other">工具与网站</button>
           </div>
-          <label class="trace-person"><span>按人</span><select id="trace-person" aria-label="按人筛选"></select></label>
+          <label class="trace-person"><span>按需求类型</span><select id="trace-kind" aria-label="按需求类型筛选"></select></label>
+          
         </div>
       </div>
       <div class="trace-list" id="trace-list" aria-live="polite"></div>
@@ -267,7 +253,7 @@
     <section class="value section-shell" aria-labelledby="value-title">
       <div class="value-copy">
         <p class="eyebrow">TIME TO VALUE · 交付节奏</p>
-        <h2 id="value-title">从提出到用户拿到，要多久</h2>
+        <h2 id="value-title">发起请求后，多久合入主干</h2>
       </div>
       <div class="value-grid" id="value-grid"></div>
     </section>
@@ -293,7 +279,7 @@
           <button class="button primary" type="button" data-open-composer>＋ 记一个想做的需求</button>
         </div>
       </div>
-      <p class="section-note">这里只存在你自己的浏览器里，方便随手记。<b>不计入上面的战绩</b>——战绩一律以 GitLab 上真实发生的合并为准。</p>
+      <p class="section-note">这里只存在你自己的浏览器里，方便随手记。<b>不会计入团队交付统计。</b></p>
 
       <form class="demand-composer" id="demand-composer" hidden>
         <div class="composer-head">
@@ -303,7 +289,7 @@
         <div class="form-grid">
           <label class="field field-wide"><span>用户想要什么 <b>*</b></span><input id="demand-title" name="title" maxlength="60" required placeholder="一句话说清用户遇到的问题" /></label>
           <label class="field field-wide"><span>补充信息</span><textarea id="demand-detail" name="detail" rows="3" maxlength="240" placeholder="场景、影响范围、参考链接或为什么现在要做"></textarea></label>
-          <label class="field"><span>选择 PM <b>*</b></span><select id="demand-pm" name="person_id" required></select></label>
+          <label class="field"><span>选择成员 <b>*</b></span><select id="demand-pm" name="person_id" required></select></label>
           <label class="field"><span>需求类型 <b>*</b></span><select id="demand-category" name="category" required>
             <option value="user_request">用户想要</option>
             <option value="important">重要建设</option>
@@ -328,7 +314,7 @@
       <div class="section-heading compact">
         <div>
           <p class="eyebrow">PAIN-OFF WALL · 已发生的改变</p>
-          <h2 id="wall-title">这些痛点，正在消失</h2>
+          <h2 id="wall-title">产品改进与工具成果</h2>
         </div>
         <button class="button mini" type="button" id="celebrate-button">为行动鼓掌 ✦</button>
       </div>
@@ -357,7 +343,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <div class="confetti" id="confetti" aria-hidden="true"></div>
-  <script src="./data/fallback-data.js"></script>
-  <script src="./app.js" type="module"></script>
+  <script src="./data/fallback-data.js?v=20261228.2"></script>
+  <script src="./app.js?v=20261228.2" type="module"></script>
 </body>
 </html>

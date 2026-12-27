@@ -1,14 +1,4 @@
-/**
- * 痛点消消乐 · 前端
- *
- * 数据只有一个方向：内网 agent 取数 → 中继 Worker / GitHub Pages → 这里读。
- * 页面从不直接连内网，也不持有任何取数凭据。
- *
- * 「更新数据」分两步：
- *   1. 先拉一次最新已发布快照（任何人、任何网络都能做，不要口令）
- *   2. 快照过期、或用户主动要求时，才凭口令让中继排一个刷新请求，等内网 agent 回填
- */
-
+/* The checked annual dataset is independent of the older branch-level feed. */
 const STORAGE_KEY = "pain-off-wishlist-v1";
 const PASSCODE_KEY = "pain-off-passcode";
 const RELAY_CONFIG_URL = "./data/relay-config.json";
@@ -17,36 +7,13 @@ const JOB_POLL_MS = 3000;
 const JOB_TIMEOUT_MS = 10 * 60 * 1000;
 const DAY_MS = 86400000;
 
-const LANDED = new Set(["released", "impact_confirmed"]);
-const STATUS_LABELS = {
-  submitted: "已提交",
-  building: "已提交", // 旧快照兼容：building 已并入「已提交」
-  merged: "已合并",
-  released: "已上线",
-  impact_confirmed: "效果确认",
-  unknown: "待确认",
-};
 const CATEGORY_META = {
   urgent_bug: { title: "紧急 BUG", kicker: "用户牵引 × 必须尽快", symbol: "!" },
   important: { title: "重要建设", kicker: "团队牵引 × 必须尽快", symbol: "◆" },
   user_request: { title: "用户想要", kicker: "用户牵引 × 日常改善", symbol: "♥" },
   surprise: { title: "惊喜探索", kicker: "团队牵引 × 日常改善", symbol: "✦" },
 };
-const CATEGORY_ORDER = ["urgent_bug", "important", "user_request", "surprise"];
-const CRITERIA_LABELS = {
-  submitted: "累计提交",
-  released: "累计上线",
-  dedupe: "去重",
-  end_to_end: "端到端",
-  window: "统计区间",
-  trace: "链路追溯",
-};
-
 const $ = (selector) => document.querySelector(selector);
-
-const EMBEDDED_BASELINES = (window.DEMAND_PULSE_DATA?.records || [])
-  .filter((record) => record.verified_baseline === true);
-const EMBEDDED_DEMANDS = new Map((window.DEMAND_PULSE_DATA?.demands || []).map((demand) => [demand.id, demand]));
 
 const escapeHtml = (value = "") => String(value)
   .replaceAll("&", "&amp;")
@@ -60,8 +27,8 @@ const formatDate = (value, withYear = false) => {
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return value;
   return new Intl.DateTimeFormat("zh-CN", withYear
-    ? { year: "numeric", month: "2-digit", day: "2-digit" }
-    : { month: "2-digit", day: "2-digit" }).format(date);
+    ? { timeZone: "Asia/Shanghai",year: "numeric", month: "2-digit", day: "2-digit" }
+    : {timeZone:"Asia/Shanghai", month: "2-digit", day: "2-digit" }).format(date);
 };
 
 function formatAge(value) {
@@ -74,115 +41,22 @@ function formatAge(value) {
   return `${Math.round(minutes / (60 * 24))} 天前`;
 }
 
-/* ---------------------------------------------------------------- 数据加载 */
 
-/**
- * 老快照（v1）只有 records，没有汇总；新快照（v2）由内网 agent 从 GitLab 算好。
- * 这里统一成一种形状，页面下面就不用再关心版本了。
- */
-function normalize(raw) {
-  if (!raw || typeof raw !== "object") return null;
-  const people = Array.isArray(raw.people) ? raw.people : [];
-  const records = Array.isArray(raw.records) ? raw.records : [];
-
-  if (raw.schema_version === "product-demand-pulse/v2" && raw.summary) {
-    const normalized = {
-      ...raw,
-      summary: { ...raw.summary },
-      people: people.map((person) => ({ ...person })),
-      records: records.map((record) => ({ ...record })),
-      demands: (Array.isArray(raw.demands) ? raw.demands : []).map((demand) => ({ ...demand })),
-    };
-
-    // 兼容尚未刷新到新口径的中继快照：用页面内置的已核验历史基线补齐，
-    // 这样修复发布后无需等待下一次内网取数，且未来新快照已包含基线时不会重复计算。
-    for (const baseline of EMBEDDED_BASELINES) {
-      let record = normalized.records.find((item) => item.id === baseline.id);
-      if (!record) {
-        record = { ...baseline, in_scope: true };
-        normalized.records.push(record);
-      }
-
-      const wasSubmitted = record.in_scope !== false;
-      const wasReleased = wasSubmitted && LANDED.has(record.status);
-      record = Object.assign(record, { ...baseline, in_scope: true });
-      const isReleased = LANDED.has(record.status);
-
-      const person = normalized.people.find((item) => item.id === record.person_id);
-      if (person) {
-        if (!wasSubmitted) person.submitted = (person.submitted || 0) + 1;
-        if (!wasReleased && isReleased) person.released = (person.released || 0) + 1;
-        person.in_flight = Math.max(0, (person.submitted || 0) - (person.released || 0));
-        person.end_to_end = (person.released || 0) > 0;
-      }
-
-      const baselineDemand = EMBEDDED_DEMANDS.get(baseline.demand_id);
-      if (baselineDemand) {
-        const demand = normalized.demands.find((item) => item.id === baseline.demand_id);
-        if (demand) Object.assign(demand, baselineDemand);
-        else normalized.demands.push({ ...baselineDemand });
-      }
-    }
-
-    normalized.summary = {
-      submitted: normalized.people.reduce((sum, person) => sum + (person.submitted || 0), 0),
-      released: normalized.people.reduce((sum, person) => sum + (person.released || 0), 0),
-      in_flight: normalized.people.reduce((sum, person) => sum + (person.in_flight || 0), 0),
-      end_to_end_people: normalized.people.filter((person) => person.end_to_end).length,
-    };
-    normalized.meta = {
-      ...normalized.meta,
-      source_of_truth: window.DEMAND_PULSE_DATA?.meta?.source_of_truth || normalized.meta?.source_of_truth,
-      headline: `${normalized.summary.submitted} 个已提交，${normalized.summary.released} 个已上线，${normalized.summary.end_to_end_people} 位 PM 完成端到端交付。`,
-    };
-    normalized.criteria = {
-      ...(normalized.criteria || {}),
-      submitted: window.DEMAND_PULSE_DATA?.criteria?.submitted || normalized.criteria?.submitted,
-    };
-    return normalized;
-  }
-
-  const counted = records.filter((item) => item.unique !== false);
-  const released = counted.filter((item) => LANDED.has(item.status));
-  return {
-    schema_version: "product-demand-pulse/v1",
-    meta: {
-      ...(raw.meta || {}),
-      generated_at: raw.meta?.cutoff || null,
-      source_of_truth: "人工登记",
-      stale_after_minutes: raw.meta?.stale_after_minutes || 180,
-    },
-    summary: {
-      submitted: counted.length,
-      released: released.length,
-      in_flight: counted.length - released.length,
-      end_to_end_people: new Set(released.map((item) => item.person_id)).size,
-    },
-    people: people.map((person) => {
-      const mine = counted.filter((item) => item.person_id === person.id);
-      const mineReleased = mine.filter((item) => LANDED.has(item.status));
-      return {
-        ...person,
-        submitted: mine.length,
-        released: mineReleased.length,
-        in_flight: mine.length - mineReleased.length,
-        end_to_end: mineReleased.length > 0,
-      };
-    }),
-    demands: counted.map((item, index) => ({
-      id: item.id || `L${index}`,
-      person_id: item.person_id,
-      submitted_at: item.submitted_at,
-      released_at: item.released_at || null,
-      status: item.status,
-    })),
-    records,
-    criteria: raw.criteria || { submitted: "人工登记的需求条目。" },
-  };
+const offline=false;
+const stateLabels={main:"有主干记录",test:"仅合入测试",open:"尚未合并",site:"已完成建站",skills:"参与编写"};
+const total=a=>a.reduce((x,y)=>x+y,0);
+const isOther=d=>d.stage==="skills"||d.stage==="site";
+const countStage=(d,s)=>d.demands.filter(row=>row.stage===s).length;
+function normalize(raw){
+ if(!raw||raw.schema_version!=="product-demand-pulse/team-v3"||!Number.isFinite(Date.parse(raw.meta?.generated_at))||!Number.isInteger(raw.team_size)||!Array.isArray(raw.demands)||!raw.demands.length||!raw.summary||!raw.cycle||!Array.isArray(raw.types)||!Array.isArray(raw.milestones))return null;
+ if(new Set(raw.demands.map(r=>r.id)).size!==raw.demands.length||raw.demands.some(d=>!/^work-\d+$/.test(d.id)||!Object.hasOwn(stateLabels,d.stage)||!raw.types[d.type]))return null;
+ const n=raw.summary;
+ if(![n.submitted,n.merged,n.master,n.test,n.staging,n.closed,n.opened,n.authors,n.participants,n.supplemental].every(x=>Number.isInteger(x)&&x>=0))return null;
+ if(!n.submitted||!n.merged||n.submitted!==n.merged+n.closed+n.opened||n.merged!==n.master+n.test+n.staging||n.groups!==raw.demands.length||n.with_main!==countStage(raw,"main")||n.non_repo!==raw.demands.filter(isOther).length||n.authors>n.participants||n.participants>raw.team_size||raw.milestones.length!==n.with_main||!Array.isArray(n.by_type)||n.by_type.length!==raw.types.length||total(n.by_type)!==n.submitted)return null;
+ return raw;
 }
-
 async function fetchJson(url, init) {
-  const response = await fetch(url, { cache: "no-store", ...init });
+  const response = await fetch(url, { cache: "no-store", signal: AbortSignal.timeout(6500), ...init });
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
   return response.json();
 }
@@ -198,26 +72,24 @@ async function loadRelayConfig() {
   }
 }
 
-/** 中继上的快照最新（内网一算完就推过去），Pages 上那份是兜底，内置数据是最后一道。 */
-async function loadSnapshot() {
-  if (relayBase) {
-    try {
-      return { data: normalize(await fetchJson(`${relayBase}/snapshot?v=${Date.now()}`)), origin: "relay" };
-    } catch (error) {
-      /* 中继不可用就往下走 */
-    }
-  }
-  try {
-    return { data: normalize(await fetchJson(`${SNAPSHOT_URL}?v=${Date.now()}`)), origin: "pages" };
-  } catch (error) {
-    return { data: normalize(window.DEMAND_PULSE_DATA), origin: "builtin" };
-  }
+
+let feedWarning="";
+async function loadSnapshot(){
+ if(offline)return {data,origin:"private"};
+ const sources=[["pages",SNAPSHOT_URL]];
+ if(relayBase)sources.push(["relay",relayBase+"/snapshot"]);
+ const reads=await Promise.allSettled(sources.map(async ([origin,url])=>({origin,raw:await fetchJson(url+"?v="+Date.now())})));
+ const candidates=reads.flatMap(r=>r.status==="fulfilled"?[{origin:r.value.origin,raw:r.value.raw,data:normalize(r.value.raw)}]:[]);
+ const versions=candidates.filter(v=>v.data&&!v.data.private);
+ const stamp=v=>Date.parse(v.meta.generated_at);
+ let top={data,origin:dataOrigin};
+ for(const v of versions)if((stamp(v.data)>stamp(top.data)&&stamp(v.data)<Date.now()+300000)||(stamp(v.data)===stamp(top.data)&&top.origin==="builtin"))top=v;
+ feedWarning=!versions.length?"未取得可用的年度更新，继续显示已核验的本地副本。":candidates.some(v=>!v.data&&Date.parse(v.raw?.meta?.generated_at)>stamp(top.data))?"检测到不同口径的新记录，尚未并入年度数据。":"";
+ return top;
 }
-
-/* ---------------------------------------------------------------- 状态 */
-
-let data = normalize(window.DEMAND_PULSE_DATA) || { meta: {}, summary: {}, people: [], demands: [], records: [] };
-let dataOrigin = "builtin";
+let data=normalize(window.DEMAND_PULSE_DATA);
+if(!data)throw Error("年度数据校验未通过");
+let dataOrigin=offline?"private":"builtin";
 let wishlist = loadWishlist();
 let refreshing = false;
 
@@ -236,236 +108,101 @@ function saveWishlist() {
   renderQuadrants();
 }
 
+// Only the local wish list needs assignee slots. Preserve old local IDs.
+const localSlots=["P01","P02","P04","P05","P06","P07","P08"].map((id,i)=>({id,display_name:"成员 "+(i+1),avatar:"✦"}));
 function personById(id) {
-  return (data.people || []).find((person) => person.id === id);
+  return localSlots.find((person) => person.id === id);
 }
 
-function isStale() {
-  const generatedAt = data.meta?.generated_at || data.meta?.cutoff;
-  if (!generatedAt) return true;
-  const limit = (data.meta?.stale_after_minutes || 180) * 60000;
-  return Date.now() - new Date(generatedAt).getTime() > limit;
+
+function isStale(){return Date.now()-Date.parse(data.meta.generated_at)>data.meta.stale_after_minutes*60000;}
+const stampText=v=>new Intl.DateTimeFormat("zh-CN",{timeZone:"Asia/Shanghai",hourCycle:"h23",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit"}).format(new Date(v));
+const shortDate=v=>stampText(v).slice(5,10).replace("/","月")+"日";
+const fill=(id,txt)=>$(id).textContent=txt;
+function renderMeta(){
+ const at=data.meta.generated_at, stamp=stampText(at);
+ fill("#freshness-label",shortDate(at)+" "+stamp.slice(-5)+" 核验");
+ $("#freshness-chip").dataset.state=isStale()?"stale":"fresh";
+ $("#freshness-chip").title=stamp+"（北京时间） · "+formatAge(at);
+ fill("#cutoff-label","核验于 "+stamp+" · 北京时间");
+ fill("#hero-source","GitLab 核验于 "+stamp+"（北京时间） · "+(offline?"内部明细":"团队汇总")+" · 业务成果含人工补充");
+ const current=$("#demand-pm").value;
+ $("#demand-pm").innerHTML=localSlots.map(p=>'<option value="'+escapeHtml(p.id)+'">'+escapeHtml(p.display_name)+'</option>').join("");
+ if(personById(current))$("#demand-pm").value=current;
+ if(offline){document.querySelectorAll("[data-refresh-update]").forEach(b=>b.hidden=true);}
+}
+function renderStats(){
+ const n=data.summary, period=data.meta.window_start.replaceAll("-",".")+" — "+stampText(data.meta.generated_at).slice(5,10).replace("/",".");
+ const stats=[["业务实践",n.groups,"paper",data.types.length+" 类需求 · 3 种交付方式"],["有主干记录的实践",n.with_main,"acid","按业务目标归组，含研发另发请求"],["参与 AI 交付的成员",n.participants+"/"+data.team_size,"cyan",n.authors+" 人发起 MR，另 "+(n.participants-n.authors)+" 人参与工具与建站"]];
+ $("#score-grid").innerHTML=stats.map(([title,v,tone,desc])=>'<article class="score-card '+tone+'"><span>'+title+'</span><strong>'+v+'</strong><small>'+desc+'</small></article>').join("");
+ fill("#hero-lead",n.participants+" 位产品与设计成员，"+n.groups+" 组 AI 交付实践。"+n.authors+" 人在 "+n.repos+" 个仓库发起 "+n.submitted+" 条合并请求，"+n.merged+" 条已合并，其中 "+n.master+" 条进入主干。");
+ fill("#impact-stamp",n.participants+" / "+data.team_size+" 人参与");
+ fill("#review-period","产品与设计团队　/　年度 AI 交付复盘　/　"+period);
+ $("#mq-title").innerHTML="<b>"+n.participants+" 人"+(n.participants===data.team_size?"全部":"")+"</b>参与 AI 交付，形成 <b>3 种</b>实践模式";
+ fill("#review-deck","按业务目标归纳为 "+n.groups+" 组实践。"+(n.groups-n.non_repo)+" 组有代码合并请求记录，"+n.non_repo+" 组为顾问工具和产品介绍网站。");
+ $("#review-types").innerHTML="<strong>"+data.types.length+" 类需求</strong>"+data.types.map(t=>"<span>"+escapeHtml(t)+"</span>").join("");
+ fill("#mr-totals",n.authors+" 位成员在 "+n.repos+" 个仓库发起 "+n.submitted+" 条合并请求");
+ fill("#mr-explain","其中 "+n.merged+" 条已合并，合并占比 "+Number((n.merged/n.submitted*100).toFixed(1))+"%。"+n.master+" 条合入主干，合并人均与发起人不同。");
+ const chart=(title,items,extra)=>'<div class="mq-series '+extra+'"><h3>'+title+'</h3><div aria-hidden="true">'+items.map(([l,v])=>'<i style="flex:'+v+'"></i>').join('')+'</div><p>'+items.map(([l,v])=>'<span>'+l+' <b>'+v+'</b></span>').join("")+'</p></div>';
+ $("#mr-charts").innerHTML=chart("全部 "+n.submitted+" 条请求",[["已合并",n.merged],["开放中",n.opened],["已关闭",n.closed]],"")+chart("已合并的 "+n.merged+" 条请求",[["主干",n.master],["测试",n.test],["预发布",n.staging]],"mq-targets");
+ fill("#mr-note","统计可见仓库中由团队成员发起的全部请求，包含已关闭的请求。不同分支可对应同一组实践。正式上线须单独核实。");
+ fill("#delivery-period","全栈交付里程碑　/　"+period);
+ $("#delivery-review-title").innerHTML="<em>"+n.with_main+" 组</em>实践有主干合并记录";
+ fill("#milestone-intro","其中 "+(n.with_main-n.supplemental)+" 组有产品或设计成员直接发起的主干请求，"+n.supplemental+" 组由研发另发主干请求。单组有主干记录，不代表组内所有改动均已部署。");
+ $("#milestones").innerHTML=data.milestones.map(([date,title],i)=>'<li><b>'+(i+1)+'</b><time>'+escapeHtml(date)+'</time><strong>'+escapeHtml(title)+'</strong></li>').join("");
+ fill("#dr-text","截至 "+shortDate(data.meta.generated_at)+"，我带领产品与设计团队将 AI 用于系统开发、顾问 Skills 编写与自主建站。"+n.participants+" 名成员参与 "+data.types.length+" 类需求，形成 "+n.groups+" 组实践。"+n.authors+" 名成员在 "+n.repos+" 个仓库发起 "+n.submitted+" 条 MR，"+n.merged+" 条已合并，其中 "+n.master+" 条进入主干。群组策略人数改造由同一名产品经理提交前后端改动，从首次提交到两端合入主干仅用 3 小时 39 分。");
 }
 
-/* ---------------------------------------------------------------- 渲染 */
-
-function renderStats() {
-  const summary = data.summary || {};
-  const stats = [
-    { label: "累计提交需求", value: summary.submitted ?? 0, tone: "paper" },
-    { label: "累计上线需求", value: summary.released ?? 0, tone: "acid" },
-    { label: "端到端能力升级", value: `${summary.end_to_end_people ?? 0}人`, tone: "cyan" },
-  ];
-  $("#score-grid").innerHTML = stats.map((item) => `
-    <article class="score-card ${item.tone}">
-      <span>${escapeHtml(item.label)}</span>
-      <strong>${escapeHtml(item.value)}</strong>
-    </article>`).join("");
-  $("#hero-lead").textContent = data.meta?.headline?.replace("位 PM 完成端到端交付", "位产品与设计成员完成端到端交付")
-    || `${summary.submitted ?? 0} 个已提交，${summary.released ?? 0} 个已上线。`;
-  $("#impact-stamp").textContent = `${summary.released ?? 0} 个痛点 OFF`;
+function renderTeam(){
+ const n=data.summary;
+ fill("#team-title",n.participants+" 位成员，3 种交付方式");
+ $("#members").innerHTML='<span>参与覆盖 '+Math.round(n.participants/data.team_size*100)+'%</span><span>发起 MR '+n.authors+' 人</span><span>其他方式交付 '+(n.participants-n.authors)+' 人</span>';
+ const buckets=[[n.authors+" 人","业务系统开发","提交页面、交互、接口和看板代码，研发把关主干合并。"],[countStage(data,"skills")+" 组","顾问 Skills","把顾问业务方法写成可执行工具。"],[countStage(data,"site")+" 组","独立建站","用 AI 实验室完成产品介绍网站。"]];
+ const target=$("#achiever-grid");
+ target.innerHTML=buckets.map(([num,title,desc])=>'<article class="achiever-card"><span class="team-number">'+num+'</span><h3>'+title+'</h3><p>'+desc+'</p></article>').join("");
 }
-
-function renderCriteria() {
-  const criteria = data.criteria || {};
-  $("#criteria-grid").innerHTML = Object.entries(criteria)
-    .filter(([, value]) => typeof value === "string" && value)
-    .map(([key, value]) => `
-      <div class="criteria-item">
-        <dt>${escapeHtml(CRITERIA_LABELS[key] || key)}</dt>
-        <dd>${escapeHtml(value)}</dd>
-      </div>`).join("");
-  $("#criteria-source").textContent = `来源：${data.meta?.source_of_truth || "未标注"}`;
+function renderQuadrants(){
+ $("#quadrant-grid").innerHTML=data.types.map((t,i)=>{
+ const items=data.demands.filter(d=>d.type===i), count=data.summary.by_type[i];
+ return '<section class="quadrant"><header><span class="quadrant-symbol">0'+(i+1)+'</span><div><h3>'+escapeHtml(t)+'</h3><small>'+items.length+' 组 · '+(count?count+' 条 MR':'工具成果')+'</small></div><b>'+items.length+'</b></header>'+items.map(d=>'<a class="map-ticket" data-jump="'+d.id+'" href="#'+d.id+'"><i class="'+(isOther(d)?"other":d.stage)+'"></i><span>'+escapeHtml(d.brief)+'</span><small>'+stateLabels[d.stage]+' ↘</small></a>').join('')+'</section>'
+ }).join('');
+ fill("#map-summary",data.types.length+" 类需求 · "+data.demands.length+" 组实践");
+ fill("#map-note","每组按主要业务目标归类一次，点选可查看进展。个人清单另有 "+wishlist.length+" 个本地想法，未计入统计。");
 }
-
-function renderTeam() {
-  const people = data.people || [];
-  const achievers = people.filter((person) => (person.submitted || 0) > 0)
-    .sort((a, b) => (b.released || 0) - (a.released || 0) || (b.submitted || 0) - (a.submitted || 0));
-  const starters = people.filter((person) => !(person.submitted > 0));
-
-  $("#achiever-grid").innerHTML = achievers.map((person, index) => `
-    <article class="achiever-card">
-      <span class="achiever-rank">${String(index + 1).padStart(2, "0")}</span>
-      <span class="avatar">${escapeHtml(person.avatar || "✦")}</span>
-      <div><h3>${escapeHtml(person.display_name)}</h3><p>${person.released ? "<b>端到端已跑通</b>" : "正在推进首个需求"}</p></div>
-      <dl><div><dt>已提交</dt><dd>${person.submitted || 0}</dd></div><div><dt>已上线</dt><dd>${person.released || 0}</dd></div></dl>
-    </article>`).join("");
-
-  $("#starter-dock").innerHTML = starters.length ? `
-    <div class="starter-copy"><span>READY?</span><b>等待首发</b></div>
-    <div class="starter-people">${starters.map((person) => `
-      <button type="button" data-start-pm="${escapeHtml(person.id)}"><span>${escapeHtml(person.avatar || "✦")}</span><b>${escapeHtml(person.display_name)}</b><small>给 TA 记一个 ＋</small></button>`).join("")}</div>` : "";
+let traceFilter="all",traceType="all";
+function renderTrace(){
+ const kinds=$("#trace-kind");
+ kinds.innerHTML='<option value="all">全部类型</option>'+data.types.map((t,i)=>'<option value="'+i+'">'+escapeHtml(t)+'</option>').join('');
+ kinds.value=traceType;
+ document.querySelectorAll("[data-trace-filter]").forEach(btn=>{const on=traceFilter===btn.dataset.traceFilter;btn.classList.toggle("is-on",on);btn.setAttribute("aria-pressed",String(on))});
+ const rows=data.demands.filter(d=>(traceFilter==="all"||d.stage===traceFilter||traceFilter==="other"&&isOther(d))&&(traceType==="all"||String(d.type)===traceType));
+ $("#trace-list").innerHTML=rows.map(d=>{
+ const statusNote={main:"已查到相关主干合并，不代表全部改动均已部署。",test:"仅核实测试分支合并，尚未核实主干。",open:"已有开放的合并请求，未计为已合并。",site:"团队确认完成建站，未核实对外发布日期。",skills:"已参与业务工具编写，按实际成果统计。"};
+ return '<article class="trace-row" id="'+d.id+'" data-status="'+d.stage+'"><div class="trace-main"><div class="tag-row"><span class="tag stage-'+d.stage+'">'+stateLabels[d.stage]+'</span><span class="tag">'+escapeHtml(data.types[d.type])+'</span></div><h3>'+escapeHtml(d.brief)+'</h3></div><div class="trace-links"><p>'+escapeHtml(d.outcome)+'</p><small>'+statusNote[d.stage]+'</small></div></article>';
+ }).join('')||'<div class="empty-state">当前条件下没有匹配的实践。<button type="button" class="text-button" data-reset-trace>清除筛选</button></div>';
+ fill("#trace-note","显示 "+rows.length+" / "+data.demands.length+" 组。主干记录包含研发补充发起的请求。生产发布单尚未逐项核验，个人明细和内部链接仅见内部版。");
 }
-
-function renderValue() {
-  const cycles = (data.demands || [])
-    .filter((demand) => demand.released_at && demand.submitted_at)
-    .map((demand) => (new Date(demand.released_at) - new Date(demand.submitted_at)) / DAY_MS)
-    .filter((days) => Number.isFinite(days) && days >= 0);
-
-  const average = cycles.length
-    ? `${(cycles.reduce((sum, value) => sum + value, 0) / cycles.length).toFixed(1)}天`
-    : "待积累";
-  const fastest = cycles.length ? `${Math.min(...cycles).toFixed(1)}天` : "待积累";
-
-  const cards = [
-    { symbol: "↯", label: "平均交付周期", value: average, note: "从发起到合入生产主干" },
-    { symbol: "⚡", label: "最快一次", value: fastest, note: cycles.length ? `${cycles.length} 个需求可计算` : "还没有可计算的样本" },
-    { symbol: "∞", label: "在途需求", value: String(data.summary?.in_flight ?? 0), note: "已提交、尚未合入生产主干" },
-  ];
-  $("#value-grid").innerHTML = cards.map((item) => `
-    <article class="value-card"><span>${item.symbol}</span><div><small>${escapeHtml(item.label)}</small><strong>${escapeHtml(item.value)}</strong><em>${escapeHtml(item.note)}</em></div></article>`).join("");
+function resetTrace(){traceFilter="all";traceType="all";renderTrace()}
+document.addEventListener("click",e=>{
+ const jump=e.target.closest("[data-jump]");
+ if(jump){e.preventDefault();resetTrace();document.getElementById(jump.dataset.jump).scrollIntoView({block:"start"});history.replaceState(null,"","#"+jump.dataset.jump);}
+ if(e.target.closest("[data-reset-trace]"))resetTrace();
+});
+$("#trace-kind").onchange=e=>{traceType=e.target.value;renderTrace()};
+function renderWall(){
+ $("#impact-wall").innerHTML=data.demands.filter(d=>d.stage!=="open").map(d=>'<article class="impact-card '+(d.stage==="test"?"moving":"done")+'"><div class="tag-row"><span class="tag">'+escapeHtml(data.types[d.type])+'</span></div><h3>'+escapeHtml(d.brief)+'</h3><p>'+escapeHtml(d.outcome)+'</p><footer><a data-jump="'+d.id+'" href="#'+d.id+'">核对进度 ↑</a><b>'+stateLabels[d.stage]+'</b></footer></article>').join("");
 }
-
-/** 需求类型只有人工登记过才有；GitLab 上的 MR 不带这个字段，所以这张图不等于全量。 */
-function renderQuadrants() {
-  const tagged = [
-    ...(data.records || []).map((item) => ({ ...item, source: "curated" })),
-    ...wishlist.map((item) => ({
-      ...item,
-      person_display: personById(item.person_id)?.display_name || "待认领",
-      pain_category: item.title,
-      public_title: item.title,
-      status: "submitted",
-      source: "local",
-    })),
-  ];
-
-  $("#quadrant-grid").innerHTML = CATEGORY_ORDER.map((categoryKey) => {
-    const meta = CATEGORY_META[categoryKey];
-    const items = tagged.filter((item) => item.category === categoryKey);
-    const released = items.filter((item) => LANDED.has(item.status)).length;
-    return `
-      <section class="quadrant quadrant-${categoryKey}">
-        <header><span class="quadrant-symbol">${meta.symbol}</span><div><h3>${escapeHtml(meta.title)}</h3></div><b>${items.length}</b></header>
-        <div class="quadrant-items">${items.length ? items.map((item) => `
-          <div class="map-ticket ${LANDED.has(item.status) ? "is-done" : "is-open"}">
-            <i aria-hidden="true"></i><span>${escapeHtml(item.public_title || item.pain_category || "")}</span><small>${escapeHtml(item.person_display || "")} · ${escapeHtml(STATUS_LABELS[item.status] || "待处理")}${item.source === "local" ? " · 本地" : ""}</small>
-          </div>`).join("") : '<span class="quadrant-empty">等待一个值得做的想法</span>'}</div>
-        <footer><span>${released} 已解决</span><span>${items.length - released} 待解决</span></footer>
-      </section>`;
-  }).join("");
-
-  $("#map-summary").textContent = `${data.summary?.released ?? 0} 个已上线 · ${data.summary?.in_flight ?? 0} 个在途`;
-  $("#map-note").textContent = "";
+function renderValue(){
+ const cycle=data.cycle, fmt=v=>v<60?v+" 分钟":Math.floor(v/60)+" 小时 "+v%60+" 分";
+ const cards=[["↗","主干 MR 耗时中位数",fmt(cycle.median),"仅统计成员发起且合入主干的 "+cycle.sample+" 条请求"],["↯","平均耗时",fmt(cycle.avg),"从创建到合入主干，含非工作时间"],["⚡","最快一次",fmt(cycle.fastest),"按分钟估算，不含前期开发与后续部署"]];
+ $("#value-grid").innerHTML=cards.map(([symbol,label,value,note])=>'<article class="value-card"><span>'+symbol+'</span><div><small>'+label+'</small><strong>'+value+'</strong><em>'+note+'</em></div></article>').join("");
 }
-
-/* ---- 链路追溯：每个需求的 MR 与上线单 ---- */
-
-let traceFilter = "all";
-let tracePerson = "all";
-
-const externalLink = (href, label) =>
-  `<a class="trace-link" href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(label)} ↗</a>`;
-
-function traceLinkGroup(label, links, emptyText) {
-  return `
-    <div class="trace-link-group">
-      <span>${escapeHtml(label)}</span>
-      <div>${links.length ? links.join("") : `<em>${escapeHtml(emptyText)}</em>`}</div>
-    </div>`;
+function renderCriteria(){
+ const n=data.summary;
+ fill("#criteria-source",data.meta.source_of_truth);
+ const labels=[["核验时间",stampText(data.meta.generated_at)+"（北京时间），按年初至核验时点、当前账号可见范围统计。"],["团队覆盖",n.participants+" 人有可核实的实践，含顾问 Skills 与建站。成员参与和主干合并分别统计。"],["合并请求","按仓库与编号去重。成员发起即统计，含开放和关闭记录。同一需求可有多条 MR。"],["业务实践","按业务目标合并不同分支、关联修复与前后端请求。文章表格横滑并入阅读体验。"],["主干证据","同一组只计一次，含研发另发的主干请求。后者不计入产品发起量。主干合并不代表已经部署。"],["交付进度",countStage(data,'main')+" 组有主干记录，"+countStage(data,'test')+" 组仅测试，"+countStage(data,'open')+" 组未合并，"+n.non_repo+" 组以工具或网站为成果。"]];
+ $("#criteria-grid").innerHTML=labels.map(([l,t])=>'<div class="criteria-item"><dt>'+l+'</dt><dd>'+escapeHtml(t)+'</dd></div>').join("");
 }
-
-function renderTrace() {
-  const list = $("#trace-list");
-  const note = $("#trace-note");
-  const demands = data.demands || [];
-  const linked = demands.filter((demand) => demand.links);
-
-  const personSelect = $("#trace-person");
-  const previous = personSelect.value;
-  personSelect.innerHTML = [
-    '<option value="all">全部成员</option>',
-    ...(data.people || [])
-      .filter((person) => (person.submitted || 0) > 0)
-      .map((person) => `<option value="${escapeHtml(person.id)}">${escapeHtml(person.display_name)}</option>`),
-  ].join("");
-  personSelect.value = [...personSelect.options].some((option) => option.value === previous) ? previous : "all";
-  tracePerson = personSelect.value;
-
-  if (!linked.length) {
-    list.innerHTML = `
-      <div class="empty-state">
-        当前快照还没有链路数据——它是 GitLab 取数接通前的人工登记版本。<br />
-        下一次内网取数之后，这里会逐条列出每个需求的 MR 与上线单，点了就能跳。
-      </div>`;
-    note.textContent = "";
-    return;
-  }
-
-  const rows = linked
-    .filter((demand) => (traceFilter === "all" ? true : traceFilter === "released" ? demand.status === "released" : demand.status !== "released"))
-    .filter((demand) => tracePerson === "all" || demand.person_id === tracePerson)
-    .sort((a, b) => String(b.released_at || b.submitted_at).localeCompare(String(a.released_at || a.submitted_at)));
-
-  if (!rows.length) {
-    list.innerHTML = '<div class="empty-state">这个筛选下暂时没有需求。</div>';
-  } else {
-    list.innerHTML = rows.map((demand) => {
-      const person = personById(demand.person_id);
-      const links = demand.links || {};
-      const demandTickets = (links.demand_tickets || []).map((ticket) => externalLink(ticket.url, ticket.key));
-      const releaseTickets = (links.release_tickets || []).map((ticket) =>
-        externalLink(ticket.url, ticket.status ? `${ticket.key} · ${ticket.status}` : ticket.key));
-      const mergeRequests = (links.merge_requests || []).map((mr) =>
-        externalLink(mr.url, `!${mr.iid} → ${mr.target_branch}${mr.is_release ? " ✔" : ""}`));
-
-      const heading = demand.brief || links.demand_tickets?.[0]?.key || `需求 ${demand.id.slice(0, 6)}`;
-      const dates = [
-        `提交 ${formatDate(demand.submitted_at)}`,
-        demand.released_at ? `上线 ${formatDate(demand.released_at)}` : "尚未合入生产主干",
-      ].join(" → ");
-
-      return `
-        <article class="trace-row" data-status="${escapeHtml(demand.status)}">
-          <div class="trace-main">
-            <div class="tag-row">
-              <span class="tag trace-status trace-${escapeHtml(demand.status)}">${escapeHtml(STATUS_LABELS[demand.status] || demand.status)}</span>
-              <span class="tag">${escapeHtml(person?.avatar || "✦")} ${escapeHtml(person?.display_name || "未知")}</span>
-              ${(demand.scopes || []).map((scope) => `<span class="tag">${escapeHtml(scope)}</span>`).join("")}
-            </div>
-            <h3>${escapeHtml(heading)}</h3>
-            <p>${escapeHtml(dates)} · ${(links.merge_requests || []).length} 条 MR</p>
-          </div>
-          <div class="trace-links">
-            ${traceLinkGroup("需求单", demandTickets, "分支名里没带单号")}
-            ${traceLinkGroup("合并请求", mergeRequests, "无")}
-            ${traceLinkGroup("上线单", releaseTickets, demand.status === "released" ? "未登记" : "尚未提交")}
-          </div>
-        </article>`;
-    }).join("");
-  }
-
-  const lookup = data.meta?.release_ticket_lookup;
-  note.textContent = [
-    `共 ${linked.length} 个需求可追溯，当前筛选显示 ${rows.length} 个。`,
-    lookup === "skipped_no_token"
-      ? "上线单未接入：内网取数时没有配置 JIRA_TOKEN，本次只解析了需求单。"
-      : "上线单来自 Jira YR（发布管控）项目，按需求单号反查。",
-    data.meta?.links_note || "链接需要内网与相应系统权限才能打开。",
-  ].filter(Boolean).join(" ");
-}
-
-function renderWall() {
-  const target = $("#impact-wall");
-  const records = data.records || [];
-  if (!records.length) {
-    target.innerHTML = '<div class="empty-state">等待第一个可以被用户感受到的改变。</div>';
-    return;
-  }
-  target.innerHTML = records.map((item) => {
-    const category = CATEGORY_META[item.category] || CATEGORY_META.user_request;
-    return `
-      <article class="impact-card ${LANDED.has(item.status) ? "done" : "moving"}">
-        <div class="tag-row"><span class="tag category-${escapeHtml(item.category)}">${category.symbol} ${escapeHtml(category.title)}</span><span class="tag priority">${escapeHtml(item.priority || "")}</span></div>
-        <h3>${escapeHtml(item.pain_category)}</h3>
-        <p>${escapeHtml(item.public_outcome)}</p>
-        <footer><span>${escapeHtml(item.person_display)}</span><b>${escapeHtml(STATUS_LABELS[item.status] || item.evidence_level)}</b></footer>
-      </article>`;
-  }).join("");
-}
-
 function renderWishlist() {
   const target = $("#pending-list");
   if (!wishlist.length) {
@@ -493,7 +230,7 @@ function renderWishlist() {
           </div>
         </div>
         <div class="pending-owner">
-          <label>PM<select data-reassign aria-label="重新选择 PM">${(data.people || []).map((option) => `<option value="${escapeHtml(option.id)}"${option.id === item.person_id ? " selected" : ""}>${escapeHtml(option.display_name)}</option>`).join("")}</select></label>
+          <label>成员<select data-reassign aria-label="重新选择 PM">${localSlots.map((option) => `<option value="${escapeHtml(option.id)}"${option.id === item.person_id ? " selected" : ""}>${escapeHtml(option.display_name)}</option>`).join("")}</select></label>
           <span>${escapeHtml(person?.avatar || "✦")} ${formatDate(item.submitted_at)}</span>
         </div>
         <div class="pending-actions">
@@ -502,18 +239,6 @@ function renderWishlist() {
         </div>
       </article>`;
   }).join("");
-}
-
-function renderMeta() {
-  const generatedAt = data.meta?.generated_at || data.meta?.cutoff;
-  const originLabel = { relay: "实时中继", pages: "已发布快照", builtin: "内置兜底" }[dataOrigin] || "";
-  $("#freshness-label").textContent = `数据 ${formatAge(generatedAt)}`;
-  $("#freshness-chip").dataset.state = isStale() ? "stale" : "fresh";
-  $("#freshness-chip").title = `${originLabel}｜${formatDate(generatedAt, true)}`;
-  $("#cutoff-label").textContent = `数据截至 ${formatDate(generatedAt, true)}`;
-  $("#hero-source").textContent = `数据口径：${data.meta?.source_of_truth || "未标注"} · ${originLabel} · ${formatAge(generatedAt)}`;
-  $("#demand-pm").innerHTML = (data.people || [])
-    .map((person) => `<option value="${escapeHtml(person.id)}">${escapeHtml(person.display_name)}</option>`).join("");
 }
 
 function renderAll() {
@@ -548,50 +273,17 @@ function setRefreshButtons(busy) {
   });
 }
 
-function showRefreshResult(state, title, message, delta = null, { offerRecompute = false } = {}) {
-  const panel = $("#refresh-result");
-  panel.hidden = false;
-  panel.dataset.state = state;
-  $("#refresh-result-badge").textContent = {
-    running: "LIVE CHECK",
-    updated: "已更新",
-    no_change: "无变化",
-    blocked: "需要处理",
-  }[state] || "本次结果";
-  $("#refresh-result-title").textContent = title;
-  $("#refresh-result-message").textContent = message;
 
-  const counts = $("#refresh-counts");
-  counts.hidden = !delta;
-  if (delta) {
-    $("#refresh-new-submitted").textContent = delta.new_submitted ?? 0;
-    $("#refresh-pending-release").textContent = delta.pending_release ?? 0;
-    $("#refresh-new-released").textContent = delta.new_released ?? 0;
-  }
-  $("#refresh-extra").hidden = !(offerRecompute && relayBase);
+function showRefreshResult(state,title,message,delta=null,{offerRecompute=false}={}){
+ const panel=$("#refresh-result");panel.hidden=false;panel.dataset.state=state;
+ fill("#refresh-result-badge",({running:"检查中",updated:"已更新",no_change:"已核对",blocked:"提醒"})[state]);
+ fill("#refresh-result-title",title);fill("#refresh-result-message",message);
+ $("#refresh-extra").hidden=!(offerRecompute&&relayBase&&!offline);
 }
-
-/** 两份快照之间发生了什么——公网这边只能靠比对，不做业务判断。 */
-function compareSnapshots(before, after) {
-  const beforeIds = new Set((before?.demands || []).map((demand) => demand.id));
-  const beforeReleased = new Set((before?.demands || []).filter((d) => d.status === "released").map((d) => d.id));
-  const afterDemands = after?.demands || [];
-  const newSubmitted = afterDemands.filter((demand) => !beforeIds.has(demand.id));
-  const newReleased = afterDemands.filter((demand) => demand.status === "released" && !beforeReleased.has(demand.id));
-  return {
-    new_submitted: newSubmitted.length,
-    pending_release: after?.summary?.in_flight ?? 0,
-    new_released: newReleased.length,
-    changed: newSubmitted.length > 0 || newReleased.length > 0,
-  };
+function applySnapshot(next,origin){
+ if(!next||Date.parse(next.meta.generated_at)<Date.parse(data.meta.generated_at))return;
+ data=next;dataOrigin=origin;renderAll();
 }
-
-function applySnapshot(next, origin) {
-  data = next;
-  dataOrigin = origin;
-  renderAll();
-}
-
 /* ---- 口令对话框 ---- */
 
 let passcodeResolver = null;
@@ -680,7 +372,6 @@ async function recompute(reason) {
   }
 
   showRefreshResult("running", "内网正在重算", "已排入队列，取数完成后本页会自动刷新。通常 10–60 秒。");
-  const before = data;
   const job = await waitForJob(requested.job.id);
 
   if (job.status === "failed") {
@@ -688,80 +379,25 @@ async function recompute(reason) {
     return;
   }
 
-  const { data: next, origin } = await loadSnapshot();
-  if (next) applySnapshot(next, origin);
-  const delta = job.delta || compareSnapshots(before, next);
-  showRefreshResult(
-    job.status === "updated" ? "updated" : "no_change",
-    job.status === "updated" ? "重算完成，数字已更新" : "重算完成，没有新变化",
-    job.summary || "已按 GitLab 最新状态重算。",
-    delta,
-  );
-  showToast(job.summary || "重算完成。");
-  if ((delta?.new_released || 0) > 0) celebrate();
+
+  const res=await loadSnapshot();applySnapshot(res.data,res.origin);
+  showRefreshResult(feedWarning?"blocked":"no_change","内网任务已结束",feedWarning||"当前年度数据核验于 "+stampText(data.meta.generated_at)+"。只采用口径一致且核验时间更晚的数据。",null,{offerRecompute:true});
 }
-
-/**
- * 「更新数据」的主入口。
- * 先拉最新已发布快照（免口令、任何网络都行）；只有在快照过期或用户主动要求时，
- * 才凭口令让内网重算——这样绝大多数点击是零成本的，也不用天天输口令。
- */
-async function updateData({ force = false } = {}) {
-  if (refreshing) return;
-  setRefreshButtons(true);
-  showRefreshResult("running", "正在取最新进展", "先拉一次已发布的最新快照。");
-
-  try {
-    const before = data;
-    const { data: next, origin } = await loadSnapshot();
-    if (next) applySnapshot(next, origin);
-    const delta = compareSnapshots(before, next);
-
-    if (force) {
-      await recompute("公网手动强制重算");
-      return;
-    }
-
-    if (delta.changed) {
-      showRefreshResult("updated", "已拿到更新的数据", `快照生成于 ${formatAge(next?.meta?.generated_at)}。`, delta, {
-        offerRecompute: true,
-      });
-      showToast("战报已更新。");
-      if (delta.new_released > 0) celebrate();
-      return;
-    }
-
-    if (!relayBase) {
-      showRefreshResult(
-        "no_change",
-        "已是当前已发布的最新数据",
-        `快照生成于 ${formatAge(data.meta?.generated_at)}。实时重算尚未启用（中继未配置），本页只能读到定时发布的快照。`,
-        delta,
-      );
-      return;
-    }
-
-    if (isStale()) {
-      showRefreshResult("running", "快照有点旧了", "正在唤起内网重算，拿此刻的真实数字。");
-      await recompute("公网点击更新，快照已过期");
-      return;
-    }
-
-    showRefreshResult(
-      "no_change",
-      "已是最新，没有变化",
-      `快照生成于 ${formatAge(data.meta?.generated_at)}，还在新鲜期内，不需要打扰内网。`,
-      delta,
-      { offerRecompute: true },
-    );
-  } catch (error) {
-    showRefreshResult("blocked", "更新没有完成", error.message, null, { offerRecompute: true });
-    showToast(`更新失败：${error.message}`);
-  } finally {
-    setRefreshButtons(false);
-  }
+async function updateData({force=false}={}){
+ if(refreshing||offline)return;
+ setRefreshButtons(true);
+ showRefreshResult("running","正在获取已发布的年度数据","核对统计范围和核验时间。");
+ try{
+   if(force){await recompute("手动核对最新记录");return}
+   const previous=data.meta.generated_at;
+   const next=await loadSnapshot();applySnapshot(next.data,next.origin);
+   const changed=previous!==data.meta.generated_at;
+   const headline=changed?"已加载新的年度数据":feedWarning?"保留当前核验结果":"已是最新发布版本";
+   showRefreshResult(feedWarning?"blocked":changed?"updated":"no_change",headline,feedWarning||"核验于 "+stampText(data.meta.generated_at)+"（北京时间）。此按钮读取已发布的数据。",null,{offerRecompute:true});
+   showToast(headline);
+ }catch(error){showRefreshResult("blocked","更新未完成","保留当前数据。"+error.message,null,{offerRecompute:true})}
+ finally{setRefreshButtons(false)}
 }
-
 /* ---------------------------------------------------------------- 本地清单 */
 
 function openComposer(personId = "") {
@@ -793,7 +429,7 @@ function createWish(form) {
   form.reset();
   closeComposer();
   saveWishlist();
-  showToast("已记进你的本地清单；真正开工后会在 GitLab 上被自动统计到。");
+  showToast("已记入本地清单，不计入团队数据。");
 }
 
 function celebrate() {
@@ -851,11 +487,6 @@ document.addEventListener("click", (event) => {
 });
 
 document.addEventListener("change", (event) => {
-  if (event.target.id === "trace-person") {
-    tracePerson = event.target.value;
-    return renderTrace();
-  }
-
   const select = event.target.closest("[data-reassign]");
   if (!select) return;
   const card = select.closest("[data-pending-id]");
@@ -872,9 +503,8 @@ $("#demand-composer").addEventListener("submit", (event) => {
   createWish(event.currentTarget);
 });
 
-/* ---------------------------------------------------------------- 启动 */
 
 renderAll();
-await loadRelayConfig();
-const initial = await loadSnapshot();
-if (initial.data) applySnapshot(initial.data, initial.origin);
+if(!offline){
+ (async()=>{await loadRelayConfig();if(refreshing)return;const initial=await loadSnapshot();if(!refreshing&&initial.data!==data)applySnapshot(initial.data,initial.origin)})().catch(()=>{});
+}
