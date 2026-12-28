@@ -226,6 +226,21 @@ const initialState = {
   ],
   reports: [
     {
+      id: "yingmi-ai-lab-2027-plan",
+      "groupId": "product-planning",
+      "title": "盈米 AI 实验室 · 2027 年度运营方案｜推广 · 创作者计划 · 用户激励 · 生态建设",
+      "url": "https://clairku.github.io/clair-ai-studio/reports/yingmi-ai-lab-2027-plan/",
+      "preview": "yingmi-ai-lab-2027-plan.svg",
+      "pinned": false,
+      "position": -83,
+      "createdAt": "2026-12-28T22:30:00+08:00",
+      "modifiedAt": "2026-12-28T22:30:00+08:00",
+      "source": "承接《2027 年且慢产品 OKR》AI 开放生态目标：以年度有效服务数为北极星，给出推广、创作者计划、用户激励、生态建设与商化三线的年度目标、季度里程碑、预算框架与 Q1 90 天冲刺清单；除标注 OKR 原文的数值外均为建议值，待 Q1 校准。",
+      "access": "production",
+      "workType": "product-planning",
+      "tags": ["盈米AI实验室", "AI实验室", "2027年度运营", "推广", "创作者计划", "用户激励", "生态建设", "AI开放平台", "OAP", "分阶段落地", "HTML"]
+    },
+    {
       "id": "xiaogu-usage-20261223",
       "groupId": "xiaogu",
       "title": "AI 小顾｜用户使用分析",
@@ -6337,6 +6352,7 @@ const WORK_TYPE_BY_REPORT = {
   "qieman-account-advisory-2": "product-planning",
   "yingmi-mcp-nav-fields": "requirement-review",
   "yingmi-mcp-skills-integration": "reporting",
+  "yingmi-ai-lab-2027-plan": "product-planning",
   "qieman-2027-product-team-okr": "product-planning",
   "yingmi-2027-three-lines-plan": "product-planning",
   "a2ui-field-guide": "product-planning",
@@ -6561,6 +6577,7 @@ const TOPIC_BY_REPORT = {
   "qieman-account-advisory-2": "product-planning",
   "yingmi-mcp-nav-fields": "ai-platform",
   "yingmi-mcp-skills-integration": "ai-platform",
+  "yingmi-ai-lab-2027-plan": "product-planning",
   "qieman-2027-product-team-okr": "product-planning",
   "yingmi-2027-three-lines-plan": "product-planning",
   "a2ui-field-guide": "ai-platform",
