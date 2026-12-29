@@ -1,0 +1,37 @@
+<svg width="1200" height="675" viewBox="0 0 1200 675" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFDF7"/><stop offset="1" stop-color="#EFE6F8"/></linearGradient>
+<linearGradient id="env" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6B4EBA"/><stop offset="1" stop-color="#4B3390"/></linearGradient>
+<linearGradient id="paper" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFDF7"/><stop offset="1" stop-color="#F3E9D8"/></linearGradient>
+<filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="16" stdDeviation="20" flood-color="#2c2440" flood-opacity=".18"/></filter>
+</defs>
+<rect width="1200" height="675" fill="url(#bg)"/>
+<circle cx="1090" cy="30" r="240" fill="#6B4EBA" opacity=".08"/>
+<circle cx="40" cy="660" r="210" fill="#B45F3C" opacity=".07"/>
+<g font-family="'Songti SC','STSong','Noto Serif SC',serif">
+<text x="80" y="112" font-size="24" fill="#B45F3C" letter-spacing="5">且慢 · AI 小顾 · 2026 年度来信</text>
+<text x="74" y="254" font-size="96" fill="#241E2E" font-weight="700">小顾年度来信</text>
+<text x="80" y="330" font-size="43" fill="#4B3390" font-weight="700">不寄账单，寄一封写给你的信。</text>
+</g>
+<g font-family="'PingFang SC','Microsoft YaHei',sans-serif">
+<text x="80" y="388" font-size="26" fill="#5E5470">真实数据跑通：取数 → 写信 → 校验 → 回信 → 分享</text>
+<text x="80" y="612" font-size="23" fill="#766C84">31 条可溯源事实　·　9/9 校验通过　·　7 屏可交互样机　·　2026.12.29</text>
+</g>
+<g transform="translate(792 214) rotate(4)" filter="url(#sh)">
+<rect x="0" y="0" width="340" height="238" rx="18" fill="url(#env)"/>
+<path d="M0 18 L170 132 L340 18 Z" fill="#5B41A6" opacity=".55"/>
+<path d="M0 220 L126 122 M340 220 L214 122" stroke="#8E74D8" stroke-width="2" opacity=".55"/>
+</g>
+<g transform="translate(748 122) rotate(-5)" filter="url(#sh)">
+<rect x="0" y="0" width="252" height="304" rx="10" fill="url(#paper)" stroke="#E3D6BF" stroke-width="2"/>
+<text x="30" y="78" font-family="'Songti SC',serif" font-size="50" font-weight="700" fill="#241E2E">你在场</text>
+<line x1="30" y1="108" x2="128" y2="108" stroke="#C2954E" stroke-width="2"/>
+<text x="30" y="160" font-family="'Songti SC',serif" font-size="23" fill="#4B3390">今年不晒收益，</text>
+<text x="30" y="196" font-family="'Songti SC',serif" font-size="23" fill="#4B3390">晒在场证明。</text>
+<text x="30" y="270" font-family="'PingFang SC',sans-serif" font-size="15" fill="#9A8F7E">且慢 · AI 小顾</text>
+</g>
+<g transform="translate(1024 468) rotate(-12)">
+<circle r="64" fill="#FFFDF7" opacity=".55"/><circle r="64" fill="none" stroke="#B45F3C" stroke-width="3"/><circle r="52" fill="none" stroke="#B45F3C" stroke-width="2"/>
+<text text-anchor="middle" font-family="'Songti SC',serif" font-size="23" font-weight="700" fill="#B45F3C"><tspan x="0" y="-8">2026</tspan><tspan x="0" y="21">在场证明</tspan></text>
+</g>
+</svg>
