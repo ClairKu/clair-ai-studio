@@ -227,6 +227,8 @@ const initialState = {
   reports: [
     {
       "id": "yingmi-lab-usage-20261229",
+      "internalReportUrl": "https://ontology-dashboard.yingmi-inc.com/r/2aba7018-7cd3-4583-9110-f3c66233b442",
+      "internalReportLabel": "本体动态看板 · 需盈米登录",
       "groupId": "ai-platform",
       "title": "盈米 AI 实验室｜应用与使用数据",
       "url": "https://clairku.github.io/clair-ai-studio/reports/yingmi-lab-usage-20261229/",
