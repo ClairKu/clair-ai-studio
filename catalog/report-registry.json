@@ -2,6 +2,7 @@
   "schemaVersion": 2,
   "purpose": "Prevent an older or concurrent publisher from silently removing an existing workbench result.",
   "protectedReportIds": [
+    "yingmi-lab-usage-20261229",
     "xiaogu-annual-letter-2026",
     "yingmi-ai-lab-2027-plan",
     "xiaogu-usage-20261223",

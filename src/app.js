@@ -226,6 +226,27 @@ const initialState = {
   ],
   reports: [
     {
+      "id": "yingmi-lab-usage-20261229",
+      "groupId": "ai-platform",
+      "title": "盈米 AI 实验室｜应用与使用数据",
+      "url": "https://clairku.github.io/clair-ai-studio/reports/yingmi-lab-usage-20261229/",
+      "preview": "yingmi-lab-usage-20261229.svg",
+      "pinned": false,
+      "position": -84,
+      "createdAt": "2026-12-29",
+      "modifiedAt": "2026-12-29",
+      "source": "查看应用发布、创作迭代和使用情况，包含可检索的应用入口。报告正文独立加密。",
+      "access": "production",
+      "workType": "data-analysis",
+      "tags": [
+        "盈米AI实验室",
+        "创作者",
+        "应用清单",
+        "使用数据",
+        "运营分析"
+      ]
+    },
+    {
       id: "yingmi-ai-lab-2027-plan",
       "groupId": "product-planning",
       "title": "盈米 AI 实验室 · 2027 年度运营方案｜推广 · 创作者计划 · 用户激励 · 生态建设",
