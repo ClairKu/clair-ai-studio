@@ -228,20 +228,20 @@ const initialState = {
     {
       "id": "life-okr-20270102",
       "groupId": "ai-workbench",
-      "title": "今日人生 OKR｜2027 年第一个周六",
+      "title": "2027 人生 OKR｜有能力去遠方，有想回去的地方",
       "url": "https://clairku.github.io/clair-ai-studio/reports/life-okr-20270102/",
       "preview": "life-okr-20270102.svg",
       "pinned": false,
       "position": -85,
       "createdAt": "2027-01-02",
       "modifiedAt": "2027-01-02",
-      "source": "过一个下周还想再来一次的周六。可切换 60 分钟和 10 分钟计划，记录一个瞬间，给下周留半小时。",
+      "source": "六個人生目標與四季路線。比較兩地的自由月數，記錄目標證據及取捨。",
       "access": "production",
       "workType": "reporting",
       "tags": [
         "个人",
         "人生 OKR",
-        "周末",
+        "人生規劃",
         "2027",
         "HTML"
       ]
