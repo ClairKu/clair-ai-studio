@@ -226,6 +226,27 @@ const initialState = {
   ],
   reports: [
     {
+      "id": "life-okr-20270102",
+      "groupId": "ai-workbench",
+      "title": "今日人生 OKR｜2027 年第一个周六",
+      "url": "https://clairku.github.io/clair-ai-studio/reports/life-okr-20270102/",
+      "preview": "life-okr-20270102.svg",
+      "pinned": false,
+      "position": -85,
+      "createdAt": "2027-01-02",
+      "modifiedAt": "2027-01-02",
+      "source": "过一个下周还想再来一次的周六。可切换 60 分钟和 10 分钟计划，记录一个瞬间，给下周留半小时。",
+      "access": "production",
+      "workType": "reporting",
+      "tags": [
+        "个人",
+        "人生 OKR",
+        "周末",
+        "2027",
+        "HTML"
+      ]
+    },
+    {
       "id": "yingmi-lab-usage-20261229",
       "internalReportUrl": "https://ontology-dashboard.yingmi-inc.com/r/2aba7018-7cd3-4583-9110-f3c66233b442",
       "internalReportLabel": "本体动态看板 · 需盈米登录",
@@ -6362,6 +6383,7 @@ const initialState = {
 };
 
 const WORK_TYPE_BY_REPORT = {
+  "life-okr-20270102": "reporting",
   "xiaogu-usage-20261223": "data-analysis",
   "institution-dialogues-2026": "reporting",
   "markdown-jsx-javascript-mdx": "competitive-research",
@@ -6587,6 +6609,7 @@ const WORK_TYPE_BY_REPORT = {
 };
 
 const TOPIC_BY_REPORT = {
+  "life-okr-20270102": "ai-workbench",
   "xiaogu-usage-20261223": "xiaogu",
   "institution-dialogues-2026": "ai-platform",
   "markdown-jsx-javascript-mdx": "ai-platform",
